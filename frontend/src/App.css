@@ -4634,3 +4634,390 @@ h1 {
   letter-spacing: 0.05em;
   color: var(--text-muted, var(--spectra-text-muted));
 }
+
+/* ---------- Intelligence workspace (M5) ----------
+   Additive block: standalone one-page workspace (density B2 — minimal
+   cards), mounted from the nav. Colors ride the existing tokens only.
+   Motion: transform/opacity only, EXCEPT the owner-approved expand
+   exception (grid-rows, 200ms ease, 2026-11-28). Every animation is
+   guarded by prefers-reduced-motion: no-preference. */
+
+.intelligence-section {
+  padding: 0 2rem 4rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.intelligence-workspace {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.optimizer-panel {
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+  padding: 1.25rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+}
+
+.optimizer-title {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.optimizer-version {
+  color: var(--text-faint);
+  font-size: 0.72rem;
+  font-weight: 400;
+}
+
+.optimizer-empty,
+.optimizer-status {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.optimizer-status.is-error {
+  color: var(--danger);
+}
+
+.optimizer-swaps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.optimizer-swap {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.9rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--surface-inset);
+}
+
+.optimizer-swap-slot {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-faint);
+}
+
+.optimizer-swap-line {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.optimizer-swap-gain {
+  margin: 0;
+  color: var(--success);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.optimizer-swap-basis,
+.optimizer-swap-rationale {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.optimizer-swap-tradeoffs {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.optimizer-apply {
+  justify-self: start;
+  margin-top: 0.25rem;
+  padding: 0.4rem 1.1rem;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: var(--accent-solid);
+  color: var(--accent-contrast);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.optimizer-constraints {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 0.6rem;
+}
+
+.optimizer-constraint {
+  margin: 0 0 0.25rem;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+}
+
+.intelligence-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.intelligence-chip {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: var(--surface-raised);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.intelligence-chip.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.intelligence-chip.is-disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.intelligence-status {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.intelligence-status.is-error {
+  color: var(--danger);
+}
+
+.intelligence-candidates {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.intelligence-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  overflow: hidden;
+}
+
+.intelligence-card-head {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto auto;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.intelligence-rank {
+  color: var(--text-faint);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.intelligence-name {
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.intelligence-stars {
+  color: var(--gold);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+}
+
+.intelligence-bar {
+  position: relative;
+  width: 120px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-inset);
+  overflow: hidden;
+}
+
+.intelligence-bar.is-unknown {
+  background: transparent;
+  color: var(--text-faint);
+  font-size: 0.8rem;
+  line-height: 6px;
+  text-align: center;
+  width: auto;
+  min-width: 24px;
+}
+
+.intelligence-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.intelligence-badge {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.intelligence-badge.is-high {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.intelligence-badge.is-medium {
+  border-color: var(--warning);
+  color: var(--warning);
+}
+
+.intelligence-badge.is-low,
+.intelligence-badge.is-unknown {
+  color: var(--text-muted);
+}
+
+.intelligence-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding: 0 1rem 0.8rem;
+}
+
+.intelligence-strip-cell {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.intelligence-strip-label {
+  color: var(--text-faint);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.intelligence-strip-score {
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.intelligence-explanation,
+.intelligence-tradeoffs {
+  margin: 0;
+  padding: 0 1rem 0.8rem 1.6rem;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.nav-link-button {
+  font: inherit;
+  font-size: inherit;
+}
+
+@media (min-width: 1024px) {
+  .intelligence-workspace {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intelligence-card,
+  .optimizer-swap {
+    animation: m5-stagger var(--spectra-motion-reveal)
+      var(--spectra-motion-ease-out) backwards;
+    animation-delay: calc(var(--spectra-motion-stagger) * var(--m5-i, 0));
+  }
+
+  .intelligence-candidates > .intelligence-card:nth-child(-n + 6) {
+    --m5-i: 1;
+  }
+
+  .intelligence-candidates > .intelligence-card:nth-child(2) { --m5-i: 2; }
+  .intelligence-candidates > .intelligence-card:nth-child(3) { --m5-i: 3; }
+  .intelligence-candidates > .intelligence-card:nth-child(4) { --m5-i: 4; }
+  .intelligence-candidates > .intelligence-card:nth-child(5) { --m5-i: 5; }
+  .intelligence-candidates > .intelligence-card:nth-child(6) { --m5-i: 6; }
+
+  .intelligence-bar-fill {
+    animation: m5-bar-grow var(--spectra-motion-reveal)
+      var(--spectra-motion-ease-out) once;
+    transform-origin: left;
+  }
+
+  /* Owner-approved exception (2026-11-28): expand/collapse animates
+     grid-template-rows (height-class), 200ms ease. Documented deviation
+     from the transform/opacity-only motion contract. */
+  .intelligence-expand {
+    animation: m5-expand var(--spectra-motion-base) var(--spectra-motion-ease);
+  }
+
+  .intelligence-card-head:active,
+  .optimizer-apply:active {
+    opacity: 0.7;
+  }
+}
+
+@keyframes m5-stagger {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes m5-bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes m5-expand {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
