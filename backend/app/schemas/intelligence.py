@@ -86,6 +86,7 @@ class RecommendationCandidateV2(BaseModel):
     scenario_scores: dict[str, Any]
     stars: int = Field(ge=0, le=5)
     confidence: str
+    effective_score: float | None = None
     rank_explanation: list[str] = Field(default_factory=list)
     trade_offs: list[str] = Field(default_factory=list)
     evidence: dict[str, Any] = Field(default_factory=dict)

@@ -455,6 +455,7 @@ def recommend_intelligent(session_factory, constraints, anchors=None):
             "confidence": _aggregate_confidence(
                 item["scenario_payload"]["scenarios"]
             ),
+            "effective_score": item.get("effective_score"),
             "rank_explanation": _rank_explanation(item, profile),
             "trade_offs": _trade_offs(item),
             "evidence": {

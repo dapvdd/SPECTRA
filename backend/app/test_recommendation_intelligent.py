@@ -235,6 +235,23 @@ def test_candidate_payload_shape(env):
     assert isinstance(out["alternatives"], list)
 
 
+def test_candidate_payload_includes_effective_score(env):
+    """M5: the UI bar value must share the ranking's single source of truth."""
+    _seed_anchored_population(env.session_factory())
+    out = recommend_intelligent(
+        env.session_factory,
+        RecommendationConstraints(hardware_type="CPU", limit=3),
+        anchors=_anchors_from_env(env),
+    )
+    top = out["candidates"][0]
+    assert "effective_score" in top
+    assert isinstance(top["effective_score"], float)
+    assert 0.0 < top["effective_score"] <= 5.0
+    # consistent with the rank order: sorted descending by effective_score
+    effs = [c["effective_score"] for c in out["candidates"]]
+    assert effs == sorted(effs, reverse=True)
+
+
 def test_candidate_confidence_aggregates_scored_scenarios_only(env):
     """Candidate-level confidence must come from SCORED scenarios (strongest
     wins); the always-present VALUE-unknown (no price data) must not mask
