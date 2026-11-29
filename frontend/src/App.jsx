@@ -2817,6 +2817,8 @@ function App() {
   /* M5: standalone Intelligence workspace (state-driven view swap, not
      anchor scroll). Hidden catalog/compare sections reuse detail-hidden. */
   const [intelligenceView, setIntelligenceView] = useState(false);
+  /* M6: surfaced when an Apply-swap detail fetch fails (was a silent catch). */
+  const [applyError, setApplyError] = useState(null);
   const [detailLoading, setDetailLoading] = useState(false);
   const [detailError, setDetailError] = useState("");
   const [showFit, setShowFit] = useState(false);
@@ -3482,6 +3484,7 @@ function App() {
     if (!type || hardwareId == null) {
       return;
     }
+    setApplyError(null);
 
     const loaded =
       getBuildSlotDetail(buildDetailState, type)?.id === hardwareId
@@ -3495,9 +3498,13 @@ function App() {
         .then((data) => {
           if (data) {
             addToBuild(data);
+          } else {
+            setApplyError("Could not load details for the suggested part. Try again.");
           }
         })
-        .catch(() => {});
+        .catch(() => {
+          setApplyError("Could not load details for the suggested part. Try again.");
+        });
     }
   };
 

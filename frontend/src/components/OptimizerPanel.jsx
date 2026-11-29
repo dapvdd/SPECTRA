@@ -9,7 +9,7 @@ import { useBuildOptimizer } from "../hooks/useBuildOptimizer.js";
 
 const SLOT_LABELS = { cpu: "CPU", gpu: "GPU" };
 
-export function OptimizerPanel({ components, profileKey, powerLimitW, onApplySwap }) {
+export function OptimizerPanel({ components, profileKey, powerLimitW, applyError, onApplySwap }) {
   const { swaps, optimizerVersion, constraintsEcho, loading, error } =
     useBuildOptimizer(components, { profileKey, powerLimitW });
 
@@ -32,6 +32,10 @@ export function OptimizerPanel({ components, profileKey, powerLimitW, onApplySwa
           <span className="optimizer-version">{optimizerVersion}</span>
         )}
       </h3>
+
+      {applyError && (
+        <p className="optimizer-status is-error" role="alert">{applyError}</p>
+      )}
 
       {loading && <p className="optimizer-status">Optimizing…</p>}
       {error && (

@@ -170,6 +170,7 @@ export function IntelligenceWorkspace({ onApplySwap, buildComponents }) {
       <OptimizerPanel
         components={buildComponents}
         profileKey={profileKey}
+        applyError={applyError}
         onApplySwap={onApplySwap}
       />
     </section>
