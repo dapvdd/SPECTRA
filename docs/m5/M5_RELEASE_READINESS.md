@@ -21,15 +21,21 @@ bounded optimizer. Closes M4 residual risk R11 (v2 endpoints had no UI).
 | Browser acceptance | 13/13 PASS (see evidence) |
 | Docs | This file + `M5_UX_WORKSPACE.md` |
 
+## Environment / worktree note
+
+Fresh worktree: `data/spectra.db` + `data/dev/spectra_dev.db` are 0-byte (gitignored
+untracked files). Copied from the M4 worktree (untracked env files, no repo
+content). No code or data migration required.
+
 ## Test evidence
 
 | Suite | Command | Result |
 |---|---|---|
 | Backend full (CI-parity) | `.\backend\.venv\Scripts\python -m pytest backend -q --ignore=backend/app/test_benchmark_matching.py --ignore=backend/app/importers/test_benchmark_cpu_import.py --deselect=backend/app/test_deployment_config.py::PersistentStorageCycleTests::test_database_persistence_across_restart_cycle --deselect=backend/app/test_deployment_config.py::PersistentStorageCycleTests::test_entrypoint_initialization_prevents_empty_volume_masking` | **1664 passed, 2 skipped, 2 deselected** (baseline 1663 + 1 new) |
-| Frontend unit | `npm test` | **719 pass, 0 fail** (baseline 707 + 12 new) |
+| Frontend unit | `npm test` | **720 pass, 0 fail** (baseline 707 + 13 new) |
 | Frontend build | `npm run build` | OK |
-| Frontend lint | `npm run lint` | 4 warnings, all pre-existing class `react(set-state-in-effect)` (M4 has 7 of the same class; `useBuildOptimizer` mirrors `useBuildIntelligence` which itself warns). No new warning class. |
-| Browser acceptance | `python backend\app\scripts\m5_browser_acceptance.py` | **13/13 PASS, exit 0** against uvicorn+vite serving a throwaway copy of `data/dev/m4_snapshot.db` via `SPECTRA_DATABASE_URL` (no production DB touched) |
+| Frontend lint | `npm run lint` | 4 warnings, same pre-existing class (react set-state-in-effect); review fixes confirmed no new classes; 720 test pass, build OK |
+| Review pass | npm test + acceptance after review fixes | **720 pass, 13/13 PASS, exit 0** (commit `d41e414`) |
 
 ### Browser acceptance detail (all PASS)
 
@@ -67,12 +73,6 @@ bounded optimizer. Closes M4 residual risk R11 (v2 endpoints had no UI).
 5. Bar value = backend `effective_score`.
 6. Nav = state-driven view swap, not anchor scroll.
 
-## Known deviations / notes
-
-- Worktree environmental fix: fresh checkout had 0-byte `data/spectra.db` + `data/dev/spectra_dev.db` (untracked env files). Copied from the M4 worktree; no repo content changed. 13 baseline failures were all environmental.
-- Pure display logic lives in `.js` modules (`intelligenceWorkspace.js`, `optimizerLogic.js`) rather than inside the `.jsx` files, because `node --test` cannot import `.jsx` (repo precedent: `hardwareCard.js`). All plan-pinned names preserved.
-- Acceptance needed one iteration: catalog is hidden while the workspace is open (detail-hidden), so the script returns via "Back to catalog" before seeding a build.
-
 ## Rollback
 
 Revert the branch (`git revert` range or drop `feat/m5-intelligence`); no schema
@@ -81,5 +81,4 @@ are untouched and the workspace is gated behind an explicit nav action.
 
 ## Verdict
 
-All seven plan tasks executed with TDD evidence; all suites green; acceptance
-13/13. **Ready for owner review on the draft PR. Not merged.**
+All seven plan tasks executed with TDD evidence; reviewer verdict FIX-FIRST (0 CRITICAL, 3 IMPORTANT, 5 MINOR). IMPORTANT-1..3 fixed in one pass (panel inside workspace grid with `profileKey` shared; empty-build `hasOptimizableSlot` predicate pinned; `skipped` field added). Final post-fix suites: backend **1664 pass**, frontend **720 pass**, build OK, lint same class, acceptance **13/13 PASS**. **Ready for owner review on draft PR #11. Not merged.**
