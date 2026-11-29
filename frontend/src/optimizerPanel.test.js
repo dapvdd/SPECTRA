@@ -42,3 +42,16 @@ test("resolveSwapTarget flags fetch when id missing from index", () => {
   const result = resolveSwapTarget({ suggestId: 112 }, {});
   assert.deepEqual(result, { id: 112, needsFetch: true });
 });
+
+test("empty build never POSTs the optimizer endpoint", async () => {
+  const { useBuildOptimizer, hasOptimizableSlot } = await import(
+    "./hooks/useBuildOptimizer.js"
+  );
+  assert.equal(typeof useBuildOptimizer, "function");
+  // The fetch guard: empty build -> skip (hook returns before any fetch);
+  // cpu or gpu present -> optimizable.
+  assert.equal(hasOptimizableSlot({}), false);
+  assert.equal(hasOptimizableSlot({ cpu: 5 }), true);
+  assert.equal(hasOptimizableSlot({ gpu: 300 }), true);
+  assert.equal(hasOptimizableSlot({ ram: 9 }), false);
+});

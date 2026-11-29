@@ -15,10 +15,11 @@ import {
 import { formatRecommendationV2Candidate } from "../recommendationV2.js";
 import { useRecommendationV2 } from "../hooks/useRecommendationV2.js";
 import { candidateBarWidth, topCandidateStrip } from "../intelligenceWorkspace.js";
+import { OptimizerPanel } from "./OptimizerPanel.jsx";
 
 const RESOLUTIONS = ["1080p", "1440p", "4k"];
 
-export function IntelligenceWorkspace() {
+export function IntelligenceWorkspace({ onApplySwap, buildComponents }) {
   const [hardwareType, setHardwareType] = useState("CPU");
   const [profileKey, setProfileKey] = useState(null);
   const [expandedId, setExpandedId] = useState(null);
@@ -36,6 +37,7 @@ export function IntelligenceWorkspace() {
       className="intelligence-workspace"
       aria-label="Intelligence workspace"
     >
+      <div className="intelligence-main">
       <div className="intelligence-chips" role="group" aria-label="Filters">
         {["CPU", "GPU"].map((type) => (
           <button
@@ -163,6 +165,13 @@ export function IntelligenceWorkspace() {
           );
         })}
       </ol>
+      </div>
+
+      <OptimizerPanel
+        components={buildComponents}
+        profileKey={profileKey}
+        onApplySwap={onApplySwap}
+      />
     </section>
   );
 }

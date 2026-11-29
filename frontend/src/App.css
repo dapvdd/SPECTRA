@@ -4654,6 +4654,11 @@ h1 {
   gap: 1.5rem;
 }
 
+.intelligence-main {
+  display: grid;
+  gap: 1.5rem;
+}
+
 .optimizer-panel {
   display: grid;
   gap: 0.9rem;
@@ -4973,7 +4978,7 @@ h1 {
 
   .intelligence-bar-fill {
     animation: m5-bar-grow var(--spectra-motion-reveal)
-      var(--spectra-motion-ease-out) once;
+      var(--spectra-motion-ease-out) backwards;
     transform-origin: left;
   }
 

@@ -9,7 +9,6 @@ import { SuitabilityCard } from "./components/SuitabilityCard.jsx";
 import { ScenarioRatings } from "./components/ScenarioRatings.jsx";
 import { BuildIntelligencePanel } from "./components/BuildIntelligencePanel.jsx";
 import { IntelligenceWorkspace } from "./components/IntelligenceWorkspace.jsx"; /* M5 */
-import { OptimizerPanel } from "./components/OptimizerPanel.jsx"; /* M5 */
 import {
   CATEGORIES } from "./suitabilityDisplay.js";
 import { useSuitability } from "./hooks/useSuitability.js";
@@ -4416,10 +4415,6 @@ function App() {
             </button>
           </div>
           <IntelligenceWorkspace onApplySwap={handleApplySwap} buildComponents={buildSlotIds} />
-          <OptimizerPanel
-            components={buildSlotIds}
-            onApplySwap={handleApplySwap}
-          />
         </section>
       )}
 

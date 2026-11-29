@@ -18,6 +18,8 @@ const hasOptimizableSlot = (components) => {
   return Boolean(parsed.cpu || parsed.gpu);
 };
 
+export { hasOptimizableSlot };
+
 export function useBuildOptimizer(components, { profileKey, powerLimitW } = {}) {
   const [swaps, setSwaps] = useState([]);
   const [meta, setMeta] = useState({ optimizerVersion: null, profile: null, constraintsEcho: [] });
@@ -83,7 +85,7 @@ export function useBuildOptimizer(components, { profileKey, powerLimitW } = {}) 
     };
   }, [serialized, optionsKey]);
 
-  return { swaps, ...meta, loading, error };
+  return { swaps, ...meta, loading, error, skipped: !hasOptimizableSlot(parsed) };
 }
 
 export default useBuildOptimizer;
