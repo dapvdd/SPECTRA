@@ -31,7 +31,12 @@
 | Frontend build | `npm run build` | OK |
 | Frontend lint | `npm run lint` | Warning pre-existing saja (kelas `set-state-in-effect` + 1 unused import di test file lama); **0 temuan baru** |
 | Browser acceptance (lokal, 2× run) | `m5_browser_acceptance.py` | **13/13 PASS, exit 0** kedua run |
-| Browser acceptance (CI) | job `browser-acceptance` | Hijau pada push branch (link di PR #12) |
+| Browser acceptance (CI) | job `browser-acceptance` | **pass** — [run 46239079276](https://github.com/dapvdd/SPECTRA/actions/runs/46239079276), 1m16s; screenshot artifacts ter-upload |
+
+### CI iteration notes
+
+- Iterasi 1 (`c2dc65d`): job gagal exit 2 — `cd frontend && npx vite ... &` di bash men-background seluruh AND-list sehingga `cd ..` membawa shell keluar dari repo root; `m5_browser_acceptance.py` tidak ditemukan. Fix (`c3ffe12`): subshell `(cd frontend && npx vite ...) &`.
+- Setelah fix: **4/4 job pass** (backend 44s, frontend 17s, data-integrity 14s, browser-acceptance 1m16s).
 
 ## Constraint compliance
 
@@ -53,4 +58,4 @@ Revert branch (CI YAML + 2 frontend fix + seed script). Tanpa migrasi skema, tan
 
 ## Verdict
 
-Semua task plan dieksekusi dengan TDD (RED→GREEN untuk Task 3/4; Task 2 diverifikasi via seed + double-run acceptance + CI). Baseline tetap hijau: backend 1664, frontend 722, CI 4 job. **READY_FOR_MERGE_REVIEW — menunggu approval owner di draft PR #12. Not merged.**
+Semua task plan dieksekusi dengan TDD (RED→GREEN untuk Task 3/4; Task 2 diverifikasi via seed + double-run acceptance lokal + CI job hijau setelah satu iterasi fix subshell). Baseline tetap hijau: backend 1664, frontend 722, CI **4 job pass** (46239079276). **READY_FOR_MERGE_REVIEW — menunggu approval owner di draft PR #12. Not merged.**
