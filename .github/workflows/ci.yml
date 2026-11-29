@@ -168,9 +168,8 @@ jobs:
           SPECTRA_DATABASE_URL="sqlite:///$(pwd)/data/dev/m6_acceptance.db" \
             python -m uvicorn backend.app.main:app --port 8000 &
           uv_pid=$!
-          cd frontend && npx vite --port 5173 --strictPort &
+          (cd frontend && npx vite --port 5173 --strictPort) &
           vite_pid=$!
-          cd ..
           for i in $(seq 1 30); do
             curl -sf http://localhost:8000/health > /dev/null && break; sleep 1
           done
