@@ -46,6 +46,7 @@ MANIFESTS = [
     M31 / "manifest_m7_gskill_ram.json",
     M31 / "manifest_m7_crucial_storage.json",
     M31 / "manifest_m7_seasonic_psu.json",
+    M31 / "manifest_m7_kingston_ram.json",
 ]
 
 log: dict = {

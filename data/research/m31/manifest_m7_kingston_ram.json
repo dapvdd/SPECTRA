@@ -1,0 +1,1338 @@
+{
+  "manifest_version": 1,
+  "source": "m7 Kingston Fury research (official datasheet PDFs)",
+  "verified_skus": [
+    {
+      "category": "RAM",
+      "name": "Kingston Fury Beast 16GB (1x16GB) DDR5-5600 Module",
+      "manufacturer": "Kingston",
+      "product_family": "Fury Beast",
+      "mpn": "KF556C40BB-16",
+      "per_sku_url": "https://www.kingston.com/datasheets/KF556C40BB-16.pdf",
+      "source_doc_revision": "kingston.com FURY datasheet PDF (kingston.com/datasheets/<MPN>.pdf), accessed 2026-11-30",
+      "spec": {
+        "ddr_generation": "DDR5",
+        "capacity_gb": 16,
+        "speed_mhz": 5600,
+        "modules": 1,
+        "voltage_v": 1.25,
+        "form_factor": "UDIMM"
+      },
+      "fields": [
+        {
+          "spec_field": "ddr_generation",
+          "normalized_value": "DDR5",
+          "source_value": "DDR5-5600",
+          "source_evidence_location": "KF556C40BB-16 datasheet PDF headline 'DDR5-5600 CL40'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF556C40BB-16.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "capacity_gb",
+          "normalized_value": 16,
+          "source_value": "16GB",
+          "source_evidence_location": "KF556C40BB-16 datasheet PDF headline capacity (single module)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF556C40BB-16.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "speed_mhz",
+          "normalized_value": 5600,
+          "source_value": "DDR5-5600",
+          "source_evidence_location": "KF556C40BB-16 datasheet PDF headline + XMP/EXPO profile table",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF556C40BB-16.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "modules",
+          "normalized_value": 1,
+          "source_value": "single module",
+          "source_evidence_location": "KF556C40BB-16 datasheet PDF headline (no kit suffix, 1 module)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF556C40BB-16.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "voltage_v",
+          "normalized_value": 1.25,
+          "source_value": "1.25V",
+          "source_evidence_location": "KF556C40BB-16 datasheet PDF 'XMP/EXPO Profile' row @ DDR5-5600",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF556C40BB-16.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "form_factor",
+          "normalized_value": "UDIMM",
+          "source_value": "288-Pin DIMM",
+          "source_evidence_location": "KF556C40BB-16 datasheet PDF headline '288-Pin DIMM' (non-ECC unbuffered per parts-search entry)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF556C40BB-16.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        }
+      ],
+      "classification": "MATCHED",
+      "notes": "",
+      "approved_by": "m31-curator",
+      "candidate_index": "042"
+    },
+    {
+      "category": "RAM",
+      "name": "Kingston Fury Beast 32GB (1x32GB) DDR5-5600 Module",
+      "manufacturer": "Kingston",
+      "product_family": "Fury Beast",
+      "mpn": "KF556C40BB-32",
+      "per_sku_url": "https://www.kingston.com/datasheets/KF556C40BB-32.pdf",
+      "source_doc_revision": "kingston.com FURY datasheet PDF (kingston.com/datasheets/<MPN>.pdf), accessed 2026-11-30",
+      "spec": {
+        "ddr_generation": "DDR5",
+        "capacity_gb": 32,
+        "speed_mhz": 5600,
+        "modules": 1,
+        "voltage_v": 1.25,
+        "form_factor": "UDIMM"
+      },
+      "fields": [
+        {
+          "spec_field": "ddr_generation",
+          "normalized_value": "DDR5",
+          "source_value": "DDR5-5600",
+          "source_evidence_location": "KF556C40BB-32 datasheet PDF headline 'DDR5-5600 CL40'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF556C40BB-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "capacity_gb",
+          "normalized_value": 32,
+          "source_value": "32GB",
+          "source_evidence_location": "KF556C40BB-32 datasheet PDF headline capacity (single module)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF556C40BB-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "speed_mhz",
+          "normalized_value": 5600,
+          "source_value": "DDR5-5600",
+          "source_evidence_location": "KF556C40BB-32 datasheet PDF headline + XMP/EXPO profile table",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF556C40BB-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "modules",
+          "normalized_value": 1,
+          "source_value": "single module",
+          "source_evidence_location": "KF556C40BB-32 datasheet PDF headline (no kit suffix, 1 module)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF556C40BB-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "voltage_v",
+          "normalized_value": 1.25,
+          "source_value": "1.25V",
+          "source_evidence_location": "KF556C40BB-32 datasheet PDF 'XMP/EXPO Profile' row @ DDR5-5600",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF556C40BB-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "form_factor",
+          "normalized_value": "UDIMM",
+          "source_value": "288-Pin DIMM",
+          "source_evidence_location": "KF556C40BB-32 datasheet PDF headline '288-Pin DIMM' (non-ECC unbuffered per parts-search entry)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF556C40BB-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        }
+      ],
+      "classification": "MATCHED",
+      "notes": "",
+      "approved_by": "m31-curator",
+      "candidate_index": "043"
+    },
+    {
+      "category": "RAM",
+      "name": "Kingston Fury Beast 32GB (2x16GB) DDR5-5600 Kit",
+      "manufacturer": "Kingston",
+      "product_family": "Fury Beast",
+      "mpn": "KF556C40BBK2-32",
+      "per_sku_url": "https://www.kingston.com/datasheets/KF556C40BBK2-32.pdf",
+      "source_doc_revision": "kingston.com FURY datasheet PDF (kingston.com/datasheets/<MPN>.pdf), accessed 2026-11-30",
+      "spec": {
+        "ddr_generation": "DDR5",
+        "capacity_gb": 32,
+        "speed_mhz": 5600,
+        "modules": 2,
+        "voltage_v": 1.25,
+        "form_factor": "UDIMM"
+      },
+      "fields": [
+        {
+          "spec_field": "ddr_generation",
+          "normalized_value": "DDR5",
+          "source_value": "DDR5-5600",
+          "source_evidence_location": "KF556C40BBK2-32 datasheet PDF headline 'DDR5-5600 CL40'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF556C40BBK2-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "capacity_gb",
+          "normalized_value": 32,
+          "source_value": "32GB",
+          "source_evidence_location": "KF556C40BBK2-32 datasheet PDF headline capacity (kit of 2)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF556C40BBK2-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "speed_mhz",
+          "normalized_value": 5600,
+          "source_value": "DDR5-5600",
+          "source_evidence_location": "KF556C40BBK2-32 datasheet PDF headline + XMP/EXPO profile table",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF556C40BBK2-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "modules",
+          "normalized_value": 2,
+          "source_value": "kit of 2",
+          "source_evidence_location": "KF556C40BBK2-32 datasheet PDF headline 'kit of two ... x 2 pcs.'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF556C40BBK2-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "voltage_v",
+          "normalized_value": 1.25,
+          "source_value": "1.25V",
+          "source_evidence_location": "KF556C40BBK2-32 datasheet PDF 'XMP/EXPO Profile' row @ DDR5-5600",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF556C40BBK2-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "form_factor",
+          "normalized_value": "UDIMM",
+          "source_value": "288-Pin DIMM",
+          "source_evidence_location": "KF556C40BBK2-32 datasheet PDF headline '288-Pin DIMM' (non-ECC unbuffered per parts-search entry)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF556C40BBK2-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        }
+      ],
+      "classification": "MATCHED",
+      "notes": "",
+      "approved_by": "m31-curator",
+      "candidate_index": "044"
+    },
+    {
+      "category": "RAM",
+      "name": "Kingston Fury Beast 64GB (2x32GB) DDR5-5600 Kit",
+      "manufacturer": "Kingston",
+      "product_family": "Fury Beast",
+      "mpn": "KF556C40BBK2-64",
+      "per_sku_url": "https://www.kingston.com/datasheets/KF556C40BBK2-64.pdf",
+      "source_doc_revision": "kingston.com FURY datasheet PDF (kingston.com/datasheets/<MPN>.pdf), accessed 2026-11-30",
+      "spec": {
+        "ddr_generation": "DDR5",
+        "capacity_gb": 64,
+        "speed_mhz": 5600,
+        "modules": 2,
+        "voltage_v": 1.25,
+        "form_factor": "UDIMM"
+      },
+      "fields": [
+        {
+          "spec_field": "ddr_generation",
+          "normalized_value": "DDR5",
+          "source_value": "DDR5-5600",
+          "source_evidence_location": "KF556C40BBK2-64 datasheet PDF headline 'DDR5-5600 CL40'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF556C40BBK2-64.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "capacity_gb",
+          "normalized_value": 64,
+          "source_value": "64GB",
+          "source_evidence_location": "KF556C40BBK2-64 datasheet PDF headline capacity (kit of 2)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF556C40BBK2-64.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "speed_mhz",
+          "normalized_value": 5600,
+          "source_value": "DDR5-5600",
+          "source_evidence_location": "KF556C40BBK2-64 datasheet PDF headline + XMP/EXPO profile table",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF556C40BBK2-64.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "modules",
+          "normalized_value": 2,
+          "source_value": "kit of 2",
+          "source_evidence_location": "KF556C40BBK2-64 datasheet PDF headline 'kit of two ... x 2 pcs.'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF556C40BBK2-64.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "voltage_v",
+          "normalized_value": 1.25,
+          "source_value": "1.25V",
+          "source_evidence_location": "KF556C40BBK2-64 datasheet PDF 'XMP/EXPO Profile' row @ DDR5-5600",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF556C40BBK2-64.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "form_factor",
+          "normalized_value": "UDIMM",
+          "source_value": "288-Pin DIMM",
+          "source_evidence_location": "KF556C40BBK2-64 datasheet PDF headline '288-Pin DIMM' (non-ECC unbuffered per parts-search entry)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF556C40BBK2-64.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        }
+      ],
+      "classification": "MATCHED",
+      "notes": "",
+      "approved_by": "m31-curator",
+      "candidate_index": "045"
+    },
+    {
+      "category": "RAM",
+      "name": "Kingston Fury Beast 16GB (1x16GB) DDR5-6000 Module",
+      "manufacturer": "Kingston",
+      "product_family": "Fury Beast",
+      "mpn": "KF560C30BB-16",
+      "per_sku_url": "https://www.kingston.com/datasheets/KF560C30BB-16.pdf",
+      "source_doc_revision": "kingston.com FURY datasheet PDF (kingston.com/datasheets/<MPN>.pdf), accessed 2026-11-30",
+      "spec": {
+        "ddr_generation": "DDR5",
+        "capacity_gb": 16,
+        "speed_mhz": 6000,
+        "modules": 1,
+        "voltage_v": 1.4,
+        "form_factor": "UDIMM"
+      },
+      "fields": [
+        {
+          "spec_field": "ddr_generation",
+          "normalized_value": "DDR5",
+          "source_value": "DDR5-6000",
+          "source_evidence_location": "KF560C30BB-16 datasheet PDF headline 'DDR5-6000 CL30'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF560C30BB-16.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "capacity_gb",
+          "normalized_value": 16,
+          "source_value": "16GB",
+          "source_evidence_location": "KF560C30BB-16 datasheet PDF headline capacity (single module)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF560C30BB-16.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "speed_mhz",
+          "normalized_value": 6000,
+          "source_value": "DDR5-6000",
+          "source_evidence_location": "KF560C30BB-16 datasheet PDF headline + XMP/EXPO profile table",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF560C30BB-16.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "modules",
+          "normalized_value": 1,
+          "source_value": "single module",
+          "source_evidence_location": "KF560C30BB-16 datasheet PDF headline (no kit suffix, 1 module)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF560C30BB-16.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "voltage_v",
+          "normalized_value": 1.4,
+          "source_value": "1.4V",
+          "source_evidence_location": "KF560C30BB-16 datasheet PDF 'XMP/EXPO Profile' row @ DDR5-6000",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF560C30BB-16.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "form_factor",
+          "normalized_value": "UDIMM",
+          "source_value": "288-Pin DIMM",
+          "source_evidence_location": "KF560C30BB-16 datasheet PDF headline '288-Pin DIMM' (non-ECC unbuffered per parts-search entry)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF560C30BB-16.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        }
+      ],
+      "classification": "MATCHED",
+      "notes": "twin MPN (XMP-only variant, identical published fields): KF560C30BBE-16",
+      "approved_by": "m31-curator",
+      "candidate_index": "046",
+      "twins": [
+        "KF560C30BBE-16"
+      ]
+    },
+    {
+      "category": "RAM",
+      "name": "Kingston Fury Beast 32GB (1x32GB) DDR5-6000 Module",
+      "manufacturer": "Kingston",
+      "product_family": "Fury Beast",
+      "mpn": "KF560C30BB-32",
+      "per_sku_url": "https://www.kingston.com/datasheets/KF560C30BB-32.pdf",
+      "source_doc_revision": "kingston.com FURY datasheet PDF (kingston.com/datasheets/<MPN>.pdf), accessed 2026-11-30",
+      "spec": {
+        "ddr_generation": "DDR5",
+        "capacity_gb": 32,
+        "speed_mhz": 6000,
+        "modules": 1,
+        "voltage_v": 1.4,
+        "form_factor": "UDIMM"
+      },
+      "fields": [
+        {
+          "spec_field": "ddr_generation",
+          "normalized_value": "DDR5",
+          "source_value": "DDR5-6000",
+          "source_evidence_location": "KF560C30BB-32 datasheet PDF headline 'DDR5-6000 CL30'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF560C30BB-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "capacity_gb",
+          "normalized_value": 32,
+          "source_value": "32GB",
+          "source_evidence_location": "KF560C30BB-32 datasheet PDF headline capacity (single module)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF560C30BB-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "speed_mhz",
+          "normalized_value": 6000,
+          "source_value": "DDR5-6000",
+          "source_evidence_location": "KF560C30BB-32 datasheet PDF headline + XMP/EXPO profile table",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF560C30BB-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "modules",
+          "normalized_value": 1,
+          "source_value": "single module",
+          "source_evidence_location": "KF560C30BB-32 datasheet PDF headline (no kit suffix, 1 module)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF560C30BB-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "voltage_v",
+          "normalized_value": 1.4,
+          "source_value": "1.4V",
+          "source_evidence_location": "KF560C30BB-32 datasheet PDF 'XMP/EXPO Profile' row @ DDR5-6000",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF560C30BB-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "form_factor",
+          "normalized_value": "UDIMM",
+          "source_value": "288-Pin DIMM",
+          "source_evidence_location": "KF560C30BB-32 datasheet PDF headline '288-Pin DIMM' (non-ECC unbuffered per parts-search entry)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF560C30BB-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        }
+      ],
+      "classification": "MATCHED",
+      "notes": "twin MPN (XMP-only variant, identical published fields): KF560C30BBE-32",
+      "approved_by": "m31-curator",
+      "candidate_index": "047",
+      "twins": [
+        "KF560C30BBE-32"
+      ]
+    },
+    {
+      "category": "RAM",
+      "name": "Kingston Fury Beast 16GB (1x16GB) DDR5-5200 Module",
+      "manufacturer": "Kingston",
+      "product_family": "Fury Beast",
+      "mpn": "KF552C40BB-16",
+      "per_sku_url": "https://www.kingston.com/datasheets/KF552C40BB-16.pdf",
+      "source_doc_revision": "kingston.com FURY datasheet PDF (kingston.com/datasheets/<MPN>.pdf), accessed 2026-11-30",
+      "spec": {
+        "ddr_generation": "DDR5",
+        "capacity_gb": 16,
+        "speed_mhz": 5200,
+        "modules": 1,
+        "voltage_v": 1.25,
+        "form_factor": "UDIMM"
+      },
+      "fields": [
+        {
+          "spec_field": "ddr_generation",
+          "normalized_value": "DDR5",
+          "source_value": "DDR5-5200",
+          "source_evidence_location": "KF552C40BB-16 datasheet PDF headline 'DDR5-5200 CL40'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF552C40BB-16.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "capacity_gb",
+          "normalized_value": 16,
+          "source_value": "16GB",
+          "source_evidence_location": "KF552C40BB-16 datasheet PDF headline capacity (single module)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF552C40BB-16.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "speed_mhz",
+          "normalized_value": 5200,
+          "source_value": "DDR5-5200",
+          "source_evidence_location": "KF552C40BB-16 datasheet PDF headline + XMP/EXPO profile table",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF552C40BB-16.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "modules",
+          "normalized_value": 1,
+          "source_value": "single module",
+          "source_evidence_location": "KF552C40BB-16 datasheet PDF headline (no kit suffix, 1 module)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF552C40BB-16.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "voltage_v",
+          "normalized_value": 1.25,
+          "source_value": "1.25V",
+          "source_evidence_location": "KF552C40BB-16 datasheet PDF 'XMP/EXPO Profile' row @ DDR5-5200",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF552C40BB-16.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "form_factor",
+          "normalized_value": "UDIMM",
+          "source_value": "288-Pin DIMM",
+          "source_evidence_location": "KF552C40BB-16 datasheet PDF headline '288-Pin DIMM' (non-ECC unbuffered per parts-search entry)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF552C40BB-16.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        }
+      ],
+      "classification": "MATCHED",
+      "notes": "",
+      "approved_by": "m31-curator",
+      "candidate_index": "050"
+    },
+    {
+      "category": "RAM",
+      "name": "Kingston Fury Beast 32GB (1x32GB) DDR5-5200 Module",
+      "manufacturer": "Kingston",
+      "product_family": "Fury Beast",
+      "mpn": "KF552C40BB-32",
+      "per_sku_url": "https://www.kingston.com/datasheets/KF552C40BB-32.pdf",
+      "source_doc_revision": "kingston.com FURY datasheet PDF (kingston.com/datasheets/<MPN>.pdf), accessed 2026-11-30",
+      "spec": {
+        "ddr_generation": "DDR5",
+        "capacity_gb": 32,
+        "speed_mhz": 5200,
+        "modules": 1,
+        "voltage_v": 1.25,
+        "form_factor": "UDIMM"
+      },
+      "fields": [
+        {
+          "spec_field": "ddr_generation",
+          "normalized_value": "DDR5",
+          "source_value": "DDR5-5200",
+          "source_evidence_location": "KF552C40BB-32 datasheet PDF headline 'DDR5-5200 CL40'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF552C40BB-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "capacity_gb",
+          "normalized_value": 32,
+          "source_value": "32GB",
+          "source_evidence_location": "KF552C40BB-32 datasheet PDF headline capacity (single module)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF552C40BB-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "speed_mhz",
+          "normalized_value": 5200,
+          "source_value": "DDR5-5200",
+          "source_evidence_location": "KF552C40BB-32 datasheet PDF headline + XMP/EXPO profile table",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF552C40BB-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "modules",
+          "normalized_value": 1,
+          "source_value": "single module",
+          "source_evidence_location": "KF552C40BB-32 datasheet PDF headline (no kit suffix, 1 module)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF552C40BB-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "voltage_v",
+          "normalized_value": 1.25,
+          "source_value": "1.25V",
+          "source_evidence_location": "KF552C40BB-32 datasheet PDF 'XMP/EXPO Profile' row @ DDR5-5200",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF552C40BB-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "form_factor",
+          "normalized_value": "UDIMM",
+          "source_value": "288-Pin DIMM",
+          "source_evidence_location": "KF552C40BB-32 datasheet PDF headline '288-Pin DIMM' (non-ECC unbuffered per parts-search entry)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF552C40BB-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        }
+      ],
+      "classification": "MATCHED",
+      "notes": "",
+      "approved_by": "m31-curator",
+      "candidate_index": "051"
+    },
+    {
+      "category": "RAM",
+      "name": "Kingston Fury Beast 32GB (2x16GB) DDR5-5200 Kit",
+      "manufacturer": "Kingston",
+      "product_family": "Fury Beast",
+      "mpn": "KF552C40BBK2-32",
+      "per_sku_url": "https://www.kingston.com/datasheets/KF552C40BBK2-32.pdf",
+      "source_doc_revision": "kingston.com FURY datasheet PDF (kingston.com/datasheets/<MPN>.pdf), accessed 2026-11-30",
+      "spec": {
+        "ddr_generation": "DDR5",
+        "capacity_gb": 32,
+        "speed_mhz": 5200,
+        "modules": 2,
+        "voltage_v": 1.25,
+        "form_factor": "UDIMM"
+      },
+      "fields": [
+        {
+          "spec_field": "ddr_generation",
+          "normalized_value": "DDR5",
+          "source_value": "DDR5-5200",
+          "source_evidence_location": "KF552C40BBK2-32 datasheet PDF headline 'DDR5-5200 CL40'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF552C40BBK2-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "capacity_gb",
+          "normalized_value": 32,
+          "source_value": "32GB",
+          "source_evidence_location": "KF552C40BBK2-32 datasheet PDF headline capacity (kit of 2)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF552C40BBK2-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "speed_mhz",
+          "normalized_value": 5200,
+          "source_value": "DDR5-5200",
+          "source_evidence_location": "KF552C40BBK2-32 datasheet PDF headline + XMP/EXPO profile table",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF552C40BBK2-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "modules",
+          "normalized_value": 2,
+          "source_value": "kit of 2",
+          "source_evidence_location": "KF552C40BBK2-32 datasheet PDF headline 'kit of two ... x 2 pcs.'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF552C40BBK2-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "voltage_v",
+          "normalized_value": 1.25,
+          "source_value": "1.25V",
+          "source_evidence_location": "KF552C40BBK2-32 datasheet PDF 'XMP/EXPO Profile' row @ DDR5-5200",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF552C40BBK2-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "form_factor",
+          "normalized_value": "UDIMM",
+          "source_value": "288-Pin DIMM",
+          "source_evidence_location": "KF552C40BBK2-32 datasheet PDF headline '288-Pin DIMM' (non-ECC unbuffered per parts-search entry)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF552C40BBK2-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        }
+      ],
+      "classification": "MATCHED",
+      "notes": "",
+      "approved_by": "m31-curator",
+      "candidate_index": "052"
+    },
+    {
+      "category": "RAM",
+      "name": "Kingston Fury Beast 64GB (2x32GB) DDR5-5200 Kit",
+      "manufacturer": "Kingston",
+      "product_family": "Fury Beast",
+      "mpn": "KF552C40BBK2-64",
+      "per_sku_url": "https://www.kingston.com/datasheets/KF552C40BBK2-64.pdf",
+      "source_doc_revision": "kingston.com FURY datasheet PDF (kingston.com/datasheets/<MPN>.pdf), accessed 2026-11-30",
+      "spec": {
+        "ddr_generation": "DDR5",
+        "capacity_gb": 64,
+        "speed_mhz": 5200,
+        "modules": 2,
+        "voltage_v": 1.25,
+        "form_factor": "UDIMM"
+      },
+      "fields": [
+        {
+          "spec_field": "ddr_generation",
+          "normalized_value": "DDR5",
+          "source_value": "DDR5-5200",
+          "source_evidence_location": "KF552C40BBK2-64 datasheet PDF headline 'DDR5-5200 CL40'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF552C40BBK2-64.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "capacity_gb",
+          "normalized_value": 64,
+          "source_value": "64GB",
+          "source_evidence_location": "KF552C40BBK2-64 datasheet PDF headline capacity (kit of 2)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF552C40BBK2-64.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "speed_mhz",
+          "normalized_value": 5200,
+          "source_value": "DDR5-5200",
+          "source_evidence_location": "KF552C40BBK2-64 datasheet PDF headline + XMP/EXPO profile table",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF552C40BBK2-64.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "modules",
+          "normalized_value": 2,
+          "source_value": "kit of 2",
+          "source_evidence_location": "KF552C40BBK2-64 datasheet PDF headline 'kit of two ... x 2 pcs.'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF552C40BBK2-64.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "voltage_v",
+          "normalized_value": 1.25,
+          "source_value": "1.25V",
+          "source_evidence_location": "KF552C40BBK2-64 datasheet PDF 'XMP/EXPO Profile' row @ DDR5-5200",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF552C40BBK2-64.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "form_factor",
+          "normalized_value": "UDIMM",
+          "source_value": "288-Pin DIMM",
+          "source_evidence_location": "KF552C40BBK2-64 datasheet PDF headline '288-Pin DIMM' (non-ECC unbuffered per parts-search entry)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF552C40BBK2-64.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        }
+      ],
+      "classification": "MATCHED",
+      "notes": "",
+      "approved_by": "m31-curator",
+      "candidate_index": "053"
+    },
+    {
+      "category": "RAM",
+      "name": "Kingston Fury Renegade 32GB (2x16GB) DDR5-6000 Kit",
+      "manufacturer": "Kingston",
+      "product_family": "Fury Renegade",
+      "mpn": "KF560C32RSK2-32",
+      "per_sku_url": "https://www.kingston.com/datasheets/KF560C32RSK2-32.pdf",
+      "source_doc_revision": "kingston.com FURY datasheet PDF (kingston.com/datasheets/<MPN>.pdf), accessed 2026-11-30",
+      "spec": {
+        "ddr_generation": "DDR5",
+        "capacity_gb": 32,
+        "speed_mhz": 6000,
+        "modules": 2,
+        "voltage_v": 1.35,
+        "form_factor": "UDIMM"
+      },
+      "fields": [
+        {
+          "spec_field": "ddr_generation",
+          "normalized_value": "DDR5",
+          "source_value": "DDR5-6000",
+          "source_evidence_location": "KF560C32RSK2-32 datasheet PDF headline 'DDR5-6000 CL32'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF560C32RSK2-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "capacity_gb",
+          "normalized_value": 32,
+          "source_value": "32GB",
+          "source_evidence_location": "KF560C32RSK2-32 datasheet PDF headline capacity (kit of 2)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF560C32RSK2-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "speed_mhz",
+          "normalized_value": 6000,
+          "source_value": "DDR5-6000",
+          "source_evidence_location": "KF560C32RSK2-32 datasheet PDF headline + XMP/EXPO profile table",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF560C32RSK2-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "modules",
+          "normalized_value": 2,
+          "source_value": "kit of 2",
+          "source_evidence_location": "KF560C32RSK2-32 datasheet PDF headline 'kit of two ... x 2 pcs.'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF560C32RSK2-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "voltage_v",
+          "normalized_value": 1.35,
+          "source_value": "1.35V",
+          "source_evidence_location": "KF560C32RSK2-32 datasheet PDF 'XMP/EXPO Profile' row @ DDR5-6000",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF560C32RSK2-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "form_factor",
+          "normalized_value": "UDIMM",
+          "source_value": "288-Pin DIMM",
+          "source_evidence_location": "KF560C32RSK2-32 datasheet PDF headline '288-Pin DIMM' (non-ECC unbuffered per parts-search entry)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF560C32RSK2-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        }
+      ],
+      "classification": "MATCHED",
+      "notes": "",
+      "approved_by": "m31-curator",
+      "candidate_index": "054"
+    },
+    {
+      "category": "RAM",
+      "name": "Kingston Fury Renegade 64GB (2x32GB) DDR5-6000 Kit",
+      "manufacturer": "Kingston",
+      "product_family": "Fury Renegade",
+      "mpn": "KF560C32RSK2-64",
+      "per_sku_url": "https://www.kingston.com/datasheets/KF560C32RSK2-64.pdf",
+      "source_doc_revision": "kingston.com FURY datasheet PDF (kingston.com/datasheets/<MPN>.pdf), accessed 2026-11-30",
+      "spec": {
+        "ddr_generation": "DDR5",
+        "capacity_gb": 64,
+        "speed_mhz": 6000,
+        "modules": 2,
+        "voltage_v": 1.35,
+        "form_factor": "UDIMM"
+      },
+      "fields": [
+        {
+          "spec_field": "ddr_generation",
+          "normalized_value": "DDR5",
+          "source_value": "DDR5-6000",
+          "source_evidence_location": "KF560C32RSK2-64 datasheet PDF headline 'DDR5-6000 CL32'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF560C32RSK2-64.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "capacity_gb",
+          "normalized_value": 64,
+          "source_value": "64GB",
+          "source_evidence_location": "KF560C32RSK2-64 datasheet PDF headline capacity (kit of 2)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF560C32RSK2-64.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "speed_mhz",
+          "normalized_value": 6000,
+          "source_value": "DDR5-6000",
+          "source_evidence_location": "KF560C32RSK2-64 datasheet PDF headline + XMP/EXPO profile table",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF560C32RSK2-64.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "modules",
+          "normalized_value": 2,
+          "source_value": "kit of 2",
+          "source_evidence_location": "KF560C32RSK2-64 datasheet PDF headline 'kit of two ... x 2 pcs.'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF560C32RSK2-64.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "voltage_v",
+          "normalized_value": 1.35,
+          "source_value": "1.35V",
+          "source_evidence_location": "KF560C32RSK2-64 datasheet PDF 'XMP/EXPO Profile' row @ DDR5-6000",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF560C32RSK2-64.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "form_factor",
+          "normalized_value": "UDIMM",
+          "source_value": "288-Pin DIMM",
+          "source_evidence_location": "KF560C32RSK2-64 datasheet PDF headline '288-Pin DIMM' (non-ECC unbuffered per parts-search entry)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF560C32RSK2-64.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        }
+      ],
+      "classification": "MATCHED",
+      "notes": "",
+      "approved_by": "m31-curator",
+      "candidate_index": "055"
+    },
+    {
+      "category": "RAM",
+      "name": "Kingston Fury Renegade 32GB (2x16GB) DDR5-6400 Kit",
+      "manufacturer": "Kingston",
+      "product_family": "Fury Renegade",
+      "mpn": "KF564C32RSK2-32",
+      "per_sku_url": "https://www.kingston.com/datasheets/KF564C32RSK2-32.pdf",
+      "source_doc_revision": "kingston.com FURY datasheet PDF (kingston.com/datasheets/<MPN>.pdf), accessed 2026-11-30",
+      "spec": {
+        "ddr_generation": "DDR5",
+        "capacity_gb": 32,
+        "speed_mhz": 6400,
+        "modules": 2,
+        "voltage_v": 1.4,
+        "form_factor": "UDIMM"
+      },
+      "fields": [
+        {
+          "spec_field": "ddr_generation",
+          "normalized_value": "DDR5",
+          "source_value": "DDR5-6400",
+          "source_evidence_location": "KF564C32RSK2-32 datasheet PDF headline 'DDR5-6400 CL32'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF564C32RSK2-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "capacity_gb",
+          "normalized_value": 32,
+          "source_value": "32GB",
+          "source_evidence_location": "KF564C32RSK2-32 datasheet PDF headline capacity (kit of 2)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF564C32RSK2-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "speed_mhz",
+          "normalized_value": 6400,
+          "source_value": "DDR5-6400",
+          "source_evidence_location": "KF564C32RSK2-32 datasheet PDF headline + XMP/EXPO profile table",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF564C32RSK2-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "modules",
+          "normalized_value": 2,
+          "source_value": "kit of 2",
+          "source_evidence_location": "KF564C32RSK2-32 datasheet PDF headline 'kit of two ... x 2 pcs.'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF564C32RSK2-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "voltage_v",
+          "normalized_value": 1.4,
+          "source_value": "1.4V",
+          "source_evidence_location": "KF564C32RSK2-32 datasheet PDF 'XMP/EXPO Profile' row @ DDR5-6400",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF564C32RSK2-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "form_factor",
+          "normalized_value": "UDIMM",
+          "source_value": "288-Pin DIMM",
+          "source_evidence_location": "KF564C32RSK2-32 datasheet PDF headline '288-Pin DIMM' (non-ECC unbuffered per parts-search entry)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF564C32RSK2-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        }
+      ],
+      "classification": "MATCHED",
+      "notes": "",
+      "approved_by": "m31-curator",
+      "candidate_index": "056"
+    },
+    {
+      "category": "RAM",
+      "name": "Kingston Fury Renegade 64GB (2x32GB) DDR5-6400 Kit",
+      "manufacturer": "Kingston",
+      "product_family": "Fury Renegade",
+      "mpn": "KF564C32RSK2-64",
+      "per_sku_url": "https://www.kingston.com/datasheets/KF564C32RSK2-64.pdf",
+      "source_doc_revision": "kingston.com FURY datasheet PDF (kingston.com/datasheets/<MPN>.pdf), accessed 2026-11-30",
+      "spec": {
+        "ddr_generation": "DDR5",
+        "capacity_gb": 64,
+        "speed_mhz": 6400,
+        "modules": 2,
+        "voltage_v": 1.4,
+        "form_factor": "UDIMM"
+      },
+      "fields": [
+        {
+          "spec_field": "ddr_generation",
+          "normalized_value": "DDR5",
+          "source_value": "DDR5-6400",
+          "source_evidence_location": "KF564C32RSK2-64 datasheet PDF headline 'DDR5-6400 CL32'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF564C32RSK2-64.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "capacity_gb",
+          "normalized_value": 64,
+          "source_value": "64GB",
+          "source_evidence_location": "KF564C32RSK2-64 datasheet PDF headline capacity (kit of 2)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF564C32RSK2-64.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "speed_mhz",
+          "normalized_value": 6400,
+          "source_value": "DDR5-6400",
+          "source_evidence_location": "KF564C32RSK2-64 datasheet PDF headline + XMP/EXPO profile table",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF564C32RSK2-64.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "modules",
+          "normalized_value": 2,
+          "source_value": "kit of 2",
+          "source_evidence_location": "KF564C32RSK2-64 datasheet PDF headline 'kit of two ... x 2 pcs.'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF564C32RSK2-64.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "voltage_v",
+          "normalized_value": 1.4,
+          "source_value": "1.4V",
+          "source_evidence_location": "KF564C32RSK2-64 datasheet PDF 'XMP/EXPO Profile' row @ DDR5-6400",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF564C32RSK2-64.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "form_factor",
+          "normalized_value": "UDIMM",
+          "source_value": "288-Pin DIMM",
+          "source_evidence_location": "KF564C32RSK2-64 datasheet PDF headline '288-Pin DIMM' (non-ECC unbuffered per parts-search entry)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF564C32RSK2-64.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        }
+      ],
+      "classification": "MATCHED",
+      "notes": "",
+      "approved_by": "m31-curator",
+      "candidate_index": "057"
+    },
+    {
+      "category": "RAM",
+      "name": "Kingston Fury Renegade 32GB (2x16GB) DDR5-7200 Kit",
+      "manufacturer": "Kingston",
+      "product_family": "Fury Renegade",
+      "mpn": "KF572C38RSK2-32",
+      "per_sku_url": "https://www.kingston.com/datasheets/KF572C38RSK2-32.pdf",
+      "source_doc_revision": "kingston.com FURY datasheet PDF (kingston.com/datasheets/<MPN>.pdf), accessed 2026-11-30",
+      "spec": {
+        "ddr_generation": "DDR5",
+        "capacity_gb": 32,
+        "speed_mhz": 7200,
+        "modules": 2,
+        "voltage_v": 1.45,
+        "form_factor": "UDIMM"
+      },
+      "fields": [
+        {
+          "spec_field": "ddr_generation",
+          "normalized_value": "DDR5",
+          "source_value": "DDR5-7200",
+          "source_evidence_location": "KF572C38RSK2-32 datasheet PDF headline 'DDR5-7200 CL38'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF572C38RSK2-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "capacity_gb",
+          "normalized_value": 32,
+          "source_value": "32GB",
+          "source_evidence_location": "KF572C38RSK2-32 datasheet PDF headline capacity (kit of 2)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF572C38RSK2-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "speed_mhz",
+          "normalized_value": 7200,
+          "source_value": "DDR5-7200",
+          "source_evidence_location": "KF572C38RSK2-32 datasheet PDF headline + XMP/EXPO profile table",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF572C38RSK2-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "modules",
+          "normalized_value": 2,
+          "source_value": "kit of 2",
+          "source_evidence_location": "KF572C38RSK2-32 datasheet PDF headline 'kit of two ... x 2 pcs.'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF572C38RSK2-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "voltage_v",
+          "normalized_value": 1.45,
+          "source_value": "1.45V",
+          "source_evidence_location": "KF572C38RSK2-32 datasheet PDF 'XMP/EXPO Profile' row @ DDR5-7200",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF572C38RSK2-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        },
+        {
+          "spec_field": "form_factor",
+          "normalized_value": "UDIMM",
+          "source_value": "288-Pin DIMM",
+          "source_evidence_location": "KF572C38RSK2-32 datasheet PDF headline '288-Pin DIMM' (non-ECC unbuffered per parts-search entry)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.kingston.com/datasheets/KF572C38RSK2-32.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-30"
+        }
+      ],
+      "classification": "MATCHED",
+      "notes": "",
+      "approved_by": "m31-curator",
+      "candidate_index": "058"
+    },
+    {
+      "category": "RAM",
+      "name": "Kingston Fury Beast 32GB (2x16GB) DDR5-6000 Kit",
+      "manufacturer": "Kingston",
+      "product_family": "Fury Beast",
+      "mpn": "",
+      "per_sku_url": "",
+      "source_doc_revision": "",
+      "spec": {},
+      "fields": [],
+      "classification": "UNRESOLVED",
+      "replaced_by": "",
+      "notes": "Ambiguous twin MPN: KF560C30BBEK2-32 (CL30 @1.4V) and KF560C36BBEK2-32 (CL36 @1.35V) both exist; candidate name does not identify CL -> fail-closed",
+      "approved_by": "m31-curator",
+      "candidate_index": "048"
+    },
+    {
+      "category": "RAM",
+      "name": "Kingston Fury Beast 64GB (2x32GB) DDR5-6000 Kit",
+      "manufacturer": "Kingston",
+      "product_family": "Fury Beast",
+      "mpn": "",
+      "per_sku_url": "",
+      "source_doc_revision": "",
+      "spec": {},
+      "fields": [],
+      "classification": "UNRESOLVED",
+      "replaced_by": "",
+      "notes": "Ambiguous twin MPN: KF560C30BBEK2-64 (CL30 @1.4V) and KF560C36BBEK2-64 (CL36 @1.35V) both exist; candidate name does not identify CL -> fail-closed",
+      "approved_by": "m31-curator",
+      "candidate_index": "049"
+    },
+    {
+      "category": "RAM",
+      "name": "Kingston Fury Renegade 64GB (2x32GB) DDR5-7200 Kit",
+      "manufacturer": "Kingston",
+      "product_family": "Fury Renegade",
+      "mpn": "",
+      "per_sku_url": "",
+      "source_doc_revision": "",
+      "spec": {},
+      "fields": [],
+      "classification": "UNRESOLVED",
+      "replaced_by": "",
+      "notes": "No datasheet found for Renegade 64GB (2x32GB) DDR5-7200 kit MPN (KF572C38RSK2-64 / KF572C40RSK2-64 absent)",
+      "approved_by": "m31-curator",
+      "candidate_index": "059"
+    },
+    {
+      "category": "RAM",
+      "name": "Kingston Fury Beast DDR4 16GB (2x8GB) DDR4-3200 Kit",
+      "manufacturer": "Kingston",
+      "product_family": "Fury Beast DDR4",
+      "mpn": "",
+      "per_sku_url": "",
+      "source_doc_revision": "",
+      "spec": {},
+      "fields": [],
+      "classification": "UNRESOLVED",
+      "replaced_by": "",
+      "notes": "DDR4 Beast MPN naming differs (KF432C16BB* variants absent); needs separate datasheet search",
+      "approved_by": "m31-curator",
+      "candidate_index": "081"
+    },
+    {
+      "category": "RAM",
+      "name": "Kingston Fury Beast DDR4 32GB (2x16GB) DDR4-3200 Kit",
+      "manufacturer": "Kingston",
+      "product_family": "Fury Beast DDR4",
+      "mpn": "",
+      "per_sku_url": "",
+      "source_doc_revision": "",
+      "spec": {},
+      "fields": [],
+      "classification": "UNRESOLVED",
+      "replaced_by": "",
+      "notes": "DDR4 Beast MPN naming differs (KF432C16BB* variants absent); needs separate datasheet search",
+      "approved_by": "m31-curator",
+      "candidate_index": "082"
+    }
+  ],
+  "candidates": []
+}

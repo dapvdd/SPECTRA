@@ -1,0 +1,546 @@
+{
+  "042_beast_16_1x16_5600": {
+    "status": "OK",
+    "candidates": [
+      {
+        "mpn": "KF556C40BB-16",
+        "url": "https://www.kingston.com/datasheets/KF556C40BB-16.pdf",
+        "speed_mhz": 5600,
+        "cas_latency": 40,
+        "kit": false,
+        "capacity_gb": 16,
+        "profiles": [
+          [
+            "5600",
+            "1.25"
+          ],
+          [
+            "5200",
+            "1.25"
+          ],
+          [
+            "4800",
+            "1.1"
+          ]
+        ],
+        "voltage_v": 1.25
+      }
+    ]
+  },
+  "043_beast_32_1x32_5600": {
+    "status": "OK",
+    "candidates": [
+      {
+        "mpn": "KF556C40BB-32",
+        "url": "https://www.kingston.com/datasheets/KF556C40BB-32.pdf",
+        "speed_mhz": 5600,
+        "cas_latency": 40,
+        "kit": false,
+        "capacity_gb": 32,
+        "profiles": [
+          [
+            "5600",
+            "1.25"
+          ],
+          [
+            "5200",
+            "1.25"
+          ],
+          [
+            "4800",
+            "1.1"
+          ]
+        ],
+        "voltage_v": 1.25
+      }
+    ]
+  },
+  "044_beast_32_2x16_5600": {
+    "status": "OK",
+    "candidates": [
+      {
+        "mpn": "KF556C40BBK2-32",
+        "url": "https://www.kingston.com/datasheets/KF556C40BBK2-32.pdf",
+        "speed_mhz": 5600,
+        "cas_latency": 40,
+        "kit": true,
+        "capacity_gb": 32,
+        "modules": 2,
+        "profiles": [
+          [
+            "5600",
+            "1.25"
+          ],
+          [
+            "5200",
+            "1.25"
+          ],
+          [
+            "4800",
+            "1.1"
+          ]
+        ],
+        "voltage_v": 1.25
+      }
+    ]
+  },
+  "045_beast_64_2x32_5600": {
+    "status": "OK",
+    "candidates": [
+      {
+        "mpn": "KF556C40BBK2-64",
+        "url": "https://www.kingston.com/datasheets/KF556C40BBK2-64.pdf",
+        "speed_mhz": 5600,
+        "cas_latency": 40,
+        "kit": true,
+        "capacity_gb": 64,
+        "modules": 2,
+        "profiles": [
+          [
+            "5600",
+            "1.25"
+          ],
+          [
+            "5200",
+            "1.25"
+          ],
+          [
+            "4800",
+            "1.1"
+          ]
+        ],
+        "voltage_v": 1.25
+      }
+    ]
+  },
+  "046_beast_16_1x16_6000": {
+    "status": "OK",
+    "candidates": [
+      {
+        "mpn": "KF560C30BB-16",
+        "url": "https://www.kingston.com/datasheets/KF560C30BB-16.pdf",
+        "speed_mhz": 6000,
+        "cas_latency": 30,
+        "kit": false,
+        "capacity_gb": 16,
+        "profiles": [
+          [
+            "6000",
+            "1.4"
+          ],
+          [
+            "5600",
+            "1.25"
+          ],
+          [
+            "4800",
+            "1.1"
+          ]
+        ],
+        "voltage_v": 1.4
+      }
+    ]
+  },
+  "047_beast_32_1x32_6000": {
+    "status": "OK",
+    "candidates": [
+      {
+        "mpn": "KF560C30BB-32",
+        "url": "https://www.kingston.com/datasheets/KF560C30BB-32.pdf",
+        "speed_mhz": 6000,
+        "cas_latency": 30,
+        "kit": false,
+        "capacity_gb": 32,
+        "profiles": [
+          [
+            "6000",
+            "1.4"
+          ],
+          [
+            "5600",
+            "1.25"
+          ],
+          [
+            "4800",
+            "1.1"
+          ]
+        ],
+        "voltage_v": 1.4
+      }
+    ]
+  },
+  "048_beast_32_2x16_6000": {
+    "status": "OK",
+    "candidates": [
+      {
+        "mpn": "KF560C30BBEK2-32",
+        "url": "https://www.kingston.com/datasheets/KF560C30BBEK2-32.pdf",
+        "speed_mhz": 6000,
+        "cas_latency": 30,
+        "kit": true,
+        "capacity_gb": 32,
+        "modules": 2,
+        "profiles": [
+          [
+            "6000",
+            "1.4"
+          ],
+          [
+            "5600",
+            "1.25"
+          ],
+          [
+            "6000",
+            "1.4"
+          ],
+          [
+            "5600",
+            "1.25"
+          ]
+        ],
+        "voltage_v": 1.4
+      },
+      {
+        "mpn": "KF560C36BBEK2-32",
+        "url": "https://www.kingston.com/datasheets/KF560C36BBEK2-32.pdf",
+        "speed_mhz": 6000,
+        "cas_latency": 36,
+        "kit": true,
+        "capacity_gb": 32,
+        "modules": 2,
+        "profiles": [
+          [
+            "6000",
+            "1.35"
+          ],
+          [
+            "5600",
+            "1.25"
+          ],
+          [
+            "6000",
+            "1.35"
+          ],
+          [
+            "5600",
+            "1.25"
+          ]
+        ],
+        "voltage_v": 1.35
+      }
+    ]
+  },
+  "049_beast_64_2x32_6000": {
+    "status": "OK",
+    "candidates": [
+      {
+        "mpn": "KF560C30BBEK2-64",
+        "url": "https://www.kingston.com/datasheets/KF560C30BBEK2-64.pdf",
+        "speed_mhz": 6000,
+        "cas_latency": 30,
+        "kit": true,
+        "capacity_gb": 64,
+        "modules": 2,
+        "profiles": [
+          [
+            "6000",
+            "1.4"
+          ],
+          [
+            "5600",
+            "1.25"
+          ],
+          [
+            "6000",
+            "1.4"
+          ],
+          [
+            "5600",
+            "1.25"
+          ]
+        ],
+        "voltage_v": 1.4
+      },
+      {
+        "mpn": "KF560C36BBEK2-64",
+        "url": "https://www.kingston.com/datasheets/KF560C36BBEK2-64.pdf",
+        "speed_mhz": 6000,
+        "cas_latency": 36,
+        "kit": true,
+        "capacity_gb": 64,
+        "modules": 2,
+        "profiles": [
+          [
+            "6000",
+            "1.35"
+          ],
+          [
+            "5600",
+            "1.25"
+          ],
+          [
+            "6000",
+            "1.35"
+          ],
+          [
+            "5600",
+            "1.25"
+          ]
+        ],
+        "voltage_v": 1.35
+      }
+    ]
+  },
+  "050_beast_16_1x16_5200": {
+    "status": "OK",
+    "candidates": [
+      {
+        "mpn": "KF552C40BB-16",
+        "url": "https://www.kingston.com/datasheets/KF552C40BB-16.pdf",
+        "speed_mhz": 5200,
+        "cas_latency": 40,
+        "kit": false,
+        "capacity_gb": 16,
+        "profiles": [
+          [
+            "5200",
+            "1.25"
+          ],
+          [
+            "4800",
+            "1.1"
+          ]
+        ],
+        "voltage_v": 1.25
+      }
+    ]
+  },
+  "051_beast_32_1x32_5200": {
+    "status": "OK",
+    "candidates": [
+      {
+        "mpn": "KF552C40BB-32",
+        "url": "https://www.kingston.com/datasheets/KF552C40BB-32.pdf",
+        "speed_mhz": 5200,
+        "cas_latency": 40,
+        "kit": false,
+        "capacity_gb": 32,
+        "profiles": [
+          [
+            "5200",
+            "1.25"
+          ],
+          [
+            "4800",
+            "1.1"
+          ]
+        ],
+        "voltage_v": 1.25
+      }
+    ]
+  },
+  "052_beast_32_2x16_5200": {
+    "status": "OK",
+    "candidates": [
+      {
+        "mpn": "KF552C40BBK2-32",
+        "url": "https://www.kingston.com/datasheets/KF552C40BBK2-32.pdf",
+        "speed_mhz": 5200,
+        "cas_latency": 40,
+        "kit": true,
+        "capacity_gb": 32,
+        "modules": 2,
+        "profiles": [
+          [
+            "5200",
+            "1.25"
+          ],
+          [
+            "4800",
+            "1.1"
+          ]
+        ],
+        "voltage_v": 1.25
+      }
+    ]
+  },
+  "053_beast_64_2x32_5200": {
+    "status": "OK",
+    "candidates": [
+      {
+        "mpn": "KF552C40BBK2-64",
+        "url": "https://www.kingston.com/datasheets/KF552C40BBK2-64.pdf",
+        "speed_mhz": 5200,
+        "cas_latency": 40,
+        "kit": true,
+        "capacity_gb": 64,
+        "modules": 2,
+        "profiles": [
+          [
+            "5200",
+            "1.25"
+          ],
+          [
+            "4800",
+            "1.1"
+          ]
+        ],
+        "voltage_v": 1.25
+      }
+    ]
+  },
+  "054_reneg_32_2x16_6000": {
+    "status": "OK",
+    "candidates": [
+      {
+        "mpn": "KF560C32RSK2-32",
+        "url": "https://www.kingston.com/datasheets/KF560C32RSK2-32.pdf",
+        "speed_mhz": 6000,
+        "cas_latency": 32,
+        "kit": true,
+        "capacity_gb": 32,
+        "modules": 2,
+        "profiles": [
+          [
+            "6000",
+            "1.35"
+          ],
+          [
+            "5600",
+            "1.25"
+          ],
+          [
+            "4800",
+            "1.1"
+          ]
+        ],
+        "voltage_v": 1.35
+      }
+    ]
+  },
+  "055_reneg_64_2x32_6000": {
+    "status": "OK",
+    "candidates": [
+      {
+        "mpn": "KF560C32RSK2-64",
+        "url": "https://www.kingston.com/datasheets/KF560C32RSK2-64.pdf",
+        "speed_mhz": 6000,
+        "cas_latency": 32,
+        "kit": true,
+        "capacity_gb": 64,
+        "modules": 2,
+        "profiles": [
+          [
+            "6000",
+            "1.35"
+          ],
+          [
+            "5600",
+            "1.25"
+          ],
+          [
+            "4800",
+            "1.1"
+          ]
+        ],
+        "voltage_v": 1.35
+      }
+    ]
+  },
+  "056_reneg_32_2x16_6400": {
+    "status": "OK",
+    "candidates": [
+      {
+        "mpn": "KF564C32RSK2-32",
+        "url": "https://www.kingston.com/datasheets/KF564C32RSK2-32.pdf",
+        "speed_mhz": 6400,
+        "cas_latency": 32,
+        "kit": true,
+        "capacity_gb": 32,
+        "modules": 2,
+        "profiles": [
+          [
+            "6400",
+            "1.4"
+          ],
+          [
+            "6000",
+            "1.35"
+          ],
+          [
+            "4800",
+            "1.1"
+          ]
+        ],
+        "voltage_v": 1.4
+      }
+    ]
+  },
+  "057_reneg_64_2x32_6400": {
+    "status": "OK",
+    "candidates": [
+      {
+        "mpn": "KF564C32RSK2-64",
+        "url": "https://www.kingston.com/datasheets/KF564C32RSK2-64.pdf",
+        "speed_mhz": 6400,
+        "cas_latency": 32,
+        "kit": true,
+        "capacity_gb": 64,
+        "modules": 2,
+        "profiles": [
+          [
+            "6400",
+            "1.4"
+          ],
+          [
+            "6000",
+            "1.35"
+          ],
+          [
+            "4800",
+            "1.1"
+          ]
+        ],
+        "voltage_v": 1.4
+      }
+    ]
+  },
+  "058_reneg_32_2x16_7200": {
+    "status": "OK",
+    "candidates": [
+      {
+        "mpn": "KF572C38RSK2-32",
+        "url": "https://www.kingston.com/datasheets/KF572C38RSK2-32.pdf",
+        "speed_mhz": 7200,
+        "cas_latency": 38,
+        "kit": true,
+        "capacity_gb": 32,
+        "modules": 2,
+        "profiles": [
+          [
+            "7200",
+            "1.45"
+          ],
+          [
+            "6800",
+            "1.4"
+          ],
+          [
+            "6400",
+            "1.4"
+          ]
+        ],
+        "voltage_v": 1.45
+      }
+    ]
+  },
+  "059_reneg_64_2x32_7200": {
+    "status": "NO_MPN_FOUND"
+  },
+  "081_beast_d4_16_2x8_3200": {
+    "status": "NO_MPN_FOUND"
+  },
+  "082_beast_d4_32_2x16_3200": {
+    "status": "NO_MPN_FOUND"
+  }
+}
