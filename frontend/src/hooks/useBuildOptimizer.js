@@ -28,6 +28,7 @@ export function useBuildOptimizer(components, { profileKey, powerLimitW } = {}) 
 
   const serialized = JSON.stringify(components || {});
   const optionsKey = JSON.stringify({ profileKey, powerLimitW });
+  const skipped = !hasOptimizableSlot(JSON.parse(serialized));
 
   useEffect(() => {
     let isCancelled = false;
@@ -85,7 +86,7 @@ export function useBuildOptimizer(components, { profileKey, powerLimitW } = {}) 
     };
   }, [serialized, optionsKey]);
 
-  return { swaps, ...meta, loading, error, skipped: !hasOptimizableSlot(parsed) };
+  return { swaps, ...meta, loading, error, skipped };
 }
 
 export default useBuildOptimizer;
