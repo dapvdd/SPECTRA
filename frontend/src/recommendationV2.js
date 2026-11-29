@@ -168,6 +168,9 @@ export const formatRecommendationV2Candidate = (candidate) => {
     name: candidate?.hardware_name || "",
     stars: Math.max(0, Math.min(5, Number(candidate?.stars ?? 0))),
     confidence: candidate?.confidence || "unknown",
+    effectiveScore: typeof candidate?.effective_score === "number"
+      ? candidate.effective_score
+      : null,
     scenarios: SCENARIO_ORDER.filter((key) => scenarioScores[key]).map((key) =>
       formatScenarioEntry(key, scenarioScores[key]),
     ),
@@ -180,5 +183,44 @@ export const formatRecommendationV2Candidate = (candidate) => {
       ? evidence.benchmark_families
       : [],
     profileLabel: formatProfileLabel(candidate?.profile_key),
+  };
+};
+
+/**
+ * M5: the candidate bar value — same weighted effective score the engine
+ * ranks by (single source of truth). Null-safe: UNKNOWN stays null, the UI
+ * renders an em-dash, never 0.
+ */
+export const formatConstraintEcho = (echo) => {
+  const source = echo || {};
+  return Object.keys(source).map((name) => ({
+    name,
+    value: source[name]?.value ?? null,
+    classification: source[name]?.classification || "unknown",
+    notes: Array.isArray(source[name]?.notes) ? source[name].notes : [],
+  }));
+};
+
+export const formatOptimizationResponse = (payload) => {
+  const source = payload || {};
+  const swaps = Array.isArray(source.swaps) ? source.swaps : [];
+  return {
+    optimizerVersion: source.optimizer_version || null,
+    swaps: swaps.map((swap) => ({
+      slot: swap?.target_slot ?? null,
+      removeId: swap?.remove_hardware_id ?? null,
+      removeName: swap?.remove_hardware_name ?? null,
+      suggestId: swap?.candidate_hint?.hardware_id ?? null,
+      suggestName: swap?.candidate_hint?.hardware_name ?? null,
+      before: typeof swap?.before_score === "number" ? swap.before_score : null,
+      after: typeof swap?.after_score === "number" ? swap.after_score : null,
+      improvement: typeof swap?.improvement === "number" ? swap.improvement : null,
+      scenario: swap?.scenario ?? null,
+      evidenceBasis: swap?.evidence_basis ?? null,
+      rationale: swap?.rationale ?? null,
+      tradeOffs: Array.isArray(swap?.trade_offs) ? swap.trade_offs : [],
+    })),
+    constraintsEcho: formatConstraintEcho(source.constraints_echo),
+    profile: source.profile_key ?? null,
   };
 };

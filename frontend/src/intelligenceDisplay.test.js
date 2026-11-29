@@ -21,6 +21,8 @@ import {
   formatRecommendationV2Candidate,
   formatScenarioEntry,
   formatScenarioSet,
+  formatOptimizationResponse,
+  formatConstraintEcho,
   SCENARIO_LABELS,
   CONSTRAINT_CLASSIFICATIONS,
 } from "./recommendationV2.js";
@@ -188,4 +190,73 @@ test("formatRecommendationV2Candidate tolerates missing fields", () => {
 
 test("constraint classification vocabulary is closed", () => {
   assert.deepEqual(CONSTRAINT_CLASSIFICATIONS, ["hard", "soft", "unknown", "estimated"]);
+});
+
+// ----------------------------------------------- M5 optimizer formatters ---
+
+test("formatRecommendationV2Candidate passes effective_score through (null-safe)", () => {
+  const withScore = formatRecommendationV2Candidate({
+    rank: 1, hardware_id: 42, hardware_name: "CPU X",
+    scenario_scores: {}, stars: 4, confidence: "high",
+    effective_score: 4.1234,
+  });
+  assert.equal(withScore.effectiveScore, 4.1234);
+
+  const withoutScore = formatRecommendationV2Candidate({
+    rank: 2, hardware_id: 43, hardware_name: "CPU Y",
+    scenario_scores: {}, stars: 3, confidence: "medium",
+  });
+  assert.equal(withoutScore.effectiveScore, null);
+});
+
+test("formatOptimizationResponse maps swap rows with flat fields", () => {
+  const formatted = formatOptimizationResponse({
+    optimizer_version: "OPT-v1.0",
+    swaps: [
+      {
+        target_slot: "gpu",
+        remove_hardware_id: 7,
+        remove_hardware_name: "RTX 5060",
+        candidate_hint: { hardware_id: 112, hardware_name: "RTX" },
+        before_score: 3.2,
+        after_score: 4.1,
+        improvement: 0.9,
+        scenario: "gaming",
+        evidence_basis: "benchmarks",
+        rationale: "higher effective score",
+        trade_offs: [],
+      },
+    ],
+    constraints_echo: {
+      budget: { value: null, classification: "unknown", notes: ["no price data"] },
+    },
+    profile_key: "esports_gaming",
+  });
+  assert.equal(formatted.optimizerVersion, "OPT-v1.0");
+  assert.equal(formatted.swaps.length, 1);
+  const row = formatted.swaps[0];
+  assert.equal(row.slot, "gpu");
+  assert.equal(row.suggestId, 112);
+  assert.equal(row.suggestName, "RTX");
+  assert.equal(row.before, 3.2);
+  assert.equal(row.after, 4.1);
+  assert.equal(row.improvement, 0.9);
+  assert.ok("scenario" in row);
+  assert.ok("evidenceBasis" in row);
+  assert.ok("rationale" in row);
+  assert.deepEqual(row.tradeOffs, []);
+  assert.deepEqual(
+    formatted.constraintsEcho,
+    [{ name: "budget", value: null, classification: "unknown", notes: ["no price data"] }],
+  );
+  assert.equal(formatted.profile, "esports_gaming");
+});
+
+test("formatConstraintEcho maps entries flat", () => {
+  const entries = formatConstraintEcho({
+    budget: { value: null, classification: "unknown", notes: ["no price data"] },
+  });
+  assert.deepEqual(entries, [
+    { name: "budget", value: null, classification: "unknown", notes: ["no price data"] },
+  ]);
 });

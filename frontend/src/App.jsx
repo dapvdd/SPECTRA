@@ -8,6 +8,7 @@ import { HardwareSlotVisual } from "./components/HardwareVisual.jsx";
 import { SuitabilityCard } from "./components/SuitabilityCard.jsx";
 import { ScenarioRatings } from "./components/ScenarioRatings.jsx";
 import { BuildIntelligencePanel } from "./components/BuildIntelligencePanel.jsx";
+import { IntelligenceWorkspace } from "./components/IntelligenceWorkspace.jsx"; /* M5 */
 import {
   CATEGORIES } from "./suitabilityDisplay.js";
 import { useSuitability } from "./hooks/useSuitability.js";
@@ -2813,6 +2814,9 @@ function App() {
   const [visibleCount, setVisibleCount] = useState(12);
   const [selectedHardware, setSelectedHardware] = useState(null);
   const [detailView, setDetailView] = useState(false);
+  /* M5: standalone Intelligence workspace (state-driven view swap, not
+     anchor scroll). Hidden catalog/compare sections reuse detail-hidden. */
+  const [intelligenceView, setIntelligenceView] = useState(false);
   const [detailLoading, setDetailLoading] = useState(false);
   const [detailError, setDetailError] = useState("");
   const [showFit, setShowFit] = useState(false);
@@ -3465,6 +3469,35 @@ function App() {
 
     if (!alreadySelected) {
       loadBuildSlotDetail(hardware.type, hardware.id);
+    }
+  };
+
+  /* M5: Apply in the optimizer panel. Full addToBuild parity (chat token
+     reset + setBuildConfig + loadBuildSlotDetail). The suggested id may not
+     be in any loaded catalog slice: look it up in already-loaded state
+     (build details, catalog page), else fetch the detail by id. Detail
+     payloads carry uppercase types ("CPU"/"GPU") satisfying setBuildComponent. */
+  const handleApplySwap = (slotKey, hardwareId) => {
+    const type = slotKey === "cpu" ? "CPU" : slotKey === "gpu" ? "GPU" : null;
+    if (!type || hardwareId == null) {
+      return;
+    }
+
+    const loaded =
+      getBuildSlotDetail(buildDetailState, type)?.id === hardwareId
+        ? getBuildSlotDetail(buildDetailState, type)
+        : hardware.find((item) => item.id === hardwareId && item.type === type);
+
+    if (loaded) {
+      addToBuild(loaded);
+    } else {
+      requestHardwareDetail(hardwareId)
+        .then((data) => {
+          if (data) {
+            addToBuild(data);
+          }
+        })
+        .catch(() => {});
     }
   };
 
@@ -4162,6 +4195,15 @@ function App() {
             Build
           </a>
 
+          <button
+            type="button"
+            className="nav-link nav-link-button"
+            aria-pressed={intelligenceView}
+            onClick={() => setIntelligenceView(true)}
+          >
+            Intelligence
+          </button>
+
           <a href="#about" className="nav-link">
             About
           </a>
@@ -4355,12 +4397,33 @@ function App() {
         </section>
       )}
 
+      {intelligenceView && (
+        <section id="intelligence" className="intelligence-section" aria-labelledby="intelligence-title">
+          <div className="section-head">
+            <div className="section-head-text">
+              <p className="eyebrow">INTELLIGENCE</p>
+              <h2 id="intelligence-title" tabIndex={-1}>
+                Intelligence Workspace
+              </h2>
+            </div>
+            <button
+              type="button"
+              className="selection-clear-button"
+              onClick={() => setIntelligenceView(false)}
+            >
+              Back to catalog
+            </button>
+          </div>
+          <IntelligenceWorkspace onApplySwap={handleApplySwap} buildComponents={buildSlotIds} />
+        </section>
+      )}
+
       <section id="explore" className="hardware-section">
         <div className="section-head" id="explore-top-wrap">
           <div className="section-head-text">
             <p className="eyebrow">CATALOG</p>
 
-            <h2 id="explore-top" tabIndex={-1} className={detailView ? "detail-hidden" : ""}>
+            <h2 id="explore-top" tabIndex={-1} className={detailView || intelligenceView ? "detail-hidden" : ""}>
               Explore Hardware
             </h2>
           </div>
@@ -4501,7 +4564,7 @@ function App() {
         </div>
 
         <div
-          className={detailView ? "catalog-content detail-hidden" : "catalog-content"}
+          className={detailView || intelligenceView ? "catalog-content detail-hidden" : "catalog-content"}
           aria-busy={hardwareLoading}
         >
           {hardwareLoading ? (
@@ -4857,7 +4920,7 @@ function App() {
 
         <section
           id="compare"
-          className={`comparison-section ${detailView ? "detail-hidden" : ""}`}
+          className={`comparison-section ${detailView || intelligenceView ? "detail-hidden" : ""}`}
           aria-labelledby="compare-title"
         >
           <div className="section-head">
