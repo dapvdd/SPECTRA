@@ -69,3 +69,17 @@ test("applyError surfaces in the optimizer panel, silent catch removed", () => {
   );
   assert.ok(panelSource.includes("applyError"), "panel must render applyError");
 });
+
+test("nav anchors close the intelligence workspace", () => {
+  const appSource = readFileSync(new URL("./App.jsx", import.meta.url), "utf8");
+  const navBlock = appSource.slice(
+    appSource.indexOf('className="nav-links"'),
+    appSource.indexOf("</nav>"),
+  );
+  const anchorCount = (navBlock.match(/<a\b/g) || []).length;
+  const closeCalls = (navBlock.match(/setIntelligenceView\(false\)/g) || []).length;
+  assert.ok(
+    closeCalls >= anchorCount,
+    "every nav anchor must close the workspace onClick",
+  );
+});

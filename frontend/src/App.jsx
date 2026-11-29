@@ -4190,15 +4190,15 @@ function App() {
         <div className="logo">SPECTRA</div>
 
         <div className="nav-links">
-          <a href="#explore" className="nav-link">
+          <a href="#explore" className="nav-link" onClick={() => setIntelligenceView(false)}>
             Explore
           </a>
 
-          <a href="#compare" className="nav-link">
+          <a href="#compare" className="nav-link" onClick={() => setIntelligenceView(false)}>
             Compare
           </a>
 
-          <a href="#build" className="nav-link">
+          <a href="#build" className="nav-link" onClick={() => setIntelligenceView(false)}>
             Build
           </a>
 
@@ -4211,7 +4211,7 @@ function App() {
             Intelligence
           </button>
 
-          <a href="#about" className="nav-link">
+          <a href="#about" className="nav-link" onClick={() => setIntelligenceView(false)}>
             About
           </a>
         </div>
@@ -4421,7 +4421,11 @@ function App() {
               Back to catalog
             </button>
           </div>
-          <IntelligenceWorkspace onApplySwap={handleApplySwap} buildComponents={buildSlotIds} />
+          <IntelligenceWorkspace
+            onApplySwap={handleApplySwap}
+            buildComponents={buildSlotIds}
+            applyError={applyError}
+          />
         </section>
       )}
 
