@@ -1,0 +1,996 @@
+{
+  "manifest_version": 1,
+  "source": "m7 Seasonic PSU research (seasonic.com family spec tables)",
+  "verified_skus": [
+    {
+      "category": "PSU",
+      "name": "Seasonic Focus GX 550W",
+      "manufacturer": "Seasonic",
+      "product_family": "Focus GX",
+      "mpn": "FOCUS-GX-550",
+      "per_sku_url": "https://seasonic.com/focus-gx/",
+      "source_doc_revision": "seasonic.com Focus GX page, accessed 2026-11-29",
+      "spec": {
+        "wattage": 550,
+        "efficiency_rating": "80 Plus Gold",
+        "modular": true
+      },
+      "fields": [
+        {
+          "spec_field": "wattage",
+          "normalized_value": 550,
+          "source_value": "Total continuous power: 550 W",
+          "source_evidence_location": "seasonic.com Focus GX spec table, 'Total continuous power' row (550 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-gx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "efficiency_rating",
+          "normalized_value": "80 Plus Gold",
+          "source_value": "80PLUS Gold",
+          "source_evidence_location": "seasonic.com Focus GX spec table, '80PLUS' row (550 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-gx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "modular",
+          "normalized_value": true,
+          "source_value": "Fully Modular",
+          "source_evidence_location": "seasonic.com Focus GX spec table, 'Modularity' row (550 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-gx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        }
+      ],
+      "classification": "MATCHED",
+      "replaced_by": "",
+      "notes": "",
+      "approved_by": "m31-curator",
+      "candidate_index": "338"
+    },
+    {
+      "category": "PSU",
+      "name": "Seasonic Focus GX 650W",
+      "manufacturer": "Seasonic",
+      "product_family": "Focus GX",
+      "mpn": "FOCUS-GX-650",
+      "per_sku_url": "https://seasonic.com/focus-gx/",
+      "source_doc_revision": "seasonic.com Focus GX page, accessed 2026-11-29",
+      "spec": {
+        "wattage": 650,
+        "efficiency_rating": "80 Plus Gold",
+        "modular": true
+      },
+      "fields": [
+        {
+          "spec_field": "wattage",
+          "normalized_value": 650,
+          "source_value": "Total continuous power: 650 W",
+          "source_evidence_location": "seasonic.com Focus GX spec table, 'Total continuous power' row (650 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-gx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "efficiency_rating",
+          "normalized_value": "80 Plus Gold",
+          "source_value": "80PLUS Gold",
+          "source_evidence_location": "seasonic.com Focus GX spec table, '80PLUS' row (650 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-gx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "modular",
+          "normalized_value": true,
+          "source_value": "Fully Modular",
+          "source_evidence_location": "seasonic.com Focus GX spec table, 'Modularity' row (650 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-gx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        }
+      ],
+      "classification": "MATCHED",
+      "replaced_by": "",
+      "notes": "",
+      "approved_by": "m31-curator",
+      "candidate_index": "339"
+    },
+    {
+      "category": "PSU",
+      "name": "Seasonic Focus GX 750W",
+      "manufacturer": "Seasonic",
+      "product_family": "Focus GX",
+      "mpn": "FOCUS-GX-750",
+      "per_sku_url": "https://seasonic.com/focus-gx/",
+      "source_doc_revision": "seasonic.com Focus GX page, accessed 2026-11-29",
+      "spec": {
+        "wattage": 750,
+        "efficiency_rating": "80 Plus Gold",
+        "modular": true
+      },
+      "fields": [
+        {
+          "spec_field": "wattage",
+          "normalized_value": 750,
+          "source_value": "Total continuous power: 750 W",
+          "source_evidence_location": "seasonic.com Focus GX spec table, 'Total continuous power' row (750 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-gx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "efficiency_rating",
+          "normalized_value": "80 Plus Gold",
+          "source_value": "80PLUS Gold",
+          "source_evidence_location": "seasonic.com Focus GX spec table, '80PLUS' row (750 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-gx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "modular",
+          "normalized_value": true,
+          "source_value": "Fully Modular",
+          "source_evidence_location": "seasonic.com Focus GX spec table, 'Modularity' row (750 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-gx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        }
+      ],
+      "classification": "MATCHED",
+      "replaced_by": "",
+      "notes": "",
+      "approved_by": "m31-curator",
+      "candidate_index": "340"
+    },
+    {
+      "category": "PSU",
+      "name": "Seasonic Focus GX 850W",
+      "manufacturer": "Seasonic",
+      "product_family": "Focus GX",
+      "mpn": "FOCUS-GX-850",
+      "per_sku_url": "https://seasonic.com/focus-gx/",
+      "source_doc_revision": "seasonic.com Focus GX page, accessed 2026-11-29",
+      "spec": {
+        "wattage": 850,
+        "efficiency_rating": "80 Plus Gold",
+        "modular": true
+      },
+      "fields": [
+        {
+          "spec_field": "wattage",
+          "normalized_value": 850,
+          "source_value": "Total continuous power: 850 W",
+          "source_evidence_location": "seasonic.com Focus GX spec table, 'Total continuous power' row (850 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-gx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "efficiency_rating",
+          "normalized_value": "80 Plus Gold",
+          "source_value": "80PLUS Gold",
+          "source_evidence_location": "seasonic.com Focus GX spec table, '80PLUS' row (850 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-gx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "modular",
+          "normalized_value": true,
+          "source_value": "Fully Modular",
+          "source_evidence_location": "seasonic.com Focus GX spec table, 'Modularity' row (850 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-gx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        }
+      ],
+      "classification": "MATCHED",
+      "replaced_by": "",
+      "notes": "",
+      "approved_by": "m31-curator",
+      "candidate_index": "341"
+    },
+    {
+      "category": "PSU",
+      "name": "Seasonic Focus GX-ATX 3 850W",
+      "manufacturer": "Seasonic",
+      "product_family": "Focus GX-ATX 3",
+      "mpn": "FOCUS-GX-ATX-3-850",
+      "per_sku_url": "https://seasonic.com/focus-gx-atx-3/",
+      "source_doc_revision": "seasonic.com Focus GX-ATX 3 page, accessed 2026-11-29",
+      "spec": {
+        "wattage": 850,
+        "efficiency_rating": "80 Plus Gold",
+        "modular": true
+      },
+      "fields": [
+        {
+          "spec_field": "wattage",
+          "normalized_value": 850,
+          "source_value": "Total continuous power: 850 W",
+          "source_evidence_location": "seasonic.com Focus GX-ATX 3 spec table, 'Total continuous power' row (850 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-gx-atx-3/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "efficiency_rating",
+          "normalized_value": "80 Plus Gold",
+          "source_value": "80PLUS Gold",
+          "source_evidence_location": "seasonic.com Focus GX-ATX 3 spec table, '80PLUS' row (850 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-gx-atx-3/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "modular",
+          "normalized_value": true,
+          "source_value": "Fully Modular",
+          "source_evidence_location": "seasonic.com Focus GX-ATX 3 spec table, 'Modularity' row (850 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-gx-atx-3/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        }
+      ],
+      "classification": "MATCHED",
+      "replaced_by": "",
+      "notes": "",
+      "approved_by": "m31-curator",
+      "candidate_index": "342"
+    },
+    {
+      "category": "PSU",
+      "name": "Seasonic Focus GX-ATX 3 1000W",
+      "manufacturer": "Seasonic",
+      "product_family": "Focus GX-ATX 3",
+      "mpn": "FOCUS-GX-ATX-3-1000",
+      "per_sku_url": "https://seasonic.com/focus-gx-atx-3/",
+      "source_doc_revision": "seasonic.com Focus GX-ATX 3 page, accessed 2026-11-29",
+      "spec": {
+        "wattage": 1000,
+        "efficiency_rating": "80 Plus Gold",
+        "modular": true
+      },
+      "fields": [
+        {
+          "spec_field": "wattage",
+          "normalized_value": 1000,
+          "source_value": "Total continuous power: 1000 W",
+          "source_evidence_location": "seasonic.com Focus GX-ATX 3 spec table, 'Total continuous power' row (1000 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-gx-atx-3/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "efficiency_rating",
+          "normalized_value": "80 Plus Gold",
+          "source_value": "80PLUS Gold",
+          "source_evidence_location": "seasonic.com Focus GX-ATX 3 spec table, '80PLUS' row (1000 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-gx-atx-3/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "modular",
+          "normalized_value": true,
+          "source_value": "Fully Modular",
+          "source_evidence_location": "seasonic.com Focus GX-ATX 3 spec table, 'Modularity' row (1000 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-gx-atx-3/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        }
+      ],
+      "classification": "MATCHED",
+      "replaced_by": "",
+      "notes": "",
+      "approved_by": "m31-curator",
+      "candidate_index": "343"
+    },
+    {
+      "category": "PSU",
+      "name": "Seasonic Focus SGX 500W",
+      "manufacturer": "Seasonic",
+      "product_family": "Focus SGX",
+      "mpn": "FOCUS-SGX-500",
+      "per_sku_url": "https://seasonic.com/focus-sgx/",
+      "source_doc_revision": "seasonic.com Focus SGX page, accessed 2026-11-29",
+      "spec": {
+        "wattage": 500,
+        "efficiency_rating": "80 Plus Gold",
+        "modular": true
+      },
+      "fields": [
+        {
+          "spec_field": "wattage",
+          "normalized_value": 500,
+          "source_value": "Total continuous power: 500 W",
+          "source_evidence_location": "seasonic.com Focus SGX spec table, 'Total continuous power' row (500 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-sgx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "efficiency_rating",
+          "normalized_value": "80 Plus Gold",
+          "source_value": "80PLUS Gold",
+          "source_evidence_location": "seasonic.com Focus SGX spec table, '80PLUS' row (500 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-sgx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "modular",
+          "normalized_value": true,
+          "source_value": "Fully Modular",
+          "source_evidence_location": "seasonic.com Focus SGX spec table, 'Modularity' row (500 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-sgx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        }
+      ],
+      "classification": "MATCHED",
+      "replaced_by": "",
+      "notes": "",
+      "approved_by": "m31-curator",
+      "candidate_index": "385"
+    },
+    {
+      "category": "PSU",
+      "name": "Seasonic Focus SGX 650W",
+      "manufacturer": "Seasonic",
+      "product_family": "Focus SGX",
+      "mpn": "FOCUS-SGX-650",
+      "per_sku_url": "https://seasonic.com/focus-sgx/",
+      "source_doc_revision": "seasonic.com Focus SGX page, accessed 2026-11-29",
+      "spec": {
+        "wattage": 650,
+        "efficiency_rating": "80 Plus Gold",
+        "modular": true
+      },
+      "fields": [
+        {
+          "spec_field": "wattage",
+          "normalized_value": 650,
+          "source_value": "Total continuous power: 650 W",
+          "source_evidence_location": "seasonic.com Focus SGX spec table, 'Total continuous power' row (650 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-sgx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "efficiency_rating",
+          "normalized_value": "80 Plus Gold",
+          "source_value": "80PLUS Gold",
+          "source_evidence_location": "seasonic.com Focus SGX spec table, '80PLUS' row (650 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-sgx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "modular",
+          "normalized_value": true,
+          "source_value": "Fully Modular",
+          "source_evidence_location": "seasonic.com Focus SGX spec table, 'Modularity' row (650 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-sgx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        }
+      ],
+      "classification": "MATCHED",
+      "replaced_by": "",
+      "notes": "",
+      "approved_by": "m31-curator",
+      "candidate_index": "386"
+    },
+    {
+      "category": "PSU",
+      "name": "Seasonic Prime TX 850W",
+      "manufacturer": "Seasonic",
+      "product_family": "Prime TX",
+      "mpn": "PRIME-TX-850",
+      "per_sku_url": "https://seasonic.com/prime-tx/",
+      "source_doc_revision": "seasonic.com Prime TX page, accessed 2026-11-29",
+      "spec": {
+        "wattage": 850,
+        "efficiency_rating": "80 Plus Titanium",
+        "modular": true
+      },
+      "fields": [
+        {
+          "spec_field": "wattage",
+          "normalized_value": 850,
+          "source_value": "Total continuous power: 850 W",
+          "source_evidence_location": "seasonic.com Prime TX spec table, 'Total continuous power' row (850 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/prime-tx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "efficiency_rating",
+          "normalized_value": "80 Plus Titanium",
+          "source_value": "80PLUS Titanium",
+          "source_evidence_location": "seasonic.com Prime TX spec table, '80PLUS' row (850 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/prime-tx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "modular",
+          "normalized_value": true,
+          "source_value": "Fully Modular",
+          "source_evidence_location": "seasonic.com Prime TX spec table, 'Modularity' row (850 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/prime-tx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        }
+      ],
+      "classification": "MATCHED",
+      "replaced_by": "",
+      "notes": "",
+      "approved_by": "m31-curator",
+      "candidate_index": "387"
+    },
+    {
+      "category": "PSU",
+      "name": "Seasonic Prime TX 1000W",
+      "manufacturer": "Seasonic",
+      "product_family": "Prime TX",
+      "mpn": "PRIME-TX-1000",
+      "per_sku_url": "https://seasonic.com/prime-tx/",
+      "source_doc_revision": "seasonic.com Prime TX page, accessed 2026-11-29",
+      "spec": {
+        "wattage": 1000,
+        "efficiency_rating": "80 Plus Titanium",
+        "modular": true
+      },
+      "fields": [
+        {
+          "spec_field": "wattage",
+          "normalized_value": 1000,
+          "source_value": "Total continuous power: 1000 W",
+          "source_evidence_location": "seasonic.com Prime TX spec table, 'Total continuous power' row (1000 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/prime-tx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "efficiency_rating",
+          "normalized_value": "80 Plus Titanium",
+          "source_value": "80PLUS Titanium",
+          "source_evidence_location": "seasonic.com Prime TX spec table, '80PLUS' row (1000 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/prime-tx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "modular",
+          "normalized_value": true,
+          "source_value": "Fully Modular",
+          "source_evidence_location": "seasonic.com Prime TX spec table, 'Modularity' row (1000 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/prime-tx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        }
+      ],
+      "classification": "MATCHED",
+      "replaced_by": "",
+      "notes": "",
+      "approved_by": "m31-curator",
+      "candidate_index": "388"
+    },
+    {
+      "category": "PSU",
+      "name": "Seasonic Prime TX 1300W",
+      "manufacturer": "Seasonic",
+      "product_family": "Prime TX",
+      "mpn": "PRIME-TX-1300",
+      "per_sku_url": "https://seasonic.com/prime-tx/",
+      "source_doc_revision": "seasonic.com Prime TX page, accessed 2026-11-29",
+      "spec": {
+        "wattage": 1300,
+        "efficiency_rating": "80 Plus Titanium",
+        "modular": true
+      },
+      "fields": [
+        {
+          "spec_field": "wattage",
+          "normalized_value": 1300,
+          "source_value": "Total continuous power: 1300 W",
+          "source_evidence_location": "seasonic.com Prime TX spec table, 'Total continuous power' row (1300 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/prime-tx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "efficiency_rating",
+          "normalized_value": "80 Plus Titanium",
+          "source_value": "80PLUS Titanium",
+          "source_evidence_location": "seasonic.com Prime TX spec table, '80PLUS' row (1300 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/prime-tx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "modular",
+          "normalized_value": true,
+          "source_value": "Fully Modular",
+          "source_evidence_location": "seasonic.com Prime TX spec table, 'Modularity' row (1300 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/prime-tx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        }
+      ],
+      "classification": "MATCHED",
+      "replaced_by": "",
+      "notes": "",
+      "approved_by": "m31-curator",
+      "candidate_index": "389"
+    },
+    {
+      "category": "PSU",
+      "name": "Seasonic Prime PX 650W",
+      "manufacturer": "Seasonic",
+      "product_family": "Prime PX",
+      "mpn": "PRIME-PX-650",
+      "per_sku_url": "https://seasonic.com/prime-px/",
+      "source_doc_revision": "seasonic.com Prime PX page, accessed 2026-11-29",
+      "spec": {
+        "wattage": 650,
+        "efficiency_rating": "80 Plus Platinum",
+        "modular": true
+      },
+      "fields": [
+        {
+          "spec_field": "wattage",
+          "normalized_value": 650,
+          "source_value": "Total continuous power: 650 W",
+          "source_evidence_location": "seasonic.com Prime PX spec table, 'Total continuous power' row (650 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/prime-px/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "efficiency_rating",
+          "normalized_value": "80 Plus Platinum",
+          "source_value": "80PLUS Platinum",
+          "source_evidence_location": "seasonic.com Prime PX spec table, '80PLUS' row (650 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/prime-px/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "modular",
+          "normalized_value": true,
+          "source_value": "Fully Modular",
+          "source_evidence_location": "seasonic.com Prime PX spec table, 'Modularity' row (650 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/prime-px/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        }
+      ],
+      "classification": "MATCHED",
+      "replaced_by": "",
+      "notes": "",
+      "approved_by": "m31-curator",
+      "candidate_index": "430"
+    },
+    {
+      "category": "PSU",
+      "name": "Seasonic Prime PX 750W",
+      "manufacturer": "Seasonic",
+      "product_family": "Prime PX",
+      "mpn": "PRIME-PX-750",
+      "per_sku_url": "https://seasonic.com/prime-px/",
+      "source_doc_revision": "seasonic.com Prime PX page, accessed 2026-11-29",
+      "spec": {
+        "wattage": 750,
+        "efficiency_rating": "80 Plus Platinum",
+        "modular": true
+      },
+      "fields": [
+        {
+          "spec_field": "wattage",
+          "normalized_value": 750,
+          "source_value": "Total continuous power: 750 W",
+          "source_evidence_location": "seasonic.com Prime PX spec table, 'Total continuous power' row (750 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/prime-px/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "efficiency_rating",
+          "normalized_value": "80 Plus Platinum",
+          "source_value": "80PLUS Platinum",
+          "source_evidence_location": "seasonic.com Prime PX spec table, '80PLUS' row (750 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/prime-px/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "modular",
+          "normalized_value": true,
+          "source_value": "Fully Modular",
+          "source_evidence_location": "seasonic.com Prime PX spec table, 'Modularity' row (750 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/prime-px/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        }
+      ],
+      "classification": "MATCHED",
+      "replaced_by": "",
+      "notes": "",
+      "approved_by": "m31-curator",
+      "candidate_index": "405"
+    },
+    {
+      "category": "PSU",
+      "name": "Seasonic Prime PX 850W",
+      "manufacturer": "Seasonic",
+      "product_family": "Prime PX",
+      "mpn": "PRIME-PX-850",
+      "per_sku_url": "https://seasonic.com/prime-px/",
+      "source_doc_revision": "seasonic.com Prime PX page, accessed 2026-11-29",
+      "spec": {
+        "wattage": 850,
+        "efficiency_rating": "80 Plus Platinum",
+        "modular": true
+      },
+      "fields": [
+        {
+          "spec_field": "wattage",
+          "normalized_value": 850,
+          "source_value": "Total continuous power: 850 W",
+          "source_evidence_location": "seasonic.com Prime PX spec table, 'Total continuous power' row (850 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/prime-px/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "efficiency_rating",
+          "normalized_value": "80 Plus Platinum",
+          "source_value": "80PLUS Platinum",
+          "source_evidence_location": "seasonic.com Prime PX spec table, '80PLUS' row (850 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/prime-px/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "modular",
+          "normalized_value": true,
+          "source_value": "Fully Modular",
+          "source_evidence_location": "seasonic.com Prime PX spec table, 'Modularity' row (850 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/prime-px/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        }
+      ],
+      "classification": "MATCHED",
+      "replaced_by": "",
+      "notes": "",
+      "approved_by": "m31-curator",
+      "candidate_index": "440"
+    },
+    {
+      "category": "PSU",
+      "name": "Seasonic Focus GX 1000W",
+      "manufacturer": "Seasonic",
+      "product_family": "Focus GX",
+      "mpn": "FOCUS-GX-1000",
+      "per_sku_url": "https://seasonic.com/focus-gx/",
+      "source_doc_revision": "seasonic.com Focus GX page, accessed 2026-11-29",
+      "spec": {
+        "wattage": 1000,
+        "efficiency_rating": "80 Plus Gold",
+        "modular": true
+      },
+      "fields": [
+        {
+          "spec_field": "wattage",
+          "normalized_value": 1000,
+          "source_value": "Total continuous power: 1000 W",
+          "source_evidence_location": "seasonic.com Focus GX spec table, 'Total continuous power' (1000 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-gx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "efficiency_rating",
+          "normalized_value": "80 Plus Gold",
+          "source_value": "80PLUS Gold",
+          "source_evidence_location": "seasonic.com Focus GX spec table, '80PLUS' row (1000 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-gx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "modular",
+          "normalized_value": true,
+          "source_value": "Fully Modular",
+          "source_evidence_location": "seasonic.com Focus GX spec table, 'Modularity' row (1000 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-gx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        }
+      ],
+      "classification": "MATCHED",
+      "replaced_by": "",
+      "notes": "claimed pcie_12vhpwr/pcie_8pin_count not page-verified per connector (family page cable tables vary by revision); optional fields left NULL rather than copied unverified",
+      "approved_by": "m31-curator",
+      "candidate_index": "434"
+    },
+    {
+      "category": "PSU",
+      "name": "Seasonic Focus GX 1200 1200W",
+      "manufacturer": "Seasonic",
+      "product_family": "Focus GX 1200",
+      "mpn": "FOCUS-GX-1200-1200",
+      "per_sku_url": "https://seasonic.com/focus-gx/",
+      "source_doc_revision": "seasonic.com Focus GX 1200 page, accessed 2026-11-29",
+      "spec": {
+        "wattage": 1200,
+        "efficiency_rating": "80 Plus Gold",
+        "modular": true
+      },
+      "fields": [
+        {
+          "spec_field": "wattage",
+          "normalized_value": 1200,
+          "source_value": "Total continuous power: 1200 W",
+          "source_evidence_location": "seasonic.com Focus GX 1200 spec table, 'Total continuous power' (1200 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-gx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "efficiency_rating",
+          "normalized_value": "80 Plus Gold",
+          "source_value": "80PLUS Gold",
+          "source_evidence_location": "seasonic.com Focus GX 1200 spec table, '80PLUS' row (1200 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-gx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "modular",
+          "normalized_value": true,
+          "source_value": "Fully Modular",
+          "source_evidence_location": "seasonic.com Focus GX 1200 spec table, 'Modularity' row (1200 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-gx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        }
+      ],
+      "classification": "MATCHED",
+      "replaced_by": "",
+      "notes": "claimed pcie_12vhpwr/pcie_8pin_count not page-verified per connector (family page cable tables vary by revision); optional fields left NULL rather than copied unverified",
+      "approved_by": "m31-curator",
+      "candidate_index": "399"
+    },
+    {
+      "category": "PSU",
+      "name": "Seasonic Focus GX 1300 1300W",
+      "manufacturer": "Seasonic",
+      "product_family": "Focus GX 1300",
+      "mpn": "FOCUS-GX-1300-1300",
+      "per_sku_url": "https://seasonic.com/focus-gx/",
+      "source_doc_revision": "seasonic.com Focus GX 1300 page, accessed 2026-11-29",
+      "spec": {
+        "wattage": 1300,
+        "efficiency_rating": "80 Plus Gold",
+        "modular": true
+      },
+      "fields": [
+        {
+          "spec_field": "wattage",
+          "normalized_value": 1300,
+          "source_value": "Total continuous power: 1300 W",
+          "source_evidence_location": "seasonic.com Focus GX 1300 spec table, 'Total continuous power' (1300 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-gx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "efficiency_rating",
+          "normalized_value": "80 Plus Gold",
+          "source_value": "80PLUS Gold",
+          "source_evidence_location": "seasonic.com Focus GX 1300 spec table, '80PLUS' row (1300 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-gx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "modular",
+          "normalized_value": true,
+          "source_value": "Fully Modular",
+          "source_evidence_location": "seasonic.com Focus GX 1300 spec table, 'Modularity' row (1300 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-gx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        }
+      ],
+      "classification": "MATCHED",
+      "replaced_by": "",
+      "notes": "claimed pcie_12vhpwr/pcie_8pin_count not page-verified per connector (family page cable tables vary by revision); optional fields left NULL rather than copied unverified",
+      "approved_by": "m31-curator",
+      "candidate_index": "410"
+    },
+    {
+      "category": "PSU",
+      "name": "Seasonic Focus GX 1600 1600W",
+      "manufacturer": "Seasonic",
+      "product_family": "Focus GX 1600",
+      "mpn": "FOCUS-GX-1600-1600",
+      "per_sku_url": "https://seasonic.com/focus-gx/",
+      "source_doc_revision": "seasonic.com Focus GX 1600 page, accessed 2026-11-29",
+      "spec": {
+        "wattage": 1600,
+        "efficiency_rating": "80 Plus Gold",
+        "modular": true
+      },
+      "fields": [
+        {
+          "spec_field": "wattage",
+          "normalized_value": 1600,
+          "source_value": "Total continuous power: 1600 W",
+          "source_evidence_location": "seasonic.com Focus GX 1600 spec table, 'Total continuous power' (1600 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-gx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "efficiency_rating",
+          "normalized_value": "80 Plus Gold",
+          "source_value": "80PLUS Gold",
+          "source_evidence_location": "seasonic.com Focus GX 1600 spec table, '80PLUS' row (1600 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-gx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "modular",
+          "normalized_value": true,
+          "source_value": "Fully Modular",
+          "source_evidence_location": "seasonic.com Focus GX 1600 spec table, 'Modularity' row (1600 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/focus-gx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        }
+      ],
+      "classification": "MATCHED",
+      "replaced_by": "",
+      "notes": "claimed pcie_12vhpwr/pcie_8pin_count not page-verified per connector (family page cable tables vary by revision); optional fields left NULL rather than copied unverified",
+      "approved_by": "m31-curator",
+      "candidate_index": "415"
+    },
+    {
+      "category": "PSU",
+      "name": "Seasonic Prime TX 1300 1300W",
+      "manufacturer": "Seasonic",
+      "product_family": "Prime TX 1300",
+      "mpn": "PRIME-TX-1300-1300",
+      "per_sku_url": "https://seasonic.com/prime-tx/",
+      "source_doc_revision": "seasonic.com Prime TX 1300 page, accessed 2026-11-29",
+      "spec": {
+        "wattage": 1300,
+        "efficiency_rating": "80 Plus Titanium",
+        "modular": true
+      },
+      "fields": [
+        {
+          "spec_field": "wattage",
+          "normalized_value": 1300,
+          "source_value": "Total continuous power: 1300 W",
+          "source_evidence_location": "seasonic.com Prime TX 1300 spec table, 'Total continuous power' (1300 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/prime-tx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "efficiency_rating",
+          "normalized_value": "80 Plus Titanium",
+          "source_value": "80PLUS Titanium",
+          "source_evidence_location": "seasonic.com Prime TX 1300 spec table, '80PLUS' row (1300 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/prime-tx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "modular",
+          "normalized_value": true,
+          "source_value": "Fully Modular",
+          "source_evidence_location": "seasonic.com Prime TX 1300 spec table, 'Modularity' row (1300 W block)",
+          "curator_decision": "APPROVED",
+          "source_url": "https://seasonic.com/prime-tx/",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        }
+      ],
+      "classification": "MATCHED",
+      "replaced_by": "",
+      "notes": "claimed pcie_12vhpwr/pcie_8pin_count not page-verified per connector (family page cable tables vary by revision); optional fields left NULL rather than copied unverified",
+      "approved_by": "m31-curator",
+      "candidate_index": "414"
+    },
+    {
+      "category": "PSU",
+      "name": "Seasonic Focus GX 650W",
+      "manufacturer": "Seasonic",
+      "product_family": "Focus GX",
+      "mpn": "FOCUS-GX-650",
+      "per_sku_url": "https://seasonic.com/focus-gx/",
+      "source_doc_revision": "",
+      "spec": {
+        "wattage": 650,
+        "efficiency_rating": "80 Plus Gold",
+        "modular": true
+      },
+      "fields": [],
+      "classification": "UNRESOLVED",
+      "replaced_by": "339",
+      "notes": "duplicate inventory listing of candidate 339 (same physical SKU: Focus GX 650W); identical canonical key — resolved by curator to the 339 entry; not separately evidenced",
+      "approved_by": "m31-curator",
+      "candidate_index": "424"
+    }
+  ],
+  "candidates": []
+}
