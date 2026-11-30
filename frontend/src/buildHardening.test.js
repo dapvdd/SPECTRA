@@ -122,7 +122,17 @@ test("any positive slot id counts as a selection", () => {
 
 /* ---------- App wiring contracts ---------- */
 
-const appSource = readFileSync(new URL("./App.jsx", import.meta.url), "utf8");
+/* M8: build sections moved to components/build/*; read them all so the
+   rendered-order contract still spans the whole build workspace. */
+const buildComponentSources = [
+  "./App.jsx",
+  "./components/build/BuildCompatibilitySection.jsx",
+  "./components/build/BuildConfigurationSection.jsx",
+  "./components/build/BuildIntelligenceSection.jsx",
+  "./components/build/BuildComponentCard.jsx",
+  "./components/buildChat/BuildChatSection.jsx",
+].map((f) => readFileSync(new URL(f, import.meta.url), "utf8"));
+const appSource = buildComponentSources.join("\n");
 
 test("the build detail restore reads a live ref mirror, not the render-scope state", () => {
   assert.equal(appSource.includes("buildDetailStateRef"), true);

@@ -994,7 +994,11 @@ test("the chat stylesheet keeps long content wrapped and composer inputs bounded
 });
 
 test("the build chat section never renders raw HTML", () => {
-  const source = readFileSync(new URL("./App.jsx", import.meta.url), "utf8");
+  /* M8: section moved to components/buildChat/BuildChatSection.jsx */
+  const source = readFileSync(
+    new URL("./components/buildChat/BuildChatSection.jsx", import.meta.url),
+    "utf8",
+  );
 
   assert.equal(source.includes("dangerouslySetInnerHTML"), false);
   assert.equal(source.includes("build-chat-message-user"), true);
@@ -1590,7 +1594,11 @@ test("the digest truncates an over-long reason code and drops an empty one", () 
 });
 
 test("App renders the per-rule reason code inside the compatibility section", () => {
-  const source = readFileSync(new URL("./App.jsx", import.meta.url), "utf8");
+  /* M8: compatibility section moved to components/build/BuildCompatibilitySection.jsx */
+  const source = readFileSync(
+    new URL("./components/build/BuildCompatibilitySection.jsx", import.meta.url),
+    "utf8",
+  );
 
   assert.equal(
     source.includes("build-compatibility-reason-code"),

@@ -397,7 +397,11 @@ test("the evidence items are never parsed as markdown by the renderer", () => {
 });
 
 test("the transcript never uses dangerouslySetInnerHTML and renders evidence", () => {
-  const source = readFileSync(new URL("./App.jsx", import.meta.url), "utf8");
+  /* M8: transcript moved to components/buildChat/BuildChatSection.jsx */
+  const source = readFileSync(
+    new URL("./components/buildChat/BuildChatSection.jsx", import.meta.url),
+    "utf8",
+  );
 
   assert.equal(source.includes("dangerouslySetInnerHTML"), false);
   assert.equal(source.includes("<BuildChatEvidence evidence={message.evidence} />"), true);

@@ -799,7 +799,20 @@ test("a composed conversation leaves the build and comparison state unchanged", 
 /* ---------- rendering contract ---------- */
 
 test("the build chat UI exposes a new conversation control", () => {
-  const source = readFileSync(new URL("./App.jsx", import.meta.url), "utf8");
+  /* M8: chat markup lives in BuildChatSection.jsx, its wiring (messages arg)
+     still in App.jsx askBuildChat; read both. */
+  const source =
+    readFileSync(
+      new URL("./components/buildChat/BuildChatSection.jsx", import.meta.url),
+      "utf8",
+    ) +
+    "\n" +
+    readFileSync(
+      new URL("./components/build/BuildConfigurationSection.jsx", import.meta.url),
+      "utf8",
+    ) +
+    "\n" +
+    readFileSync(new URL("./App.jsx", import.meta.url), "utf8");
 
   assert.equal(source.includes("dangerouslySetInnerHTML"), false);
   assert.equal(source.includes("New conversation"), true);
