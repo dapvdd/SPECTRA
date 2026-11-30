@@ -19,7 +19,7 @@ import { OptimizerPanel } from "./OptimizerPanel.jsx";
 
 const RESOLUTIONS = ["1080p", "1440p", "4k"];
 
-export function IntelligenceWorkspace({ onApplySwap, buildComponents }) {
+export function IntelligenceWorkspace({ onApplySwap, buildComponents, applyError }) {
   const [hardwareType, setHardwareType] = useState("CPU");
   const [profileKey, setProfileKey] = useState(null);
   const [expandedId, setExpandedId] = useState(null);
@@ -170,6 +170,7 @@ export function IntelligenceWorkspace({ onApplySwap, buildComponents }) {
       <OptimizerPanel
         components={buildComponents}
         profileKey={profileKey}
+        applyError={applyError}
         onApplySwap={onApplySwap}
       />
     </section>

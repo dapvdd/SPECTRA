@@ -2817,6 +2817,8 @@ function App() {
   /* M5: standalone Intelligence workspace (state-driven view swap, not
      anchor scroll). Hidden catalog/compare sections reuse detail-hidden. */
   const [intelligenceView, setIntelligenceView] = useState(false);
+  /* M6: surfaced when an Apply-swap detail fetch fails (was a silent catch). */
+  const [applyError, setApplyError] = useState(null);
   const [detailLoading, setDetailLoading] = useState(false);
   const [detailError, setDetailError] = useState("");
   const [showFit, setShowFit] = useState(false);
@@ -3482,6 +3484,7 @@ function App() {
     if (!type || hardwareId == null) {
       return;
     }
+    setApplyError(null);
 
     const loaded =
       getBuildSlotDetail(buildDetailState, type)?.id === hardwareId
@@ -3495,9 +3498,13 @@ function App() {
         .then((data) => {
           if (data) {
             addToBuild(data);
+          } else {
+            setApplyError("Could not load details for the suggested part. Try again.");
           }
         })
-        .catch(() => {});
+        .catch(() => {
+          setApplyError("Could not load details for the suggested part. Try again.");
+        });
     }
   };
 
@@ -4183,15 +4190,15 @@ function App() {
         <div className="logo">SPECTRA</div>
 
         <div className="nav-links">
-          <a href="#explore" className="nav-link">
+          <a href="#explore" className="nav-link" onClick={() => setIntelligenceView(false)}>
             Explore
           </a>
 
-          <a href="#compare" className="nav-link">
+          <a href="#compare" className="nav-link" onClick={() => setIntelligenceView(false)}>
             Compare
           </a>
 
-          <a href="#build" className="nav-link">
+          <a href="#build" className="nav-link" onClick={() => setIntelligenceView(false)}>
             Build
           </a>
 
@@ -4204,7 +4211,7 @@ function App() {
             Intelligence
           </button>
 
-          <a href="#about" className="nav-link">
+          <a href="#about" className="nav-link" onClick={() => setIntelligenceView(false)}>
             About
           </a>
         </div>
@@ -4414,7 +4421,11 @@ function App() {
               Back to catalog
             </button>
           </div>
-          <IntelligenceWorkspace onApplySwap={handleApplySwap} buildComponents={buildSlotIds} />
+          <IntelligenceWorkspace
+            onApplySwap={handleApplySwap}
+            buildComponents={buildSlotIds}
+            applyError={applyError}
+          />
         </section>
       )}
 
