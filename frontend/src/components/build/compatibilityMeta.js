@@ -4,7 +4,6 @@ export const COMPATIBILITY_STATUS_LABELS = {
   INCOMPATIBLE: "Incompatible",
   UNKNOWN: "Compatibility unknown",
 };
-
 export const COMPATIBILITY_STATUS_CLASS = {
   COMPATIBLE: "performance-status-available",
   INCOMPATIBLE: "performance-status-error",

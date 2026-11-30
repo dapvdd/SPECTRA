@@ -1,3 +1,4 @@
+import { BUILD_INTELLIGENCE_STATUS, BUILD_LIST_SECTIONS, BUILD_SIGNAL_CATEGORY_LABELS, BUILD_SIGNAL_CATEGORY_ORDER } from "../../buildIntelligence.js";
 import { BUILD_INTELLIGENCE_STATUS_CLASS } from "./intelligenceMeta.js";
 import { HardwareSlotVisual } from "../HardwareVisual.jsx";
 

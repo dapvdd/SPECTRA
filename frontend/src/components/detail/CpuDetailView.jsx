@@ -1,3 +1,6 @@
+import { getDetailBackLabel, getDetailComparisonAction } from "../../detail";
+import { buildSpecSourceItems } from "../../provenance";
+import { getCpuDetailViewModel } from "../../detail.js";
 import {
   DetailReadoutStrip,
   DetailSpecGrid,

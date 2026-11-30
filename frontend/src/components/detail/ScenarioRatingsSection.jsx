@@ -1,3 +1,4 @@
+import { useScenarioRatings } from "../../hooks/useScenarioRatings";
 import { ScenarioRatings } from "../ScenarioRatings.jsx";
 export function ScenarioRatingsSection({ hardwareId }) {
   const { data, loading, error } = useScenarioRatings(hardwareId);

@@ -1,3 +1,4 @@
+import { BUILD_SLOTS } from "../../buildConfig.js";
 import { COMPATIBILITY_STATUS_LABELS, COMPATIBILITY_STATUS_CLASS } from "./compatibilityMeta.js";
 
 

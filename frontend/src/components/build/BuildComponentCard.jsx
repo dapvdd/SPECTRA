@@ -1,3 +1,4 @@
+import { BUILD_DETAIL_STATUS, getBuildComponentSpecs, getBuildComponentSummary, getBuildSlotDisplayName } from "../../buildConfig.js";
 import { HardwareSlotVisual } from "../HardwareVisual.jsx";
 export function BuildComponentCard({
   type,

@@ -1,3 +1,4 @@
+import { getBenchmarkSources, getHardwareSourceMeta, getLicenseStatusLabel, getProvenanceStatusLabel } from "../../provenance";
 export function EvidenceGroup({ group, compareDetails }) {
   if (!group || group.measurableCount === 0) {
     return (

@@ -1,3 +1,4 @@
+import { CATEGORIES } from "../../suitabilityDisplay.js";
 import { SuitabilityCard } from "../SuitabilityCard.jsx";
 export function SuitabilitySide({ hardwareId, hardwareName, workload }) {
   const { data, loading, error } = useSuitability(hardwareId);

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import "./App.css";
 import { HardwareFitModal } from "./components/HardwareFitModal.jsx";
 import { HardwareSlotVisual } from "./components/HardwareVisual.jsx";
+import { EMPTY_BUILD_COMPATIBILITY } from "./components/build/compatibilityMeta.js";
 
 import { IntelligenceWorkspace } from "./components/IntelligenceWorkspace.jsx"; /* M5 */
 import {
@@ -30,7 +31,7 @@ import {
   CATALOG_SORTS,
   sortCatalogItems,
 } from "./catalogSort.js";
-import { scrollToSection, prefersColorSchemeDark } from "./uiShared.js";
+import { getScrollBehavior, scrollToSection, prefersColorSchemeDark } from "./uiShared.js";
 import {
   getBenchmarkComparisonData,
   

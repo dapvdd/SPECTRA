@@ -1,3 +1,6 @@
+import { getDetailBackLabel } from "../../detail";
+import { buildSpecSourceItems } from "../../provenance";
+import { getGpuDetailViewModel } from "../../hardwareCard.js";
 import {
   DetailReadoutStrip,
   DetailSpecGrid,

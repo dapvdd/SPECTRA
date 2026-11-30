@@ -1,3 +1,6 @@
+import { getDetailBackLabel } from "../../detail";
+import { buildSpecSourceItems } from "../../provenance";
+import { getCategoryDetailViewModel } from "../../detail.js";
 import {
   DetailSpecGrid,
   SourceTransparencyFooter,

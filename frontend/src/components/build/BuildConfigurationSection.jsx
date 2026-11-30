@@ -1,3 +1,6 @@
+import { BUILD_RESOLUTIONS, BUILD_SLOTS, BUILD_USE_CASES, calculateListedTdpSum, getBuildFacts, getBuildSlotChecklistItem, getBuildSlotDetail, getBuildSlotDisplayName, getBuildSlotRequestState, getBuildSummary } from "../../buildConfig.js";
+import { buildBuildIntelligence } from "../../buildIntelligence.js";
+import { useBuildIntelligence } from "../../hooks/useBuildIntelligence.js";
 import { BuildComponentCard } from "./BuildComponentCard.jsx";
 import { BuildChatSection } from "../buildChat/BuildChatSection.jsx";
 import { BuildIntelligenceSection } from "./BuildIntelligenceSection.jsx";
