@@ -10,6 +10,11 @@ import { ScenarioRatings } from "./components/ScenarioRatings.jsx";
 import { BuildIntelligencePanel } from "./components/BuildIntelligencePanel.jsx";
 import { IntelligenceWorkspace } from "./components/IntelligenceWorkspace.jsx"; /* M5 */
 import {
+  ThemeControl,
+  HeroStage,
+  SignalReadout,
+} from "./components/chrome/index.js";
+import {
   CATEGORIES } from "./suitabilityDisplay.js";
 import { useSuitability } from "./hooks/useSuitability.js";
 import { useBuildIntelligence } from "./hooks/useBuildIntelligence.js";
@@ -18,6 +23,10 @@ import {
   CATALOG_SORTS,
   sortCatalogItems,
 } from "./catalogSort.js";
+import {
+  scrollToSection,
+  prefersColorSchemeDark,
+} from "./uiShared.js";
 import {
   AiChatSection,
   HardwareChatSection,
@@ -66,7 +75,6 @@ import {
   summarizeHardwareSources,
 } from "./provenance.js";
 import {
-  THEME_PREFERENCES,
   applyThemeToDocument,
   createThemePreferenceState,
   getPrefersColorSchemeDark,
@@ -78,8 +86,6 @@ import {
 import {
   buildSignalProfile,
   formatSignalCount,
-  getSignalPrimaryLabel,
-  getSignalStatusLabel,
 } from "./signalProfile.js";
 import {
   BUILD_CHAT_CONVERSATION_ERROR_KIND,
@@ -215,277 +221,6 @@ import {
   setBenchmarkSuccess,
   startDetailNavigation,
 } from "./appState.js";
-
-const formatBenchmarkScore = (score) =>
-  Number.isInteger(score) ? score.toLocaleString() : score.toLocaleString(undefined, {
-    maximumFractionDigits: 2,
-  });
-
-const prefersReducedMotion = () =>
-  typeof window !== "undefined" &&
-  typeof window.matchMedia === "function" &&
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-const getScrollBehavior = () => (prefersReducedMotion() ? "auto" : "smooth");
-
-const scrollToSection = (id, block = "start") => {
-  window.setTimeout(() => {
-    document.getElementById(id)?.scrollIntoView({
-      behavior: getScrollBehavior(),
-      block,
-    });
-  }, 0);
-};
-
-const prefersColorSchemeDark = () =>
-  typeof window !== "undefined" &&
-  typeof window.matchMedia === "function" &&
-  window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-const THEME_OPTION_COPY = {
-  system: { glyph: "◐", label: "System" },
-  dark: { glyph: "◑", label: "Dark" },
-  light: { glyph: "○", label: "Light" },
-};
-
-/* Theme is a tri-state preference, so the control is a segmented group of
-   toggle buttons rather than a single switch. `aria-pressed` carries state
-   and the visible glyph carries it independently of colour. */
-function ThemeControl({ preference, onSelect }) {
-  return (
-    <div
-      className="theme-switch"
-      role="group"
-      aria-label="Colour theme"
-    >
-      {THEME_PREFERENCES.map((option) => {
-        const copy = THEME_OPTION_COPY[option];
-        const isActive = preference === option;
-
-        return (
-          <button
-            type="button"
-            className="theme-switch-option"
-            key={option}
-            aria-pressed={isActive}
-            aria-label={`${copy.label} theme`}
-            title={`${copy.label} theme`}
-            onClick={() => onSelect(option)}
-          >
-            <span className="theme-switch-glyph" aria-hidden="true">
-              {copy.glyph}
-            </span>
-            <span className="theme-switch-label">{copy.label}</span>
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
-/* PHASE F2 — HERO STAGE
-   The hero's right zone: an original layered hardware scene (substrate board,
-   processor package, graphics module, illuminated interconnect). It renders
-   in-flow in its own grid column, so it can never sit behind or under the
-   headline. Identity art, not data: aria-hidden, never labeled as a specific
-   model, never carrying real measurements. Palette is token-driven. */
-function HeroStage() {
-  const cpuPins = Array.from({ length: 8 }, (_, i) => 132 + i * 25);
-  const cpuCaps = Array.from({ length: 6 }, (_, i) => 138 + i * 28);
-  const stageFins = Array.from({ length: 9 }, (_, i) => 328 + i * 13);
-
-  return (
-    <div className="hero-stage" aria-hidden="true" data-testid="hero-stage">
-      <svg
-        className="hero-stage-svg"
-        viewBox="0 0 560 520"
-        fill="none"
-        focusable="false"
-      >
-        <defs>
-          <linearGradient id="stageCpuDie" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="var(--spectra-vis-die-a)" />
-            <stop offset="1" stopColor="var(--spectra-vis-die-b)" />
-          </linearGradient>
-          <linearGradient id="stageGpuDie" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="var(--spectra-vis-die-b)" />
-            <stop offset="1" stopColor="var(--spectra-vis-die-a)" />
-          </linearGradient>
-          <linearGradient id="stagePackage" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="var(--spectra-vis-body)" />
-            <stop offset="1" stopColor="var(--spectra-vis-body-deep)" />
-          </linearGradient>
-          <radialGradient id="stageHalo" cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0" stopColor="var(--spectra-blue)" stopOpacity="0.22" />
-            <stop offset="1" stopColor="var(--spectra-blue)" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-
-        {/* Ambient halo behind the whole scene */}
-        <ellipse cx="280" cy="250" rx="270" ry="230" fill="url(#stageHalo)" />
-
-        {/* Substrate board */}
-        <rect x="52" y="60" width="456" height="400" rx="22" fill="url(#stagePackage)" stroke="var(--spectra-vis-edge)" strokeWidth="1.5" />
-        <rect x="68" y="76" width="424" height="368" rx="16" fill="none" stroke="var(--spectra-vis-edge)" strokeOpacity="0.55" />
-
-        {/* Board traces (decorative circuitry) */}
-        <g stroke="var(--spectra-vis-signal)" strokeOpacity="0.26" strokeWidth="1.5" strokeLinecap="round">
-          <path d="M68 140 H 132" />
-          <path d="M68 170 H 112 V 220 H 132" />
-          <path d="M428 120 H 492 V 190" />
-          <path d="M440 330 H 492" />
-          <path d="M380 444 V 400 H 340" />
-          <path d="M96 400 V 444" />
-        </g>
-
-        {/* Processor package (left, larger) */}
-        <g className="hero-stage-cpu">
-          <rect x="108" y="118" width="216" height="216" rx="18" fill="var(--spectra-vis-body)" stroke="var(--spectra-vis-edge)" strokeWidth="2" />
-          {cpuCaps.map((x) => (
-            <rect key={`cap${x}`} x={x} y="128" width="12" height="7" rx="2" fill="var(--spectra-vis-pin)" />
-          ))}
-          <rect x="132" y="152" width="168" height="168" rx="10" fill="var(--spectra-vis-well)" stroke="var(--spectra-vis-edge)" />
-          <rect x="156" y="176" width="120" height="120" rx="6" className="hwv-die" fill="url(#stageCpuDie)" />
-          <g stroke="var(--spectra-vis-edge)" strokeOpacity="0.5" strokeWidth="1">
-            <path d="M186 176 V 296 M 216 176 V 296 M 246 176 V 296 M 276 176 V 296" />
-            <path d="M156 206 H 276 M156 236 H 276 M156 266 H 276" />
-          </g>
-          {cpuPins.map((x) => (
-            <g key={`pin${x}`}>
-              <rect x={x} y="102" width="4" height="12" rx="2" fill="var(--spectra-vis-pin)" />
-              <rect x={x} y="338" width="4" height="12" rx="2" fill="var(--spectra-vis-pin)" />
-            </g>
-          ))}
-        </g>
-
-        {/* Graphics module (right) */}
-        <g className="hero-stage-gpu">
-          <rect x="348" y="176" width="164" height="128" rx="14" fill="var(--spectra-vis-body)" stroke="var(--spectra-vis-edge)" strokeWidth="2" />
-          <rect x="366" y="194" width="58" height="44" rx="5" className="hwv-die" fill="url(#stageGpuDie)" />
-          <rect x="436" y="194" width="58" height="44" rx="5" fill="var(--spectra-vis-well)" stroke="var(--spectra-vis-edge)" />
-          <rect x="366" y="248" width="58" height="44" rx="5" fill="var(--spectra-vis-well)" stroke="var(--spectra-vis-edge)" />
-          <rect x="436" y="248" width="58" height="44" rx="5" className="hwv-die" fill="url(#stageGpuDie)" />
-          {stageFins.map((x) => (
-            <path key={`fin${x}`} d={`M${x} 316 V 330`} stroke="var(--spectra-vis-pin)" strokeOpacity="0.55" strokeWidth="2.4" strokeLinecap="round" />
-          ))}
-        </g>
-
-        {/* Interconnect: CPU <-> GPU live signal */}
-        <path
-          className="hero-stage-link"
-          d="M324 236 H 348"
-          stroke="var(--spectra-vis-signal)"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-        />
-        <path
-          className="hero-stage-link"
-          d="M324 272 H 348"
-          stroke="var(--spectra-vis-signal)"
-          strokeOpacity="0.6"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-        />
-
-        {/* Board mounting points */}
-        {[[70, 78], [490, 78], [70, 442], [490, 442]].map(([cx, cy]) => (
-          <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="5.5" fill="none" stroke="var(--spectra-vis-pin)" strokeWidth="2" />
-        ))}
-      </svg>
-
-      <span className="hero-stage-caption">
-        Circuit scene · decorative
-      </span>
-    </div>
-  );
-}
-
-
-/* SPECTRA SIGNAL
-   The hero's right half. Reads real composition out of the catalog payload the
-   app has already loaded - nothing is estimated, and no benchmark figure is
-   involved. The trace beneath it is decorative identity, which is why it is
-   aria-hidden and never described as a measurement. */
-function SignalReadout({ profile, loading, error }) {
-  const status = getSignalStatusLabel(profile, { loading, error });
-  const isLoaded = !profile.isEmpty && !loading && !error;
-
-  return (
-    <aside
-      className="signal"
-      aria-labelledby="signal-title"
-      data-loaded={isLoaded ? "true" : "false"}
-    >
-      <div className="signal-head">
-        <p className="spectra-label">{getSignalPrimaryLabel(profile)}</p>
-        <p className="section-head-status" role="status">
-          {status}
-        </p>
-      </div>
-
-      <h2 id="signal-title" className="sr-only">
-        Catalog composition
-      </h2>
-
-      <p className="signal-total">
-        <span className="signal-value">
-          {formatSignalCount(profile.total)}
-        </span>
-        <span className="signal-total-label">
-          records
-          <br />
-          indexed
-        </span>
-      </p>
-
-      <dl className="signal-channels">
-        {profile.channels.map((channel) => (
-          <div className="signal-channel" key={channel.label}>
-            <dt>{channel.label}</dt>
-            <dd>
-              {formatSignalCount(channel.value)}
-              <span className="signal-channel-share">
-                {` ${Math.round(channel.share)}%`}
-              </span>
-            </dd>
-            <div className="signal-channel-meter">
-              <div
-                className="meter"
-                role="presentation"
-              >
-                <span
-                  className="meter-fill"
-                  style={{ width: `${channel.share}%` }}
-                />
-              </div>
-            </div>
-          </div>
-        ))}
-      </dl>
-
-      {profile.manufacturers.length > 0 && (
-        <ul className="signal-manufacturers">
-          {profile.manufacturers.map((manufacturer) => (
-            <li key={manufacturer.label}>
-              {manufacturer.label}
-              <strong>{formatSignalCount(manufacturer.value)}</strong>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      <div className="signal-foot">
-        <p className="spectra-label">Share of catalog</p>
-        <span className="spectra-ref">S-00</span>
-      </div>
-
-      <span
-        className="spectra-spectrum spectra-spectrum-tall"
-        aria-hidden="true"
-      />
-    </aside>
-  );
-}
 
 /* Slot letters for the A vs B pair in comparison. Two slots is a product
    constraint, not a coincidence, so the letters are fixed rather than derived. */
