@@ -250,34 +250,6 @@ function App() {
   const buildConversationGuardRef = useRef(createChatRequestGuard());
   const buildConversationIdRef = useRef(null);
 
-  const comparisonState = useComparisonState({
-    loadBenchmarks,
-    loadSpecProvenance,
-    benchmarkStates,
-    setBenchmarkStates,
-    benchmarkRequestIdsRef,
-    specProvenanceById,
-  });
-  const {
-    compareList,
-    addToCompare,
-    removeFromCompare,
-    clearComparison,
-    comparisonSelectionNotice,
-    compareDetails,
-    comparisonSummary,
-    comparisonInsights,
-    benchmarkComparison,
-    decisionSummary,
-    comparisonSpecRows,
-    comparisonSourceSummaries,
-    isGpuComparison,
-    selectedComparisonType,
-    loadComparisonDetail,
-    comparisonDetailState,
-    aiAnalysis,
-    generateAiAnalysis,
-  } = comparisonState;
 
   const buildCpuDetail = getBuildSlotDetail(buildDetailState, "CPU");
   const buildGpuDetail = getBuildSlotDetail(buildDetailState, "GPU");
@@ -484,7 +456,36 @@ function App() {
       });
   };
 
-  const showHardwareDetail = (id) => {
+    const comparisonState = useComparisonState({
+    loadBenchmarks,
+    loadSpecProvenance,
+    benchmarkStates,
+    setBenchmarkStates,
+    benchmarkRequestIdsRef,
+    specProvenanceById,
+  });
+  const {
+    compareList,
+    addToCompare,
+    removeFromCompare,
+    clearComparison,
+    comparisonSelectionNotice,
+    compareDetails,
+    comparisonSummary,
+    comparisonInsights,
+    benchmarkComparison,
+    decisionSummary,
+    comparisonSpecRows,
+    comparisonSourceSummaries,
+    isGpuComparison,
+    selectedComparisonType,
+    loadComparisonDetail,
+    comparisonDetailState,
+    aiAnalysis,
+    generateAiAnalysis,
+  } = comparisonState;
+
+const showHardwareDetail = (id) => {
     const requestId = detailGuardRef.current.begin();
     chatGuardRef.current.invalidate();
     setHardwareChatState(createHardwareChatState());
