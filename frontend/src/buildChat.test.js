@@ -1613,7 +1613,15 @@ test("App renders the per-rule reason code inside the compatibility section", ()
 });
 
 test("App wires the verified-only filter into the catalog and facet requests", () => {
-  const source = readFileSync(new URL("./App.jsx", import.meta.url), "utf8");
+  /* M8.2 Task 5: the verified-only request wiring moved verbatim from
+     App.jsx into useCatalogState.js; the assertions are identical, the
+     target is the file that now owns the requests (deviation pattern from
+     the M8.1 component extraction). */
+  const source = readFileSync(
+    new URL("./hooks/useCatalogState.js", import.meta.url),
+    "utf8"
+  );
+  const appSource = readFileSync(new URL("./App.jsx", import.meta.url), "utf8");
 
   assert.equal(
     source.includes("verifiedOnlyFilter"),
@@ -1621,12 +1629,12 @@ test("App wires the verified-only filter into the catalog and facet requests", (
     "verified-only state must exist"
   );
   assert.equal(
-    source.includes("Verified only"),
+    appSource.includes("Verified only"),
     true,
     "the toggle button must be labeled"
   );
   assert.equal(
-    source.includes("aria-pressed={verifiedOnlyFilter}"),
+    appSource.includes("aria-pressed={verifiedOnlyFilter}"),
     true,
     "the toggle must expose its pressed state"
   );

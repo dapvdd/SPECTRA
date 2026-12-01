@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
+import { useCatalogState } from "./hooks/useCatalogState.js";
+import { useComparisonState } from "./hooks/useComparisonState.js";
 import { HardwareFitModal } from "./components/HardwareFitModal.jsx";
 import { HardwareSlotVisual } from "./components/HardwareVisual.jsx";
 import { EMPTY_BUILD_COMPATIBILITY } from "./components/build/compatibilityMeta.js";
@@ -29,44 +31,16 @@ import {
 } from "./components/build/index.js";
 import {
   CATALOG_SORTS,
-  sortCatalogItems,
 } from "./catalogSort.js";
 import { getScrollBehavior, scrollToSection, prefersColorSchemeDark } from "./uiShared.js";
 import {
-  getBenchmarkComparisonData,
-  
-  
-} from "./performance.js";
-import {
-  calculateComparisonInsights,
-  buildComparisonFacts,
-} from "./comparison.js";
-import {
-  
-  buildComparisonDecisionSummary,
-  buildComparisonSpecRows,
   isComparisonSupported,
 } from "./comparisonDecision.js";
 import {
-  AI_ANALYSIS_STATUS,
-  requestComparisonExplanation,
-} from "./comparisonExplanation.js";
-import { GPU_METRICS } from "./comparison.js";
-import { buildGpuInsightsFromStatus } from "./comparisonGpuInsights.js";
-import {
-  
-  
-  
   getDetailComparisonAction,
 } from "./detail.js";
 import {
-  
-  
-  
-  
-  
   normalizeSource,
-  summarizeHardwareSources,
 } from "./provenance.js";
 import {
   applyThemeToDocument,
@@ -120,40 +94,20 @@ import {
 } from "./buildConversation.js";
 import {
   HARDWARE_TYPES,
-  createCatalogLoadGuard,
-  deriveManufacturerOptions,
   getCatalogFilterState,
-  getCatalogReadout,
-  getCatalogResultSummary,
-  getNextManufacturerFilter,
-  mergeTypeFacetCounts,
-  requestHardwareCatalog,
-  requestHardwareCatalogPage,
-  requestHardwareFacets,
 } from "./catalog.js";
 import {
   getCatalogRowSpecs,
   
   getVerifiedChip,
 } from "./hardwareCard.js";
-import { requestGpuComparison } from "./comparisonGpu.js";
 import {
   createDetailRequestGuard,
   requestHardwareDetail,
 } from "./detailRequest.js";
 import {
-  completeComparisonDetailRequest,
-  createComparisonDetailState,
-  failComparisonDetailRequest,
-  getComparisonDetailsInSelectionOrder,
-  removeComparisonDetail,
-  startComparisonDetailRequest,
-} from "./comparisonDetails.js";
-import {
   assertSuccessfulResponse,
   validateBenchmarkPayload,
-  validateComparisonDetailPayload,
-  validateHardwareDetailPayload,
 } from "./apiValidation.js";
 import { apiUrl } from "./api.js";
 import {
@@ -200,15 +154,9 @@ import {
   startBuildDetailRequest,
 } from "./buildConfig.js";
 import {
-  addComparisonSelection,
-  clearComparisonSelection,
   completeDetailNavigation,
   createDetailNavigationState,
   failDetailNavigation,
-  getComparisonSelectionSummary,
-  getComparisonTypeConflict,
-  removeBenchmarkState,
-  removeComparisonSelection,
   returnToCatalogState,
   setBenchmarkError,
   setBenchmarkLoading,
@@ -226,25 +174,33 @@ function App() {
     )
   );
   const [apiStatus, setApiStatus] = useState("Checking...");
-  const [hardware, setHardware] = useState([]);
-  const [hardwareLoading, setHardwareLoading] = useState(true);
-  const [hardwareError, setHardwareError] = useState("");
-  const [hardwareTotalCount, setHardwareTotalCount] = useState(0);
-  const [hardwareFacets, setHardwareFacets] = useState(null);
-  /* Type facet counts survive across filter changes: merged per type, because
-     the facets endpoint only reports the type currently being filtered. */
-  const [typeFacetCountsState, setTypeFacetCounts] = useState({});
-  const [hardwareTypeFilter, setHardwareTypeFilter] = useState("All");
-  const [cardSpecsById, setCardSpecsById] = useState({});
-  const [search, setSearch] = useState("");
-  const [manufacturerFilter, setManufacturerFilter] = useState("All");
-  /* M3.2 Task 5: "Verified only" narrows the server query to M3
-     verified-published rows (record_status APPROVED + identity confirmed).
-     The server owns the decision; this flag only rides along on the
-     request. Off by default so the catalog keeps its pre-M3.2 behavior. */
-  const [verifiedOnlyFilter, setVerifiedOnlyFilter] = useState(false);
-  const [catalogSort, setCatalogSort] = useState("default");
-  const [visibleCount, setVisibleCount] = useState(12);
+  const catalogState = useCatalogState();
+  const {
+    hardware,
+    hardwareLoading,
+    hardwareError,
+    typeFacetCounts,
+    cardSpecsById,
+    hardwareTypeFilter,
+    setHardwareTypeFilter,
+    search,
+    setSearch,
+    manufacturerFilter,
+    setManufacturerFilter,
+    verifiedOnlyFilter,
+    setVerifiedOnlyFilter,
+    catalogSort,
+    setCatalogSort,
+    visibleCount,
+    setVisibleCount,
+    sortedHardware,
+    catalogResultSummary,
+    catalogReadout,
+    manufacturerFacetCounts,
+    manufacturerOptions,
+    changeHardwareTypeFilter,
+    retryLoad,
+  } = catalogState;
   const [selectedHardware, setSelectedHardware] = useState(null);
   const [detailView, setDetailView] = useState(false);
   /* M5: standalone Intelligence workspace (state-driven view swap, not
@@ -255,28 +211,10 @@ function App() {
   const [detailLoading, setDetailLoading] = useState(false);
   const [detailError, setDetailError] = useState("");
   const [showFit, setShowFit] = useState(false);
-  const [compareList, setCompareList] = useState([]);
-  const [comparisonSelectionNotice, setComparisonSelectionNotice] =
-    useState("");
-  const [comparisonDetailState, setComparisonDetailState] = useState(
-    createComparisonDetailState,
-  );
-  const [gpuComparisonPayload, setGpuComparisonPayload] = useState(null);
-  const [gpuComparisonError, setGpuComparisonError] = useState(false);
-  const [gpuComparisonInstalledFor, setGpuComparisonInstalledFor] = useState(
-    "",
-  );
   const [benchmarkStates, setBenchmarkStates] = useState({});
   const [specProvenanceById, setSpecProvenanceById] = useState({});
   const [sourcesById, setSourcesById] = useState({});
-  const [aiAnalysis, setAiAnalysis] = useState({
-    status: AI_ANALYSIS_STATUS.idle,
-    explanation: "",
-  });
   const detailGuardRef = useRef(createDetailRequestGuard());
-  const catalogGuardRef = useRef(createCatalogLoadGuard());
-  const cardSpecRequestIdsRef = useRef({});
-  const comparisonRequestIdRef = useRef(0);
   const benchmarkRequestIdsRef = useRef({});
   const chatGuardRef = useRef(createChatRequestGuard());
   const [hardwareChatState, setHardwareChatState] = useState(
@@ -312,72 +250,34 @@ function App() {
   const buildConversationGuardRef = useRef(createChatRequestGuard());
   const buildConversationIdRef = useRef(null);
 
-  const compareDetails = getComparisonDetailsInSelectionOrder(
+  const comparisonState = useComparisonState({
+    loadBenchmarks,
+    loadSpecProvenance,
+    benchmarkStates,
+    setBenchmarkStates,
+    benchmarkRequestIdsRef,
+    specProvenanceById,
+  });
+  const {
     compareList,
-    comparisonDetailState.detailsById,
-  );
-
-  /* The backend is the single source of truth for GPU comparison verdicts.
-     Whenever a GPU pair is fully loaded, POST to /comparison/gpu and store the
-     verdicts. The CPU path is untouched and remains entirely client-side.
-
-     The loading status is derived in render (see gpuComparisonStatus below)
-     from the installed pair key versus the settled payload/error, so the
-     effect never synchronously writes loaded/pending state. AbortController
-     cancels the in-flight request on re-run/cleanup, so a stale response can
-     never overwrite a newer one: settled updates only land when the request
-     that produced them is still the current one. */
-  const compareIdsKey = compareList.map((item) => item.id).join(",");
-  const gpuPairLoadedKey =
-    compareList.length === 2 &&
-    compareList.every((item) => item.type === "GPU")
-      ? compareList
-          .map(
-            (item) =>
-              comparisonDetailState.requestStatesById[item.id]?.status ?? "missing",
-          )
-          .join(",")
-      : "";
-
-  const gpuComparisonStatus =
-    gpuPairLoadedKey !== "success,success"
-      ? "idle"
-      : gpuComparisonInstalledFor !== compareIdsKey
-        ? "loading"
-        : gpuComparisonError
-          ? "error"
-          : "success";
-
-  useEffect(() => {
-    if (gpuPairLoadedKey !== "success,success") {
-      return undefined;
-    }
-
-    if (gpuComparisonInstalledFor === compareIdsKey) {
-      return undefined;
-    }
-
-    const controller = new AbortController();
-    const [gpuA, gpuB] = compareList;
-
-    requestGpuComparison(gpuA.id, gpuB.id, fetch, controller.signal)
-      .then((payload) => {
-        setGpuComparisonInstalledFor(compareIdsKey);
-        setGpuComparisonError(false);
-        setGpuComparisonPayload(payload);
-      })
-      .catch((error) => {
-        if (error?.name === "AbortError") {
-          return;
-        }
-        console.error("Failed to load GPU comparison verdict:", error);
-        setGpuComparisonInstalledFor(compareIdsKey);
-        setGpuComparisonError(true);
-        setGpuComparisonPayload(null);
-      });
-
-    return () => controller.abort();
-  }, [compareIdsKey, gpuPairLoadedKey, compareList, gpuComparisonInstalledFor]);
+    addToCompare,
+    removeFromCompare,
+    clearComparison,
+    comparisonSelectionNotice,
+    compareDetails,
+    comparisonSummary,
+    comparisonInsights,
+    benchmarkComparison,
+    decisionSummary,
+    comparisonSpecRows,
+    comparisonSourceSummaries,
+    isGpuComparison,
+    selectedComparisonType,
+    loadComparisonDetail,
+    comparisonDetailState,
+    aiAnalysis,
+    generateAiAnalysis,
+  } = comparisonState;
 
   const buildCpuDetail = getBuildSlotDetail(buildDetailState, "CPU");
   const buildGpuDetail = getBuildSlotDetail(buildDetailState, "GPU");
@@ -489,9 +389,6 @@ function App() {
 
     return () => controller.abort();
   }, [buildSlotIdsKey, buildHasSelection]);
-
-  const selectedComparisonType = compareList[0]?.type || null;
-  const isGpuComparison = selectedComparisonType === "GPU";
 
   const signalProfile = buildSignalProfile(hardware);
 
@@ -636,88 +533,6 @@ function App() {
           setDetailLoading(false);
         }
       });
-  };
-
-  const loadComparisonDetail = (item) => {
-    const requestId = comparisonRequestIdRef.current + 1;
-    comparisonRequestIdRef.current = requestId;
-    setComparisonDetailState((prev) =>
-      startComparisonDetailRequest(prev, item.id, requestId),
-    );
-
-    loadSpecProvenance(item.id);
-
-    fetch(apiUrl(`/hardware/${item.id}`))
-      .then((response) => {
-        return assertSuccessfulResponse(response).json();
-      })
-      .then((data) => {
-        validateComparisonDetailPayload(data, item.id);
-
-        setComparisonDetailState((prev) =>
-          completeComparisonDetailRequest(prev, item.id, requestId, data),
-        );
-      })
-      .catch((error) => {
-        console.error("Failed to load comparison data:", error);
-        setComparisonDetailState((prev) =>
-          failComparisonDetailRequest(prev, item.id, requestId),
-        );
-      });
-  };
-
-  const addToCompare = (item) => {
-    const conflict = getComparisonTypeConflict(compareList, item);
-
-    if (conflict) {
-      setComparisonSelectionNotice(conflict);
-      return;
-    }
-
-    const nextCompareList = addComparisonSelection(compareList, item);
-    if (nextCompareList === compareList) {
-      return;
-    }
-
-    setComparisonSelectionNotice("");
-    setAiAnalysis({ status: AI_ANALYSIS_STATUS.idle, explanation: "" });
-    setCompareList(nextCompareList);
-    loadBenchmarks(item.id);
-    loadComparisonDetail(item);
-  };
-
-  const removeFromCompare = (id) => {
-    setComparisonSelectionNotice("");
-    setAiAnalysis({ status: AI_ANALYSIS_STATUS.idle, explanation: "" });
-    setCompareList((prev) => removeComparisonSelection(prev, id));
-
-    setComparisonDetailState((prev) =>
-      removeComparisonDetail(prev, id),
-    );
-
-    benchmarkRequestIdsRef.current = {
-      ...benchmarkRequestIdsRef.current,
-      [id]: (benchmarkRequestIdsRef.current[id] || 0) + 1,
-    };
-
-    setBenchmarkStates((prev) => {
-      return removeBenchmarkState(prev, id);
-    });
-  };
-
-  const clearComparison = () => {
-    setComparisonSelectionNotice("");
-    setAiAnalysis({ status: AI_ANALYSIS_STATUS.idle, explanation: "" });
-    setCompareList(clearComparisonSelection());
-    setComparisonDetailState(createComparisonDetailState());
-
-    benchmarkRequestIdsRef.current = Object.fromEntries(
-      Object.entries(benchmarkRequestIdsRef.current).map(([id, requestId]) => [
-        id,
-        requestId + 1,
-      ]),
-    );
-    setBenchmarkStates({});
   };
 
   const loadBuildConversation = (requestToken, cpuId, gpuId) => {
@@ -1057,101 +872,6 @@ function App() {
     }
   };
 
-  const loadHardwareCatalog = (type) => {
-    const requestId = catalogGuardRef.current.begin();
-
-    requestHardwareCatalog(type)
-      .then((items) => {
-        if (!catalogGuardRef.current.isCurrent(requestId)) {
-          return;
-        }
-
-        setHardware(items);
-        setHardwareLoading(false);
-      })
-      .catch((error) => {
-        if (!catalogGuardRef.current.isCurrent(requestId)) {
-          return;
-        }
-
-        console.error("Failed to load hardware catalog:", error);
-        setHardwareError("Hardware catalog could not be loaded.");
-        setHardwareLoading(false);
-      });
-  };
-
-  /* M2.5 Task 2: when the category changes, the previous manufacturer
-     selection may not exist in the new category's vendor set. A stale
-     selection would silently produce an empty catalog, so it resets to
-     "All" unless it is still a live option. The fetch effects below depend
-     on manufacturerFilter, so this reset re-issues the narrowed query. */
-  const changeHardwareTypeFilter = (type) => {
-    setHardwareTypeFilter(type);
-    setManufacturerFilter((current) =>
-      getNextManufacturerFilter(
-        current,
-        deriveManufacturerOptions(hardwareFacets?.manufacturers)
-      )
-    );
-    setHardwareLoading(true);
-    setHardwareError("");
-    setCardSpecsById({});
-    cardSpecRequestIdsRef.current = {};
-    loadHardwareCatalog(type);
-  };
-
-  useEffect(() => {
-    loadHardwareCatalog("All");
-  }, []);
-
-  /* Server-driven catalog pages (1.3): keep the total accurate and load facet
-     counts whenever the filter set changes. The effect follows the established
-     AbortController idiom — a stale response can never overwrite a newer one,
-     and cleanup aborts the in-flight request. The base list still flows through
-     loadHardwareCatalog so the card grid behaves exactly as before; these fetch
-     only the metadata that page needs (total + facet counts). */
-  useEffect(() => {
-    const controller = new AbortController();
-    const { signal } = controller;
-
-    requestHardwareCatalogPage(
-      hardwareTypeFilter,
-      {
-        q: search,
-        manufacturer: manufacturerFilter,
-        verified: verifiedOnlyFilter ? 1 : 0,
-      },
-      (url, options) => fetch(url, { ...options, signal })
-    )
-      .then(({ totalCount }) => {
-        setHardwareTotalCount(totalCount);
-      })
-      .catch(() => {
-        // The whole-catalog default load above still covers the grid; a lost
-        // total only degrades the readout, never the page.
-      });
-
-    requestHardwareFacets(
-      {
-        type: hardwareTypeFilter,
-        q: search,
-        manufacturer: manufacturerFilter,
-        verified: verifiedOnlyFilter ? 1 : 0,
-      },
-      (url, options) => fetch(url, { ...options, signal })
-    )
-      .then((facets) => {
-        setHardwareFacets(facets);
-        /* Merge, don't overwrite: the endpoint scopes `types` to the active
-           type filter, so a GPU-filtered response would otherwise erase the
-           CPU count (and vice versa) that the hero quick-paths display. */
-        setTypeFacetCounts((prev) => mergeTypeFacetCounts(prev, facets.types));
-      })
-      .catch(() => {});
-
-    return () => controller.abort();
-  }, [hardwareTypeFilter, search, manufacturerFilter, verifiedOnlyFilter]);
-
   useEffect(() => {
     fetch(apiUrl("/"))
       .then((response) => response.json())
@@ -1198,177 +918,6 @@ function App() {
     });
     detail?.querySelector("h2")?.focus({ preventScroll: true });
   }, [selectedHardware]);
-
-  useEffect(() => {
-    setVisibleCount(12);
-  }, [search, manufacturerFilter, hardwareTypeFilter, catalogSort]);
-
-  const normalizeSearch = (text) => {
-    return text
-      .toLowerCase()
-      .replace(/[-_]/g, " ")
-      .replace(/\s+/g, " ")
-      .trim();
-  };
-
-  const filteredHardware = hardware.filter((item) => {
-    const matchesSearch = normalizeSearch(item.name).includes(
-      normalizeSearch(search)
-    );
-
-    const matchesManufacturer =
-      manufacturerFilter === "All" ||
-      item.manufacturer === manufacturerFilter;
-
-    return matchesSearch && matchesManufacturer;
-  });
-
-  /* Ordering is a pure view concern on the already-filtered client set (see
-     catalogSort.js); the backend still owns filtering and totals. */
-  const sortedHardware = sortCatalogItems(filteredHardware, catalogSort);
-
-  /* Server-provided total for the active filters, degraded gracefully to the
-     client-visible set so the readout never shows a larger number than we can
-     render. The server total is authoritative when present. */
-  const catalogTotalCount =
-    hardwareTotalCount > 0 ? hardwareTotalCount : filteredHardware.length;
-  const catalogResultSummary = getCatalogResultSummary({
-    loading: hardwareLoading,
-    error: hardwareError,
-    visibleCount,
-    totalCount: catalogTotalCount,
-    manufacturerFilter,
-    typeFilter: hardwareTypeFilter,
-  });
-
-  const catalogReadout = getCatalogReadout({
-    totalCount: catalogTotalCount,
-    manufacturerFilter,
-    typeFilter: hardwareTypeFilter,
-  });
-
-  const comparisonSummary = getComparisonSelectionSummary(compareList);
-
-  /* Facet counts from the backend for the current filter set, keyed by value
-     so the manufacturer buttons can show what each filter would find next.
-     Type counts come from merged state (see the facets effect): the endpoint
-     scopes `types` to the active filter, so overwriting would blank the
-     other type's count in the hero quick-paths. */
-  const manufacturerFacetCounts = {};
-  if (hardwareFacets?.manufacturers) {
-    hardwareFacets.manufacturers.forEach((facet) => {
-      manufacturerFacetCounts[facet.value] = facet.count;
-    });
-  }
-
-  /* M2.5 Task 2: manufacturer options come from the live facet data for the
-     active category (the backend counts each facet without its own filter,
-     so the list stays complete while a vendor is selected). No vendor name
-     is ever invented here. */
-  const manufacturerOptions = deriveManufacturerOptions(
-    hardwareFacets?.manufacturers
-  );
-
-  const typeFacetCounts = typeFacetCountsState;
-
-  useEffect(() => {
-    const visibleCards = sortedHardware.slice(0, visibleCount);
-
-    visibleCards.forEach((item) => {
-      if (item.type !== "GPU") {
-        return;
-      }
-
-      if (cardSpecsById[item.id] !== undefined) {
-        return;
-      }
-
-      if (cardSpecRequestIdsRef.current[item.id]) {
-        return;
-      }
-
-      const requestId =
-        (cardSpecRequestIdsRef.current[item.id] || 0) + 1;
-      cardSpecRequestIdsRef.current = {
-        ...cardSpecRequestIdsRef.current,
-        [item.id]: requestId,
-      };
-
-      fetch(apiUrl(`/hardware/${item.id}`))
-        .then((response) => {
-          return assertSuccessfulResponse(response).json();
-        })
-        .then((data) => {
-          validateHardwareDetailPayload(data, item.id);
-
-          if (cardSpecRequestIdsRef.current[item.id] !== requestId) {
-            return;
-          }
-
-          setCardSpecsById((prev) => ({
-            ...prev,
-            [item.id]: data.specifications || {},
-          }));
-        })
-        .catch((error) => {
-          if (cardSpecRequestIdsRef.current[item.id] !== requestId) {
-            return;
-          }
-
-          console.error("Failed to load card specifications:", error);
-          setCardSpecsById((prev) => ({
-            ...prev,
-            [item.id]: null,
-          }));
-        });
-    });
-  }, [sortedHardware, visibleCount, cardSpecsById]);
-
-  const comparisonInsights = isGpuComparison
-    ? buildGpuInsightsFromStatus(
-        gpuComparisonStatus,
-        gpuComparisonPayload,
-        compareDetails,
-        GPU_METRICS,
-      )
-    : calculateComparisonInsights(
-        compareDetails,
-        benchmarkStates,
-      );
-  const benchmarkComparison = getBenchmarkComparisonData(
-    compareDetails,
-    benchmarkStates,
-  );
-  const comparisonFacts = buildComparisonFacts(
-    compareDetails,
-    benchmarkStates,
-  );
-  const decisionSummary = buildComparisonDecisionSummary(
-    compareDetails,
-    benchmarkStates,
-  );
-
-  const comparisonSourceSummaries = compareDetails.map((hardware) => ({
-    hardwareId: hardware.id,
-    name: hardware.name,
-    ...summarizeHardwareSources(specProvenanceById[hardware.id]),
-  }));
-
-  const generateAiAnalysis = () => {
-    if (!comparisonFacts) {
-      return;
-    }
-
-    setAiAnalysis({ status: AI_ANALYSIS_STATUS.loading, explanation: "" });
-    requestComparisonExplanation(comparisonFacts)
-      .then((explanation) => {
-        setAiAnalysis({ status: AI_ANALYSIS_STATUS.success, explanation });
-      })
-      .catch((error) => {
-        console.error("Failed to generate AI analysis:", error);
-        setAiAnalysis({ status: AI_ANALYSIS_STATUS.error, explanation: "" });
-      });
-  };
 
   const askHardwareChat = (question) => {
     const trimmedQuestion = (question ?? "").trim();
@@ -1610,8 +1159,6 @@ function App() {
     setBuildChatState((prev) => resetBuildChatConversation(prev));
     clearStoredBuildConversation(requestToken);
   };
-
-  const comparisonSpecRows = buildComparisonSpecRows(compareDetails);
 
   return (
     <div className="app">
@@ -2040,7 +1587,7 @@ function App() {
               <button
                 type="button"
                 className="secondary-button"
-                onClick={() => window.location.reload()}
+                onClick={retryLoad}
               >
                 Try Again
               </button>
