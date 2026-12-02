@@ -38,7 +38,6 @@ export function renderHook(hookFn, { initialProps = {}, maxRenders = 50 } = {}) 
   let props = initialProps;
   let result = undefined;
   const effectDeps = new Map();
-
   const sameDeps = (id, deps) => {
     const prev = effectDeps.get(id);
     if (!prev || prev.length !== deps.length) {

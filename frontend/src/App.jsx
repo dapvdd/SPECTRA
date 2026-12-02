@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import "./App.css";
 import { useCatalogState } from "./hooks/useCatalogState.js";
 import { useComparisonState } from "./hooks/useComparisonState.js";
+import { useDetailState } from "./hooks/useDetailState.js";
+import { useHardwareChatState } from "./hooks/useHardwareChatState.js";
 import { HardwareFitModal } from "./components/HardwareFitModal.jsx";
 import { HardwareSlotVisual } from "./components/HardwareVisual.jsx";
 import { EMPTY_BUILD_COMPATIBILITY } from "./components/build/compatibilityMeta.js";
@@ -32,16 +34,10 @@ import {
 import {
   CATALOG_SORTS,
 } from "./catalogSort.js";
-import { getScrollBehavior, scrollToSection, prefersColorSchemeDark } from "./uiShared.js";
+import { scrollToSection, prefersColorSchemeDark } from "./uiShared.js";
 import {
   isComparisonSupported,
 } from "./comparisonDecision.js";
-import {
-  getDetailComparisonAction,
-} from "./detail.js";
-import {
-  normalizeSource,
-} from "./provenance.js";
 import {
   applyThemeToDocument,
   createThemePreferenceState,
@@ -107,18 +103,11 @@ import {
 } from "./detailRequest.js";
 import {
   assertSuccessfulResponse,
-  validateBenchmarkPayload,
 } from "./apiValidation.js";
 import { apiUrl } from "./api.js";
 import {
-  
-  buildHardwareChatContext,
-  completeHardwareChatRequest,
   createChatRequestGuard,
   createHardwareChatState,
-  failHardwareChatRequest,
-  requestHardwareChatAnswer,
-  startHardwareChatRequest,
 } from "./hardwareChat.js";
 import {
   
@@ -153,16 +142,6 @@ import {
   setBuildUseCase,
   startBuildDetailRequest,
 } from "./buildConfig.js";
-import {
-  completeDetailNavigation,
-  createDetailNavigationState,
-  failDetailNavigation,
-  returnToCatalogState,
-  setBenchmarkError,
-  setBenchmarkLoading,
-  setBenchmarkSuccess,
-  startDetailNavigation,
-} from "./appState.js";
 
 /* Slot letters for the A vs B pair in comparison. Two slots is a product
    constraint, not a coincidence, so the letters are fixed rather than derived. */
@@ -201,25 +180,96 @@ function App() {
     changeHardwareTypeFilter,
     retryLoad,
   } = catalogState;
-  const [selectedHardware, setSelectedHardware] = useState(null);
-  const [detailView, setDetailView] = useState(false);
+  const [benchmarkStates, setBenchmarkStates] = useState({});
+  const benchmarkRequestIdsRef = useRef({});
+  /* Detail fetchers are owned by useDetailState but useComparisonState
+     consumes them; hooks cannot forward-declare, so App routes them through
+     a ref (same late-bind idiom as applyBuildDetailState below). They fire
+     post-render, after detailApi has populated the ref. */
+  const detailFetchersRef = useRef({});
+  /* Shared detail-cluster state, App-owned so hook mount order stays
+     acyclic (comparison consumes the detail fetchers; detail consumes the
+     compare list). specProvenanceById/sourcesById feed comparison source
+     summaries and provenance chips. */
+  const [specProvenanceById, setSpecProvenanceById] = useState({});
+  const [sourcesById, setSourcesById] = useState({});
+  const [hardwareChatState, setHardwareChatState] = useState(
+    createHardwareChatState
+  );
+  const chatGuardRef = useRef(createChatRequestGuard());
+  const comparisonState = useComparisonState({
+    loadBenchmarks: (id) => detailFetchersRef.current.loadBenchmarks?.(id),
+    loadSpecProvenance: (id) =>
+      detailFetchersRef.current.loadSpecProvenance?.(id),
+    benchmarkStates,
+    setBenchmarkStates,
+    benchmarkRequestIdsRef,
+    specProvenanceById,
+  });
+  const {
+    compareList,
+    addToCompare,
+    removeFromCompare,
+    clearComparison,
+    comparisonSelectionNotice,
+    compareDetails,
+    comparisonSummary,
+    comparisonInsights,
+    benchmarkComparison,
+    decisionSummary,
+    comparisonSpecRows,
+    comparisonSourceSummaries,
+    isGpuComparison,
+    selectedComparisonType,
+    loadComparisonDetail,
+    comparisonDetailState,
+    aiAnalysis,
+    generateAiAnalysis,
+  } = comparisonState;
+  const detailApi = useDetailState({
+    compareList,
+    addToCompare,
+    benchmarkStates,
+    setBenchmarkStates,
+    benchmarkRequestIdsRef,
+    chatGuardRef,
+    resetChat: () => setHardwareChatState(createHardwareChatState()),
+    specProvenanceById,
+    setSpecProvenanceById,
+    sourcesById,
+    setSourcesById,
+  });
+  /* Late-bind detail fetchers for useComparisonState: assignment runs in an
+     effect, never during render (react/ref-access rule). Handlers only fire
+     from user events, always after mount. */
+  useEffect(() => {
+    detailFetchersRef.current = {
+      loadBenchmarks: detailApi.loadBenchmarks,
+      loadSpecProvenance: detailApi.loadSpecProvenance,
+    };
+  });
+  const {
+    selectedHardware,
+    detailView,
+    detailLoading,
+    detailError,
+    showFit,
+    setShowFit,
+    showHardwareDetail,
+    returnToCatalog,
+    compareSelectedHardware,
+  } = detailApi;
+  const { askHardwareChat } = useHardwareChatState({
+    selectedHardware,
+    benchmarkStates,
+    chatGuardRef,
+    setHardwareChatState,
+  });
   /* M5: standalone Intelligence workspace (state-driven view swap, not
      anchor scroll). Hidden catalog/compare sections reuse detail-hidden. */
   const [intelligenceView, setIntelligenceView] = useState(false);
   /* M6: surfaced when an Apply-swap detail fetch fails (was a silent catch). */
   const [applyError, setApplyError] = useState(null);
-  const [detailLoading, setDetailLoading] = useState(false);
-  const [detailError, setDetailError] = useState("");
-  const [showFit, setShowFit] = useState(false);
-  const [benchmarkStates, setBenchmarkStates] = useState({});
-  const [specProvenanceById, setSpecProvenanceById] = useState({});
-  const [sourcesById, setSourcesById] = useState({});
-  const detailGuardRef = useRef(createDetailRequestGuard());
-  const benchmarkRequestIdsRef = useRef({});
-  const chatGuardRef = useRef(createChatRequestGuard());
-  const [hardwareChatState, setHardwareChatState] = useState(
-    createHardwareChatState
-  );
   const [buildConfig, setBuildConfig] = useState(createBuildConfig);
   const [buildDetailState, setBuildDetailState] = useState(
     createBuildDetailState,
@@ -402,138 +452,6 @@ function App() {
     );
 
     setThemeState((prev) => selectThemePreference(prev, normalized));
-  };
-
-  const loadBenchmarks = (hardwareId) => {
-    const requestId = (benchmarkRequestIdsRef.current[hardwareId] || 0) + 1;
-    benchmarkRequestIdsRef.current = {
-      ...benchmarkRequestIdsRef.current,
-      [hardwareId]: requestId,
-    };
-
-    setBenchmarkStates((prev) => setBenchmarkLoading(prev, hardwareId));
-
-    fetch(apiUrl(`/hardware/${hardwareId}/benchmarks`))
-      .then((response) => {
-        return assertSuccessfulResponse(response).json();
-      })
-      .then((data) => {
-        validateBenchmarkPayload(data);
-
-        if (benchmarkRequestIdsRef.current[hardwareId] !== requestId) {
-          return;
-        }
-
-        setBenchmarkStates((prev) => setBenchmarkSuccess(prev, hardwareId, data));
-      })
-      .catch((error) => {
-        if (benchmarkRequestIdsRef.current[hardwareId] !== requestId) {
-          return;
-        }
-
-        console.error("Failed to load benchmark data:", error);
-        setBenchmarkStates((prev) =>
-          setBenchmarkError(prev, hardwareId, "Benchmark data could not be loaded."),
-        );
-      });
-  };
-
-  const loadSpecProvenance = (hardwareId) => {
-    fetch(apiUrl(`/hardware/${hardwareId}/provenance`))
-      .then((response) => {
-        return assertSuccessfulResponse(response).json();
-      })
-      .then((data) => {
-        setSpecProvenanceById((prev) => ({
-          ...prev,
-          [hardwareId]: data,
-        }));
-      })
-      .catch((error) => {
-        // Provenance is supplementary: a failure must never block the
-        // specification view, it only means no source is shown.
-        console.error("Failed to load source provenance:", error);
-      });
-  };
-
-    const comparisonState = useComparisonState({
-    loadBenchmarks,
-    loadSpecProvenance,
-    benchmarkStates,
-    setBenchmarkStates,
-    benchmarkRequestIdsRef,
-    specProvenanceById,
-  });
-  const {
-    compareList,
-    addToCompare,
-    removeFromCompare,
-    clearComparison,
-    comparisonSelectionNotice,
-    compareDetails,
-    comparisonSummary,
-    comparisonInsights,
-    benchmarkComparison,
-    decisionSummary,
-    comparisonSpecRows,
-    comparisonSourceSummaries,
-    isGpuComparison,
-    selectedComparisonType,
-    loadComparisonDetail,
-    comparisonDetailState,
-    aiAnalysis,
-    generateAiAnalysis,
-  } = comparisonState;
-
-const showHardwareDetail = (id) => {
-    const requestId = detailGuardRef.current.begin();
-    chatGuardRef.current.invalidate();
-    setHardwareChatState(createHardwareChatState());
-    const detailState = startDetailNavigation({
-      selected: selectedHardware,
-      view: detailView,
-      loading: detailLoading,
-      error: detailError,
-    });
-    setDetailLoading(detailState.loading);
-    setDetailError(detailState.error);
-    setSelectedHardware(detailState.selected);
-    setDetailView(detailState.view);
-    loadBenchmarks(id);
-    loadSpecProvenance(id);
-
-    requestHardwareDetail(id)
-      .then((data) => {
-        if (!detailGuardRef.current.isCurrent(requestId)) {
-          return;
-        }
-
-        const detailState = completeDetailNavigation(
-          { ...createDetailNavigationState(), view: true },
-          data,
-        );
-        setSelectedHardware(detailState.selected);
-        setDetailLoading(detailState.loading);
-        setDetailError(detailState.error);
-      })
-      .catch((error) => {
-        if (!detailGuardRef.current.isCurrent(requestId)) {
-          return;
-        }
-
-        console.error("Failed to load hardware detail:", error);
-        const detailState = failDetailNavigation(
-          { ...createDetailNavigationState(), view: true },
-          "Failed to load hardware details.",
-        );
-        setDetailError(detailState.error);
-        setDetailLoading(detailState.loading);
-      })
-      .finally(() => {
-        if (detailGuardRef.current.isCurrent(requestId)) {
-          setDetailLoading(false);
-        }
-      });
   };
 
   const loadBuildConversation = (requestToken, cpuId, gpuId) => {
@@ -832,47 +750,6 @@ const showHardwareDetail = (id) => {
     scrollToSection("explore-top");
   };
 
-  const returnToCatalog = () => {
-    detailGuardRef.current.invalidate();
-    chatGuardRef.current.invalidate();
-    const catalogState = returnToCatalogState({
-      selected: selectedHardware,
-      view: detailView,
-      loading: detailLoading,
-      error: detailError,
-    });
-    setSelectedHardware(catalogState.selected);
-    setDetailError(catalogState.error);
-    setDetailLoading(catalogState.loading);
-    setDetailView(catalogState.view);
-
-    scrollToSection("explore-top");
-  };
-
-  const compareSelectedHardware = () => {
-    if (!selectedHardware) {
-      return;
-    }
-
-    const comparisonAction = getDetailComparisonAction(
-      compareList,
-      selectedHardware.id
-    );
-
-    if (comparisonAction.alreadySelected || comparisonAction.comparisonFull) {
-      return;
-    }
-
-    addToCompare(selectedHardware);
-
-    if (comparisonAction.shouldNavigateToComparison) {
-      chatGuardRef.current.invalidate();
-      setSelectedHardware(null);
-      setDetailView(false);
-      scrollToSection("compare");
-    }
-  };
-
   useEffect(() => {
     fetch(apiUrl("/"))
       .then((response) => response.json())
@@ -883,80 +760,6 @@ const showHardwareDetail = (id) => {
         setApiStatus("offline");
       });
   }, []);
-
-  useEffect(() => {
-    fetch(apiUrl("/sources"))
-      .then((response) => assertSuccessfulResponse(response).json())
-      .then((sources) => {
-        if (!Array.isArray(sources)) {
-          return;
-        }
-
-        const byId = {};
-        sources.forEach((source) => {
-          const normalized = normalizeSource(source);
-          if (normalized?.id != null) {
-            byId[normalized.id] = normalized;
-          }
-        });
-        setSourcesById(byId);
-      })
-      .catch((error) => {
-        // The registry only enriches attribution; its absence is not fatal.
-        console.error("Failed to load source registry:", error);
-      });
-  }, []);
-
-  useEffect(() => {
-    if (!selectedHardware) {
-      return;
-    }
-
-    const detail = document.querySelector(".hardware-detail");
-    detail?.scrollIntoView({
-      behavior: getScrollBehavior(),
-      block: "start",
-    });
-    detail?.querySelector("h2")?.focus({ preventScroll: true });
-  }, [selectedHardware]);
-
-  const askHardwareChat = (question) => {
-    const trimmedQuestion = (question ?? "").trim();
-    if (!trimmedQuestion || !selectedHardware) {
-      return;
-    }
-
-    const requestId = chatGuardRef.current.begin();
-    const context = buildHardwareChatContext(
-      selectedHardware,
-      benchmarkStates[selectedHardware.id]?.results ?? []
-    );
-
-    setHardwareChatState((prev) =>
-      startHardwareChatRequest(prev, trimmedQuestion)
-    );
-
-    requestHardwareChatAnswer(context, trimmedQuestion)
-      .then((answer) => {
-        if (!chatGuardRef.current.isCurrent(requestId)) {
-          return;
-        }
-
-        setHardwareChatState((prev) =>
-          completeHardwareChatRequest(prev, answer)
-        );
-      })
-      .catch((error) => {
-        if (!chatGuardRef.current.isCurrent(requestId)) {
-          return;
-        }
-
-        console.error("Failed to get hardware chat answer:", error);
-        setHardwareChatState((prev) =>
-          failHardwareChatRequest(prev, error)
-        );
-      });
-  };
 
   const saveBuildChatTurn = (requestToken, question, result) => {
     const cpuId = buildCpuDetail?.id ?? null;
