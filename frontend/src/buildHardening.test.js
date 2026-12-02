@@ -122,10 +122,14 @@ test("any positive slot id counts as a selection", () => {
 
 /* ---------- App wiring contracts ---------- */
 
-/* M8: build sections moved to components/build/*; read them all so the
-   rendered-order contract still spans the whole build workspace. */
+/* M8: build sections moved to components/build/*; M8.2 Task 8 moved the
+   build state cluster to hooks/useBuildState.js + hooks/useBuildChatState.js.
+   Read them all so the rendered-order contract still spans the whole build
+   workspace. */
 const buildComponentSources = [
   "./App.jsx",
+  "./hooks/useBuildState.js",
+  "./hooks/useBuildChatState.js",
   "./components/build/BuildCompatibilitySection.jsx",
   "./components/build/BuildConfigurationSection.jsx",
   "./components/build/BuildIntelligenceSection.jsx",

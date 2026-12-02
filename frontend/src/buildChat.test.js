@@ -1513,12 +1513,24 @@ test("the chat payload omits the compatibility key when no digest is supplied", 
 });
 
 test("App wires the settled compatibility check into every build chat request", () => {
-  const source = readFileSync(new URL("./App.jsx", import.meta.url), "utf8");
+  /* M8.2 Task 8: askBuildChat moved verbatim from App.jsx into
+     useBuildChatState.js; the digest wiring assertion targets the file that
+     now owns the request (deviation pattern from the M8.1 extraction). */
+  const source = readFileSync(
+    new URL("./hooks/useBuildChatState.js", import.meta.url),
+    "utf8",
+  );
+  const appSource = readFileSync(new URL("./App.jsx", import.meta.url), "utf8");
 
   assert.equal(source.includes("buildBuildChatCompatibilityDigest"), true);
   assert.equal(
     source.includes("buildBuildChatCompatibilityDigest(buildCompatibility, buildSlotIds)"),
     true
+  );
+  assert.equal(
+    appSource.includes("buildBuildChatCompatibilityDigest"),
+    false,
+    "App.jsx must no longer own the digest wiring"
   );
 });
 
@@ -1621,7 +1633,12 @@ test("App wires the verified-only filter into the catalog and facet requests", (
     new URL("./hooks/useCatalogState.js", import.meta.url),
     "utf8"
   );
-  const appSource = readFileSync(new URL("./App.jsx", import.meta.url), "utf8");
+  /* M8.2 Task 8: the toggle button moved verbatim into
+     components/catalog/CatalogSection.jsx (App composition ruling). */
+  const toggleSource = readFileSync(
+    new URL("./components/catalog/CatalogSection.jsx", import.meta.url),
+    "utf8"
+  );
 
   assert.equal(
     source.includes("verifiedOnlyFilter"),
@@ -1629,12 +1646,12 @@ test("App wires the verified-only filter into the catalog and facet requests", (
     "verified-only state must exist"
   );
   assert.equal(
-    appSource.includes("Verified only"),
+    toggleSource.includes("Verified only"),
     true,
     "the toggle button must be labeled"
   );
   assert.equal(
-    appSource.includes("aria-pressed={verifiedOnlyFilter}"),
+    toggleSource.includes("aria-pressed={verifiedOnlyFilter}"),
     true,
     "the toggle must expose its pressed state"
   );
@@ -1651,7 +1668,12 @@ test("App wires the verified-only filter into the catalog and facet requests", (
 });
 
 test("App renders the verified chip on catalog cards", () => {
-  const source = readFileSync(new URL("./App.jsx", import.meta.url), "utf8");
+  /* M8.2 Task 8: the card grid moved verbatim into
+     components/catalog/CatalogSection.jsx. */
+  const source = readFileSync(
+    new URL("./components/catalog/CatalogSection.jsx", import.meta.url),
+    "utf8"
+  );
 
   assert.equal(
     source.includes("getVerifiedChip(item)"),
