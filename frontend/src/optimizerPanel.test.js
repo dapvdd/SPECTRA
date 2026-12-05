@@ -6,6 +6,7 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
 import {
   buildOptimizeRequestBody,
@@ -54,4 +55,31 @@ test("empty build never POSTs the optimizer endpoint", async () => {
   assert.equal(hasOptimizableSlot({ cpu: 5 }), true);
   assert.equal(hasOptimizableSlot({ gpu: 300 }), true);
   assert.equal(hasOptimizableSlot({ ram: 9 }), false);
+});
+
+test("applyError surfaces in the optimizer panel, silent catch removed", () => {
+  const appSource = readFileSync(new URL("./App.jsx", import.meta.url), "utf8");
+  assert.ok(appSource.includes("setApplyError"), "App must track apply errors");
+  assert.ok(
+    !/catch\s*\(\s*\)\s*=>\s*\{\s*\}/.test(appSource),
+    "silent empty catch must be gone",
+  );
+  const panelSource = readFileSync(
+    new URL("./components/OptimizerPanel.jsx", import.meta.url), "utf8",
+  );
+  assert.ok(panelSource.includes("applyError"), "panel must render applyError");
+});
+
+test("nav anchors close the intelligence workspace", () => {
+  const appSource = readFileSync(new URL("./App.jsx", import.meta.url), "utf8");
+  const navBlock = appSource.slice(
+    appSource.indexOf('className="nav-links"'),
+    appSource.indexOf("</nav>"),
+  );
+  const anchorCount = (navBlock.match(/<a\b/g) || []).length;
+  const closeCalls = (navBlock.match(/setIntelligenceView\(false\)/g) || []).length;
+  assert.ok(
+    closeCalls >= anchorCount,
+    "every nav anchor must close the workspace onClick",
+  );
 });
