@@ -90,14 +90,14 @@
     {
       "step": "dry_run",
       "manifest": "manifest_m7_gskill_ram.json",
-      "unique_records": 18,
-      "would_publish": 18,
+      "unique_records": 13,
+      "would_publish": 13,
       "rejected": 0
     },
     {
       "step": "apply",
       "manifest": "manifest_m7_gskill_ram.json",
-      "published": 18,
+      "published": 13,
       "skipped_existing": 0,
       "rejected": 0,
       "quarantine": 0
@@ -106,7 +106,7 @@
       "step": "idempotent_rerun",
       "manifest": "manifest_m7_gskill_ram.json",
       "published": 0,
-      "skipped_existing": 18,
+      "skipped_existing": 13,
       "idempotent": true
     },
     {
@@ -134,14 +134,14 @@
     {
       "step": "dry_run",
       "manifest": "manifest_m7_seasonic_psu.json",
-      "unique_records": 19,
-      "would_publish": 19,
+      "unique_records": 16,
+      "would_publish": 16,
       "rejected": 0
     },
     {
       "step": "apply",
       "manifest": "manifest_m7_seasonic_psu.json",
-      "published": 19,
+      "published": 16,
       "skipped_existing": 0,
       "rejected": 0,
       "quarantine": 0
@@ -150,7 +150,7 @@
       "step": "idempotent_rerun",
       "manifest": "manifest_m7_seasonic_psu.json",
       "published": 0,
-      "skipped_existing": 19,
+      "skipped_existing": 16,
       "idempotent": true
     },
     {
@@ -180,11 +180,11 @@
       "integrity_check": "ok",
       "foreign_key_violations": 0,
       "hardware_by_type": {
-        "PSU": 26,
-        "RAM": 65,
+        "PSU": 23,
+        "RAM": 60,
         "STORAGE": 13
       },
-      "provenance_rows": 543
+      "provenance_rows": 504
     }
   ]
 }

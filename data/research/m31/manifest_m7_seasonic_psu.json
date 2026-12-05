@@ -786,35 +786,38 @@
           "normalized_value": 1200,
           "source_value": "Total continuous power: 1200 W",
           "source_evidence_location": "seasonic.com Focus GX 1200 spec table, 'Total continuous power' (1200 W block)",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://seasonic.com/focus-gx/",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted 2026-12-05: cited page seasonic.com/focus-gx/ contains only 550/650/750/850/1000 W blocks; no 1200/1300/1600 W FOCUS GX unit exists (1200 W is VERTEX GX, 1300/1600 W is PRIME TX)"
         },
         {
           "spec_field": "efficiency_rating",
           "normalized_value": "80 Plus Gold",
           "source_value": "80PLUS Gold",
           "source_evidence_location": "seasonic.com Focus GX 1200 spec table, '80PLUS' row (1200 W block)",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://seasonic.com/focus-gx/",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted 2026-12-05: cited page seasonic.com/focus-gx/ contains only 550/650/750/850/1000 W blocks; no 1200/1300/1600 W FOCUS GX unit exists (1200 W is VERTEX GX, 1300/1600 W is PRIME TX)"
         },
         {
           "spec_field": "modular",
           "normalized_value": true,
           "source_value": "Fully Modular",
           "source_evidence_location": "seasonic.com Focus GX 1200 spec table, 'Modularity' row (1200 W block)",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://seasonic.com/focus-gx/",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted 2026-12-05: cited page seasonic.com/focus-gx/ contains only 550/650/750/850/1000 W blocks; no 1200/1300/1600 W FOCUS GX unit exists (1200 W is VERTEX GX, 1300/1600 W is PRIME TX)"
         }
       ],
-      "classification": "MATCHED",
+      "classification": "UNRESOLVED",
       "replaced_by": "",
-      "notes": "claimed pcie_12vhpwr/pcie_8pin_count not page-verified per connector (family page cable tables vary by revision); optional fields left NULL rather than copied unverified",
+      "notes": "retired 2026-12-05 review: evidence blocks absent from cited page; product identity (FOCUS GX >1000 W) does not exist. Fail-closed retirement, no replacement guessed.",
       "approved_by": "m31-curator",
       "candidate_index": "399"
     },
@@ -837,35 +840,38 @@
           "normalized_value": 1300,
           "source_value": "Total continuous power: 1300 W",
           "source_evidence_location": "seasonic.com Focus GX 1300 spec table, 'Total continuous power' (1300 W block)",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://seasonic.com/focus-gx/",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted 2026-12-05: cited page seasonic.com/focus-gx/ contains only 550/650/750/850/1000 W blocks; no 1200/1300/1600 W FOCUS GX unit exists (1200 W is VERTEX GX, 1300/1600 W is PRIME TX)"
         },
         {
           "spec_field": "efficiency_rating",
           "normalized_value": "80 Plus Gold",
           "source_value": "80PLUS Gold",
           "source_evidence_location": "seasonic.com Focus GX 1300 spec table, '80PLUS' row (1300 W block)",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://seasonic.com/focus-gx/",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted 2026-12-05: cited page seasonic.com/focus-gx/ contains only 550/650/750/850/1000 W blocks; no 1200/1300/1600 W FOCUS GX unit exists (1200 W is VERTEX GX, 1300/1600 W is PRIME TX)"
         },
         {
           "spec_field": "modular",
           "normalized_value": true,
           "source_value": "Fully Modular",
           "source_evidence_location": "seasonic.com Focus GX 1300 spec table, 'Modularity' row (1300 W block)",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://seasonic.com/focus-gx/",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted 2026-12-05: cited page seasonic.com/focus-gx/ contains only 550/650/750/850/1000 W blocks; no 1200/1300/1600 W FOCUS GX unit exists (1200 W is VERTEX GX, 1300/1600 W is PRIME TX)"
         }
       ],
-      "classification": "MATCHED",
+      "classification": "UNRESOLVED",
       "replaced_by": "",
-      "notes": "claimed pcie_12vhpwr/pcie_8pin_count not page-verified per connector (family page cable tables vary by revision); optional fields left NULL rather than copied unverified",
+      "notes": "retired 2026-12-05 review: evidence blocks absent from cited page; product identity (FOCUS GX >1000 W) does not exist. Fail-closed retirement, no replacement guessed.",
       "approved_by": "m31-curator",
       "candidate_index": "410"
     },
@@ -888,35 +894,38 @@
           "normalized_value": 1600,
           "source_value": "Total continuous power: 1600 W",
           "source_evidence_location": "seasonic.com Focus GX 1600 spec table, 'Total continuous power' (1600 W block)",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://seasonic.com/focus-gx/",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted 2026-12-05: cited page seasonic.com/focus-gx/ contains only 550/650/750/850/1000 W blocks; no 1200/1300/1600 W FOCUS GX unit exists (1200 W is VERTEX GX, 1300/1600 W is PRIME TX)"
         },
         {
           "spec_field": "efficiency_rating",
           "normalized_value": "80 Plus Gold",
           "source_value": "80PLUS Gold",
           "source_evidence_location": "seasonic.com Focus GX 1600 spec table, '80PLUS' row (1600 W block)",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://seasonic.com/focus-gx/",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted 2026-12-05: cited page seasonic.com/focus-gx/ contains only 550/650/750/850/1000 W blocks; no 1200/1300/1600 W FOCUS GX unit exists (1200 W is VERTEX GX, 1300/1600 W is PRIME TX)"
         },
         {
           "spec_field": "modular",
           "normalized_value": true,
           "source_value": "Fully Modular",
           "source_evidence_location": "seasonic.com Focus GX 1600 spec table, 'Modularity' row (1600 W block)",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://seasonic.com/focus-gx/",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted 2026-12-05: cited page seasonic.com/focus-gx/ contains only 550/650/750/850/1000 W blocks; no 1200/1300/1600 W FOCUS GX unit exists (1200 W is VERTEX GX, 1300/1600 W is PRIME TX)"
         }
       ],
-      "classification": "MATCHED",
+      "classification": "UNRESOLVED",
       "replaced_by": "",
-      "notes": "claimed pcie_12vhpwr/pcie_8pin_count not page-verified per connector (family page cable tables vary by revision); optional fields left NULL rather than copied unverified",
+      "notes": "retired 2026-12-05 review: evidence blocks absent from cited page; product identity (FOCUS GX >1000 W) does not exist. Fail-closed retirement, no replacement guessed.",
       "approved_by": "m31-curator",
       "candidate_index": "415"
     },
@@ -992,5 +1001,6 @@
       "candidate_index": "424"
     }
   ],
-  "candidates": []
+  "candidates": [],
+  "wattage_reconciliation": "2026-12-05: FOCUS GX 1200/1300/1600 W entries retired as UNRESOLVED - cited page carries only 550-1000 W blocks."
 }

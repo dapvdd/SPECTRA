@@ -1,26 +1,13 @@
-"""Root cause confirmed: the 'dry-run rejects everything on a fresh DB'
-artifact EXISTED in M3.1 too (m31_run_log.json: ram.json dry-run
-rejected=32, storage/psu would_publish fine — wait, storage/psu dry-run
-were NOT rejected because by then the source row existed (ram apply ran
-first and registered it). Only the FIRST manifest's dry-run on a fresh DB
-hits the unregistered-source rejection.
+"""Rehearsal for M7 publication on a cloned fresh schema.
 
-Fix options (M7 must not change pipeline code per design spec 'no new
-pipeline code'... but this is a rehearsal-script concern, not pipeline):
-
-A) Rehearsal script: register the source BEFORE the first dry-run
-   (call pipeline._ensure_source_registered(DEV) once after schema clone).
-   Dry-run then reports true would_publish. No pipeline change. ✓
-B) Change pipeline to register sources in dry-run mode — violates
-   'dry-run writes nothing'.
-
-Option A. Update rehearsal_run_m7.py: after upgrade, call
-_ensure_source_registered. Re-run rehearsal; expect dry_run_published=89,
-rejected=0 everywhere.
+Fresh-DB dry-run artifact (root-caused in M3.1): a dry-run BEFORE the
+first apply rejects everything because `_ensure_source_registered` only
+runs in apply mode. Fix (rehearsal-script concern, not pipeline code):
+register the source once after schema clone, then dry-run reports true
+would_publish. See docs/m7/M7_DATA_EXPANSION.md.
 """
 import json
 import os
-import shutil
 import sqlite3
 import sys
 from pathlib import Path

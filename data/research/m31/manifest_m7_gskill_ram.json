@@ -4,9 +4,9 @@
   "verified_skus": [
     {
       "category": "RAM",
-      "name": "G.Skill Trident Z5 RGB 32GB (2x16GB) DDR5-6000 Kit",
+      "name": "G.Skill Ripjaws M5 Neo RGB 32GB (2x16GB) DDR5-6000 Kit",
       "manufacturer": "G.Skill",
-      "product_family": "Trident Z5 RGB",
+      "product_family": "Ripjaws M5 Neo RGB",
       "mpn": "F5-6000J2836G16GX2",
       "per_sku_url": "https://www.gskill.com/specification/165/428/1729505501/F5-6000J2836G16GX2-RM5NRK-Specification",
       "source_doc_revision": "gskill.com specification page, accessed 2026-11-29",
@@ -73,7 +73,7 @@
           "spec_field": "form_factor",
           "normalized_value": "UDIMM",
           "source_value": "Dual Channel Kit",
-          "source_evidence_location": "gskill.com F5-6000J2836G16GX2 specification page, 'Registered/Unbuffered' (desktop U-DIMM product line)",
+          "source_evidence_location": "gskill.com F5-6000J2836G16GX2 specification page, 'Registered/Unbuffered' row",
           "curator_decision": "APPROVED",
           "source_url": "https://www.gskill.com/specification/165/428/1729505501/F5-6000J2836G16GX2-RM5NRK-Specification",
           "match_method": "spec-table-row",
@@ -82,7 +82,7 @@
       ],
       "classification": "MATCHED",
       "replaced_by": "",
-      "notes": "twins (same kit, color variants): ['F5-6000J2836G16GX2', 'F5-6000J3036F16GX2', 'F5-6000J3040F16GX2']",
+      "notes": "family re-derived from cited page breadcrumb (fid 428 = Ripjaws M5 Neo RGB); was 'Trident Z5 RGB' (sitemap line mismatch). Re-verified live 2026-12-05.",
       "approved_by": "m31-curator",
       "candidate_index": "001"
     },
@@ -157,7 +157,7 @@
           "spec_field": "form_factor",
           "normalized_value": "UDIMM",
           "source_value": "Dual Channel Kit",
-          "source_evidence_location": "gskill.com F5-6000J4048F24GX2 specification page, 'Registered/Unbuffered' (desktop U-DIMM product line)",
+          "source_evidence_location": "gskill.com F5-6000J4048F24GX2 specification page, 'Registered/Unbuffered' row",
           "curator_decision": "APPROVED",
           "source_url": "https://www.gskill.com/specification/165/374/1682585424/F5-6000J4048F24GX2-TZ5RK-Specification",
           "match_method": "spec-table-row",
@@ -172,9 +172,9 @@
     },
     {
       "category": "RAM",
-      "name": "G.Skill Trident Z5 RGB 64GB (2x32GB) DDR5-6000 Kit",
+      "name": "G.Skill Ripjaws M5 Neo RGB 64GB (2x32GB) DDR5-6000 Kit",
       "manufacturer": "G.Skill",
-      "product_family": "Trident Z5 RGB",
+      "product_family": "Ripjaws M5 Neo RGB",
       "mpn": "F5-6000J2836G32GX2",
       "per_sku_url": "https://www.gskill.com/specification/165/428/1731653954/F5-6000J2836G32GX2-RM5NRW-Specification",
       "source_doc_revision": "gskill.com specification page, accessed 2026-11-29",
@@ -241,7 +241,7 @@
           "spec_field": "form_factor",
           "normalized_value": "UDIMM",
           "source_value": "Dual Channel Kit",
-          "source_evidence_location": "gskill.com F5-6000J2836G32GX2 specification page, 'Registered/Unbuffered' (desktop U-DIMM product line)",
+          "source_evidence_location": "gskill.com F5-6000J2836G32GX2 specification page, 'Registered/Unbuffered' row",
           "curator_decision": "APPROVED",
           "source_url": "https://www.gskill.com/specification/165/428/1731653954/F5-6000J2836G32GX2-RM5NRW-Specification",
           "match_method": "spec-table-row",
@@ -250,15 +250,15 @@
       ],
       "classification": "MATCHED",
       "replaced_by": "",
-      "notes": "",
+      "notes": "family re-derived from cited page breadcrumb (fid 428 = Ripjaws M5 Neo RGB); was 'Trident Z5 RGB' (sitemap line mismatch). Re-verified live 2026-12-05.",
       "approved_by": "m31-curator",
       "candidate_index": "003"
     },
     {
       "category": "RAM",
-      "name": "G.Skill Trident Z5 RGB 32GB (2x16GB) DDR5-6400 Kit",
+      "name": "G.Skill Trident Z5 Royal 32GB (2x16GB) DDR5-6400 Kit",
       "manufacturer": "G.Skill",
-      "product_family": "Trident Z5 RGB",
+      "product_family": "Trident Z5 Royal",
       "mpn": "F5-6400J3039G16GX2",
       "per_sku_url": "https://www.gskill.com/specification/165/418/1723430047/F5-6400J3039G16GX2-TR5S-Specification",
       "source_doc_revision": "gskill.com specification page, accessed 2026-11-29",
@@ -325,7 +325,7 @@
           "spec_field": "form_factor",
           "normalized_value": "UDIMM",
           "source_value": "Dual Channel Kit",
-          "source_evidence_location": "gskill.com F5-6400J3039G16GX2 specification page, 'Registered/Unbuffered' (desktop U-DIMM product line)",
+          "source_evidence_location": "gskill.com F5-6400J3039G16GX2 specification page, 'Registered/Unbuffered' row",
           "curator_decision": "APPROVED",
           "source_url": "https://www.gskill.com/specification/165/418/1723430047/F5-6400J3039G16GX2-TR5S-Specification",
           "match_method": "spec-table-row",
@@ -334,7 +334,7 @@
       ],
       "classification": "MATCHED",
       "replaced_by": "",
-      "notes": "twins (same kit, color variants): ['F5-6400J3039G16GX2', 'F5-6400J3239G16GX2']",
+      "notes": "family re-derived from cited page breadcrumb (fid 418 = Trident Z5 Royal); was 'Trident Z5 RGB' (sitemap line mismatch). Re-verified live 2026-12-05.",
       "approved_by": "m31-curator",
       "candidate_index": "004"
     },
@@ -409,7 +409,7 @@
           "spec_field": "form_factor",
           "normalized_value": "UDIMM",
           "source_value": "Dual Channel Kit",
-          "source_evidence_location": "gskill.com F5-6400J3039G24GX2 specification page, 'Registered/Unbuffered' (desktop U-DIMM product line)",
+          "source_evidence_location": "gskill.com F5-6400J3039G24GX2 specification page, 'Registered/Unbuffered' row",
           "curator_decision": "APPROVED",
           "source_url": "https://www.gskill.com/specification/165/374/1739348806/F5-6400J3039G24GX2-TZ5RK-Specification",
           "match_method": "spec-table-row",
@@ -424,9 +424,9 @@
     },
     {
       "category": "RAM",
-      "name": "G.Skill Trident Z5 RGB 64GB (2x32GB) DDR5-6400 Kit",
+      "name": "G.Skill Trident Z5 Royal 64GB (2x32GB) DDR5-6400 Kit",
       "manufacturer": "G.Skill",
-      "product_family": "Trident Z5 RGB",
+      "product_family": "Trident Z5 Royal",
       "mpn": "F5-6400J3239G32GX2",
       "per_sku_url": "https://www.gskill.com/specification/165/418/1716793871/F5-6400J3239G32GX2-TR5S-Specification",
       "source_doc_revision": "gskill.com specification page, accessed 2026-11-29",
@@ -493,7 +493,7 @@
           "spec_field": "form_factor",
           "normalized_value": "UDIMM",
           "source_value": "Dual Channel Kit",
-          "source_evidence_location": "gskill.com F5-6400J3239G32GX2 specification page, 'Registered/Unbuffered' (desktop U-DIMM product line)",
+          "source_evidence_location": "gskill.com F5-6400J3239G32GX2 specification page, 'Registered/Unbuffered' row",
           "curator_decision": "APPROVED",
           "source_url": "https://www.gskill.com/specification/165/418/1716793871/F5-6400J3239G32GX2-TR5S-Specification",
           "match_method": "spec-table-row",
@@ -502,7 +502,7 @@
       ],
       "classification": "MATCHED",
       "replaced_by": "",
-      "notes": "",
+      "notes": "family re-derived from cited page breadcrumb (fid 418 = Trident Z5 Royal); was 'Trident Z5 RGB' (sitemap line mismatch). Re-verified live 2026-12-05.",
       "approved_by": "m31-curator",
       "candidate_index": "006"
     },
@@ -577,7 +577,7 @@
           "spec_field": "form_factor",
           "normalized_value": "UDIMM",
           "source_value": "Dual Channel Kit",
-          "source_evidence_location": "gskill.com F5-5600J3636C16GX2 specification page, 'Registered/Unbuffered' (desktop U-DIMM product line)",
+          "source_evidence_location": "gskill.com F5-5600J3636C16GX2 specification page, 'Registered/Unbuffered' row",
           "curator_decision": "APPROVED",
           "source_url": "https://www.gskill.com/specification/165/374/1640229125/F5-5600J3636C16GX2-TZ5RS-F5-5600J3636C16GA2-TZ5RS-Specification",
           "match_method": "spec-table-row",
@@ -661,7 +661,7 @@
           "spec_field": "form_factor",
           "normalized_value": "UDIMM",
           "source_value": "Dual Channel Kit",
-          "source_evidence_location": "gskill.com F5-5600J4040D24GX2 specification page, 'Registered/Unbuffered' (desktop U-DIMM product line)",
+          "source_evidence_location": "gskill.com F5-5600J4040D24GX2 specification page, 'Registered/Unbuffered' row",
           "curator_decision": "APPROVED",
           "source_url": "https://www.gskill.com/specification/165/374/1682669435/F5-5600J4040D24GX2-TZ5RK-Specification",
           "match_method": "spec-table-row",
@@ -745,7 +745,7 @@
           "spec_field": "form_factor",
           "normalized_value": "UDIMM",
           "source_value": "Dual Channel Kit",
-          "source_evidence_location": "gskill.com F5-5600J3636D32GX2 specification page, 'Registered/Unbuffered' (desktop U-DIMM product line)",
+          "source_evidence_location": "gskill.com F5-5600J3636D32GX2 specification page, 'Registered/Unbuffered' row",
           "curator_decision": "APPROVED",
           "source_url": "https://www.gskill.com/specification/165/374/1648545408/F5-5600J3636D32GX2-TZ5RK-F5-5600J3636D32GA2-TZ5RK-Specification",
           "match_method": "spec-table-row",
@@ -760,9 +760,9 @@
     },
     {
       "category": "RAM",
-      "name": "G.Skill Trident Z5 Neo RGB 32GB (2x16GB) DDR5-6000 Kit",
+      "name": "G.Skill Trident Z5 Royal Neo 32GB (2x16GB) DDR5-6000 Kit",
       "manufacturer": "G.Skill",
-      "product_family": "Trident Z5 Neo RGB",
+      "product_family": "Trident Z5 Royal Neo",
       "mpn": "F5-6000J2636H16GX2",
       "per_sku_url": "https://www.gskill.com/specification/165/425/1741936482/F5-6000J2636H16GX2-TR5NS-Specification",
       "source_doc_revision": "gskill.com specification page, accessed 2026-11-29",
@@ -829,7 +829,7 @@
           "spec_field": "form_factor",
           "normalized_value": "UDIMM",
           "source_value": "Dual Channel Kit",
-          "source_evidence_location": "gskill.com F5-6000J2636H16GX2 specification page, 'Registered/Unbuffered' (desktop U-DIMM product line)",
+          "source_evidence_location": "gskill.com F5-6000J2636H16GX2 specification page, 'Registered/Unbuffered' row",
           "curator_decision": "APPROVED",
           "source_url": "https://www.gskill.com/specification/165/425/1741936482/F5-6000J2636H16GX2-TR5NS-Specification",
           "match_method": "spec-table-row",
@@ -838,7 +838,7 @@
       ],
       "classification": "MATCHED",
       "replaced_by": "",
-      "notes": "twins (same kit, color variants): ['F5-6000J2636H16GX2', 'F5-6000J2836G16GX2', 'F5-6000J3036F16GX2']",
+      "notes": "family re-derived from cited page breadcrumb (fid 425 = Trident Z5 Royal Neo); was 'Trident Z5 Neo RGB' (sitemap line mismatch). Re-verified live 2026-12-05.",
       "approved_by": "m31-curator",
       "candidate_index": "010"
     },
@@ -913,7 +913,7 @@
           "spec_field": "form_factor",
           "normalized_value": "UDIMM",
           "source_value": "Dual Channel Kit",
-          "source_evidence_location": "gskill.com F5-6000J2636H32GX2 specification page, 'Registered/Unbuffered' (desktop U-DIMM product line)",
+          "source_evidence_location": "gskill.com F5-6000J2636H32GX2 specification page, 'Registered/Unbuffered' row",
           "curator_decision": "APPROVED",
           "source_url": "https://www.gskill.com/specification/165/390/1741936727/F5-6000J2636H32GX2-TZ5NRW-Specification",
           "match_method": "spec-table-row",
@@ -948,65 +948,71 @@
           "normalized_value": "DDR5",
           "source_value": "DDR5",
           "source_evidence_location": "gskill.com F5-6400J3039G16GX2 specification page, 'Memory Type'",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://www.gskill.com/specification/165/418/1723430047/F5-6400J3039G16GX2-TR5S-Specification",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted: entry retired as duplicate physical kit (see replaced_by); identity was fabricated by line mismatch"
         },
         {
           "spec_field": "capacity_gb",
           "normalized_value": 32,
           "source_value": "32GB (16GBx2)",
           "source_evidence_location": "gskill.com F5-6400J3039G16GX2 specification page, 'Capacity'",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://www.gskill.com/specification/165/418/1723430047/F5-6400J3039G16GX2-TR5S-Specification",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted: entry retired as duplicate physical kit (see replaced_by); identity was fabricated by line mismatch"
         },
         {
           "spec_field": "modules",
           "normalized_value": 2,
           "source_value": "32GB (16GBx2)",
           "source_evidence_location": "gskill.com F5-6400J3039G16GX2 specification page, 'Capacity (nGbxM)' + 'Multi-Channel Kit'",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://www.gskill.com/specification/165/418/1723430047/F5-6400J3039G16GX2-TR5S-Specification",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted: entry retired as duplicate physical kit (see replaced_by); identity was fabricated by line mismatch"
         },
         {
           "spec_field": "speed_mhz",
           "normalized_value": 6400,
           "source_value": "Up to 6400* MT/s",
           "source_evidence_location": "gskill.com F5-6400J3039G16GX2 specification page, 'Tested Speed (XMP/EXPO)'",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://www.gskill.com/specification/165/418/1723430047/F5-6400J3039G16GX2-TR5S-Specification",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted: entry retired as duplicate physical kit (see replaced_by); identity was fabricated by line mismatch"
         },
         {
           "spec_field": "voltage_v",
           "normalized_value": 1.4,
           "source_value": "1.40V",
           "source_evidence_location": "gskill.com F5-6400J3039G16GX2 specification page, 'Tested Voltage (XMP/EXPO)'",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://www.gskill.com/specification/165/418/1723430047/F5-6400J3039G16GX2-TR5S-Specification",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted: entry retired as duplicate physical kit (see replaced_by); identity was fabricated by line mismatch"
         },
         {
           "spec_field": "form_factor",
           "normalized_value": "UDIMM",
           "source_value": "Dual Channel Kit",
           "source_evidence_location": "gskill.com F5-6400J3039G16GX2 specification page, 'Registered/Unbuffered' (desktop U-DIMM product line)",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://www.gskill.com/specification/165/418/1723430047/F5-6400J3039G16GX2-TR5S-Specification",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted: entry retired as duplicate physical kit (see replaced_by); identity was fabricated by line mismatch"
         }
       ],
-      "classification": "MATCHED",
-      "replaced_by": "",
-      "notes": "twins (same kit, color variants): ['F5-6400J3039G16GX2', 'F5-6400J3239G16GX2']",
+      "classification": "UNRESOLVED",
+      "replaced_by": "004",
+      "notes": "duplicate physical kit: base MPN reused across gskill.com product lines; this entry repeated 004 under a wrong family identity. Retired 2026-12-05 review.",
       "approved_by": "m31-curator",
       "candidate_index": "012"
     },
@@ -1032,65 +1038,71 @@
           "normalized_value": "DDR5",
           "source_value": "DDR5",
           "source_evidence_location": "gskill.com F5-5600J3636C16GX2 specification page, 'Memory Type'",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://www.gskill.com/specification/165/374/1640229125/F5-5600J3636C16GX2-TZ5RS-F5-5600J3636C16GA2-TZ5RS-Specification",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted: entry retired as duplicate physical kit (see replaced_by); identity was fabricated by line mismatch"
         },
         {
           "spec_field": "capacity_gb",
           "normalized_value": 32,
           "source_value": "32GB (16GBx2)",
           "source_evidence_location": "gskill.com F5-5600J3636C16GX2 specification page, 'Capacity'",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://www.gskill.com/specification/165/374/1640229125/F5-5600J3636C16GX2-TZ5RS-F5-5600J3636C16GA2-TZ5RS-Specification",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted: entry retired as duplicate physical kit (see replaced_by); identity was fabricated by line mismatch"
         },
         {
           "spec_field": "modules",
           "normalized_value": 2,
           "source_value": "32GB (16GBx2)",
           "source_evidence_location": "gskill.com F5-5600J3636C16GX2 specification page, 'Capacity (nGbxM)' + 'Multi-Channel Kit'",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://www.gskill.com/specification/165/374/1640229125/F5-5600J3636C16GX2-TZ5RS-F5-5600J3636C16GA2-TZ5RS-Specification",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted: entry retired as duplicate physical kit (see replaced_by); identity was fabricated by line mismatch"
         },
         {
           "spec_field": "speed_mhz",
           "normalized_value": 5600,
           "source_value": "Up to 5600* MT/s",
           "source_evidence_location": "gskill.com F5-5600J3636C16GX2 specification page, 'Tested Speed (XMP/EXPO)'",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://www.gskill.com/specification/165/374/1640229125/F5-5600J3636C16GX2-TZ5RS-F5-5600J3636C16GA2-TZ5RS-Specification",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted: entry retired as duplicate physical kit (see replaced_by); identity was fabricated by line mismatch"
         },
         {
           "spec_field": "voltage_v",
           "normalized_value": 1.2,
           "source_value": "1.20V",
           "source_evidence_location": "gskill.com F5-5600J3636C16GX2 specification page, 'Tested Voltage (XMP/EXPO)'",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://www.gskill.com/specification/165/374/1640229125/F5-5600J3636C16GX2-TZ5RS-F5-5600J3636C16GA2-TZ5RS-Specification",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted: entry retired as duplicate physical kit (see replaced_by); identity was fabricated by line mismatch"
         },
         {
           "spec_field": "form_factor",
           "normalized_value": "UDIMM",
           "source_value": "Dual Channel Kit",
           "source_evidence_location": "gskill.com F5-5600J3636C16GX2 specification page, 'Registered/Unbuffered' (desktop U-DIMM product line)",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://www.gskill.com/specification/165/374/1640229125/F5-5600J3636C16GX2-TZ5RS-F5-5600J3636C16GA2-TZ5RS-Specification",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted: entry retired as duplicate physical kit (see replaced_by); identity was fabricated by line mismatch"
         }
       ],
-      "classification": "MATCHED",
-      "replaced_by": "",
-      "notes": "twins (same kit, color variants): ['F5-5600J3636C16GX2', 'F5-5600J4040C16GX2']",
+      "classification": "UNRESOLVED",
+      "replaced_by": "007",
+      "notes": "duplicate physical kit: base MPN reused across gskill.com product lines; this entry repeated 007 under a wrong family identity. Retired 2026-12-05 review.",
       "approved_by": "m31-curator",
       "candidate_index": "014"
     },
@@ -1116,65 +1128,71 @@
           "normalized_value": "DDR5",
           "source_value": "DDR5",
           "source_evidence_location": "gskill.com F5-5600J3636D32GX2 specification page, 'Memory Type'",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://www.gskill.com/specification/165/374/1648545408/F5-5600J3636D32GX2-TZ5RK-F5-5600J3636D32GA2-TZ5RK-Specification",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted: entry retired as duplicate physical kit (see replaced_by); identity was fabricated by line mismatch"
         },
         {
           "spec_field": "capacity_gb",
           "normalized_value": 64,
           "source_value": "64GB (32GBx2)",
           "source_evidence_location": "gskill.com F5-5600J3636D32GX2 specification page, 'Capacity'",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://www.gskill.com/specification/165/374/1648545408/F5-5600J3636D32GX2-TZ5RK-F5-5600J3636D32GA2-TZ5RK-Specification",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted: entry retired as duplicate physical kit (see replaced_by); identity was fabricated by line mismatch"
         },
         {
           "spec_field": "modules",
           "normalized_value": 2,
           "source_value": "64GB (32GBx2)",
           "source_evidence_location": "gskill.com F5-5600J3636D32GX2 specification page, 'Capacity (nGbxM)' + 'Multi-Channel Kit'",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://www.gskill.com/specification/165/374/1648545408/F5-5600J3636D32GX2-TZ5RK-F5-5600J3636D32GA2-TZ5RK-Specification",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted: entry retired as duplicate physical kit (see replaced_by); identity was fabricated by line mismatch"
         },
         {
           "spec_field": "speed_mhz",
           "normalized_value": 5600,
           "source_value": "Up to 5600* MT/s",
           "source_evidence_location": "gskill.com F5-5600J3636D32GX2 specification page, 'Tested Speed (XMP/EXPO)'",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://www.gskill.com/specification/165/374/1648545408/F5-5600J3636D32GX2-TZ5RK-F5-5600J3636D32GA2-TZ5RK-Specification",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted: entry retired as duplicate physical kit (see replaced_by); identity was fabricated by line mismatch"
         },
         {
           "spec_field": "voltage_v",
           "normalized_value": 1.25,
           "source_value": "1.25V",
           "source_evidence_location": "gskill.com F5-5600J3636D32GX2 specification page, 'Tested Voltage (XMP/EXPO)'",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://www.gskill.com/specification/165/374/1648545408/F5-5600J3636D32GX2-TZ5RK-F5-5600J3636D32GA2-TZ5RK-Specification",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted: entry retired as duplicate physical kit (see replaced_by); identity was fabricated by line mismatch"
         },
         {
           "spec_field": "form_factor",
           "normalized_value": "UDIMM",
           "source_value": "Dual Channel Kit",
           "source_evidence_location": "gskill.com F5-5600J3636D32GX2 specification page, 'Registered/Unbuffered' (desktop U-DIMM product line)",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://www.gskill.com/specification/165/374/1648545408/F5-5600J3636D32GX2-TZ5RK-F5-5600J3636D32GA2-TZ5RK-Specification",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted: entry retired as duplicate physical kit (see replaced_by); identity was fabricated by line mismatch"
         }
       ],
-      "classification": "MATCHED",
-      "replaced_by": "",
-      "notes": "",
+      "classification": "UNRESOLVED",
+      "replaced_by": "009",
+      "notes": "duplicate physical kit: base MPN reused across gskill.com product lines; this entry repeated 009 under a wrong family identity. Retired 2026-12-05 review.",
       "approved_by": "m31-curator",
       "candidate_index": "015"
     },
@@ -1200,65 +1218,71 @@
           "normalized_value": "DDR5",
           "source_value": "DDR5",
           "source_evidence_location": "gskill.com F5-6000J2836G16GX2 specification page, 'Memory Type'",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://www.gskill.com/specification/165/428/1729505501/F5-6000J2836G16GX2-RM5NRK-Specification",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted: entry retired as duplicate physical kit (see replaced_by); identity was fabricated by line mismatch"
         },
         {
           "spec_field": "capacity_gb",
           "normalized_value": 32,
           "source_value": "32GB (16GBx2)",
           "source_evidence_location": "gskill.com F5-6000J2836G16GX2 specification page, 'Capacity'",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://www.gskill.com/specification/165/428/1729505501/F5-6000J2836G16GX2-RM5NRK-Specification",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted: entry retired as duplicate physical kit (see replaced_by); identity was fabricated by line mismatch"
         },
         {
           "spec_field": "modules",
           "normalized_value": 2,
           "source_value": "32GB (16GBx2)",
           "source_evidence_location": "gskill.com F5-6000J2836G16GX2 specification page, 'Capacity (nGbxM)' + 'Multi-Channel Kit'",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://www.gskill.com/specification/165/428/1729505501/F5-6000J2836G16GX2-RM5NRK-Specification",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted: entry retired as duplicate physical kit (see replaced_by); identity was fabricated by line mismatch"
         },
         {
           "spec_field": "speed_mhz",
           "normalized_value": 6000,
           "source_value": "Up to 6000* MT/s",
           "source_evidence_location": "gskill.com F5-6000J2836G16GX2 specification page, 'Tested Speed (XMP/EXPO)'",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://www.gskill.com/specification/165/428/1729505501/F5-6000J2836G16GX2-RM5NRK-Specification",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted: entry retired as duplicate physical kit (see replaced_by); identity was fabricated by line mismatch"
         },
         {
           "spec_field": "voltage_v",
           "normalized_value": 1.4,
           "source_value": "1.40V",
           "source_evidence_location": "gskill.com F5-6000J2836G16GX2 specification page, 'Tested Voltage (XMP/EXPO)'",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://www.gskill.com/specification/165/428/1729505501/F5-6000J2836G16GX2-RM5NRK-Specification",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted: entry retired as duplicate physical kit (see replaced_by); identity was fabricated by line mismatch"
         },
         {
           "spec_field": "form_factor",
           "normalized_value": "UDIMM",
           "source_value": "Dual Channel Kit",
           "source_evidence_location": "gskill.com F5-6000J2836G16GX2 specification page, 'Registered/Unbuffered' (desktop U-DIMM product line)",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://www.gskill.com/specification/165/428/1729505501/F5-6000J2836G16GX2-RM5NRK-Specification",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted: entry retired as duplicate physical kit (see replaced_by); identity was fabricated by line mismatch"
         }
       ],
-      "classification": "MATCHED",
-      "replaced_by": "",
-      "notes": "twins (same kit, color variants): ['F5-6000J2836G16GX2', 'F5-6000J3036F16GX2', 'F5-6000J3040F16GX2', 'F5-6000J3644F16GX2']",
+      "classification": "UNRESOLVED",
+      "replaced_by": "001",
+      "notes": "duplicate physical kit: base MPN reused across gskill.com product lines; this entry repeated 001 under a wrong family identity. Retired 2026-12-05 review.",
       "approved_by": "m31-curator",
       "candidate_index": "016"
     },
@@ -1284,65 +1308,71 @@
           "normalized_value": "DDR5",
           "source_value": "DDR5",
           "source_evidence_location": "gskill.com F5-6000J2836G32GX2 specification page, 'Memory Type'",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://www.gskill.com/specification/165/428/1731653954/F5-6000J2836G32GX2-RM5NRW-Specification",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted: entry retired as duplicate physical kit (see replaced_by); identity was fabricated by line mismatch"
         },
         {
           "spec_field": "capacity_gb",
           "normalized_value": 64,
           "source_value": "64GB (32GBx2)",
           "source_evidence_location": "gskill.com F5-6000J2836G32GX2 specification page, 'Capacity'",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://www.gskill.com/specification/165/428/1731653954/F5-6000J2836G32GX2-RM5NRW-Specification",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted: entry retired as duplicate physical kit (see replaced_by); identity was fabricated by line mismatch"
         },
         {
           "spec_field": "modules",
           "normalized_value": 2,
           "source_value": "64GB (32GBx2)",
           "source_evidence_location": "gskill.com F5-6000J2836G32GX2 specification page, 'Capacity (nGbxM)' + 'Multi-Channel Kit'",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://www.gskill.com/specification/165/428/1731653954/F5-6000J2836G32GX2-RM5NRW-Specification",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted: entry retired as duplicate physical kit (see replaced_by); identity was fabricated by line mismatch"
         },
         {
           "spec_field": "speed_mhz",
           "normalized_value": 6000,
           "source_value": "Up to 6000* MT/s",
           "source_evidence_location": "gskill.com F5-6000J2836G32GX2 specification page, 'Tested Speed (XMP/EXPO)'",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://www.gskill.com/specification/165/428/1731653954/F5-6000J2836G32GX2-RM5NRW-Specification",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted: entry retired as duplicate physical kit (see replaced_by); identity was fabricated by line mismatch"
         },
         {
           "spec_field": "voltage_v",
           "normalized_value": 1.4,
           "source_value": "1.40V",
           "source_evidence_location": "gskill.com F5-6000J2836G32GX2 specification page, 'Tested Voltage (XMP/EXPO)'",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://www.gskill.com/specification/165/428/1731653954/F5-6000J2836G32GX2-RM5NRW-Specification",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted: entry retired as duplicate physical kit (see replaced_by); identity was fabricated by line mismatch"
         },
         {
           "spec_field": "form_factor",
           "normalized_value": "UDIMM",
           "source_value": "Dual Channel Kit",
           "source_evidence_location": "gskill.com F5-6000J2836G32GX2 specification page, 'Registered/Unbuffered' (desktop U-DIMM product line)",
-          "curator_decision": "APPROVED",
+          "curator_decision": "RETRACTED",
           "source_url": "https://www.gskill.com/specification/165/428/1731653954/F5-6000J2836G32GX2-RM5NRW-Specification",
           "match_method": "spec-table-row",
-          "access_date": "2026-11-29"
+          "access_date": "2026-11-29",
+          "notes": "field evidence retracted: entry retired as duplicate physical kit (see replaced_by); identity was fabricated by line mismatch"
         }
       ],
-      "classification": "MATCHED",
-      "replaced_by": "",
-      "notes": "",
+      "classification": "UNRESOLVED",
+      "replaced_by": "003",
+      "notes": "duplicate physical kit: base MPN reused across gskill.com product lines; this entry repeated 003 under a wrong family identity. Retired 2026-12-05 review.",
       "approved_by": "m31-curator",
       "candidate_index": "017"
     },
@@ -1417,7 +1447,7 @@
           "spec_field": "form_factor",
           "normalized_value": "UDIMM",
           "source_value": "Dual Channel Kit",
-          "source_evidence_location": "gskill.com F5-5200J4040A16GX2-RS5W specification page, 'Registered/Unbuffered' (desktop U-DIMM product line)",
+          "source_evidence_location": "gskill.com F5-5200J4040A16GX2-RS5W specification page, 'Registered/Unbuffered' row",
           "curator_decision": "APPROVED",
           "source_url": "https://www.gskill.com/specification/203/378/1640164776/F5-5200J4040A16GX2-RS5W-Specification",
           "match_method": "spec-table-row",
@@ -1501,7 +1531,7 @@
           "spec_field": "form_factor",
           "normalized_value": "UDIMM",
           "source_value": "Dual Channel Kit",
-          "source_evidence_location": "gskill.com F5-5200J3636D32GX2-RS5W specification page, 'Registered/Unbuffered' (desktop U-DIMM product line)",
+          "source_evidence_location": "gskill.com F5-5200J3636D32GX2-RS5W specification page, 'Registered/Unbuffered' row",
           "curator_decision": "APPROVED",
           "source_url": "https://www.gskill.com/specification/203/378/1649665420/F5-5200J3636D32GX2-RS5W-Specification",
           "match_method": "spec-table-row",
@@ -1515,5 +1545,6 @@
       "candidate_index": "019"
     }
   ],
-  "candidates": []
+  "candidates": [],
+  "family_reconciliation": "2026-12-05: product_family re-derived from cited-page breadcrumbs (gskill.com reuses base MPNs across lines); same-MPN duplicates retired as UNRESOLVED with replaced_by pointer."
 }
