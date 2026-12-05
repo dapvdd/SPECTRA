@@ -1,0 +1,190 @@
+{
+  "rehearsal": "m7 publication rehearsal (fresh DB, source pre-registered)",
+  "database": "data/dev/m7_acquisition.db",
+  "manifests": [
+    "manifest_ram.json",
+    "manifest_storage.json",
+    "manifest_psu.json",
+    "manifest_m7_gskill_ram.json",
+    "manifest_m7_crucial_storage.json",
+    "manifest_m7_seasonic_psu.json",
+    "manifest_m7_kingston_ram.json"
+  ],
+  "steps": [
+    {
+      "step": "schema_clone_upgrade",
+      "status": "upgraded",
+      "from_version": 0,
+      "to_version": 4
+    },
+    {
+      "step": "source_registered",
+      "source_name": "Official product pages - manual citations"
+    },
+    {
+      "step": "dry_run",
+      "manifest": "manifest_ram.json",
+      "unique_records": 32,
+      "would_publish": 32,
+      "rejected": 0
+    },
+    {
+      "step": "apply",
+      "manifest": "manifest_ram.json",
+      "published": 32,
+      "skipped_existing": 0,
+      "rejected": 0,
+      "quarantine": 0
+    },
+    {
+      "step": "idempotent_rerun",
+      "manifest": "manifest_ram.json",
+      "published": 0,
+      "skipped_existing": 32,
+      "idempotent": true
+    },
+    {
+      "step": "dry_run",
+      "manifest": "manifest_storage.json",
+      "unique_records": 10,
+      "would_publish": 10,
+      "rejected": 0
+    },
+    {
+      "step": "apply",
+      "manifest": "manifest_storage.json",
+      "published": 10,
+      "skipped_existing": 0,
+      "rejected": 0,
+      "quarantine": 0
+    },
+    {
+      "step": "idempotent_rerun",
+      "manifest": "manifest_storage.json",
+      "published": 0,
+      "skipped_existing": 10,
+      "idempotent": true
+    },
+    {
+      "step": "dry_run",
+      "manifest": "manifest_psu.json",
+      "unique_records": 7,
+      "would_publish": 7,
+      "rejected": 0
+    },
+    {
+      "step": "apply",
+      "manifest": "manifest_psu.json",
+      "published": 7,
+      "skipped_existing": 0,
+      "rejected": 0,
+      "quarantine": 0
+    },
+    {
+      "step": "idempotent_rerun",
+      "manifest": "manifest_psu.json",
+      "published": 0,
+      "skipped_existing": 7,
+      "idempotent": true
+    },
+    {
+      "step": "dry_run",
+      "manifest": "manifest_m7_gskill_ram.json",
+      "unique_records": 13,
+      "would_publish": 13,
+      "rejected": 0
+    },
+    {
+      "step": "apply",
+      "manifest": "manifest_m7_gskill_ram.json",
+      "published": 13,
+      "skipped_existing": 0,
+      "rejected": 0,
+      "quarantine": 0
+    },
+    {
+      "step": "idempotent_rerun",
+      "manifest": "manifest_m7_gskill_ram.json",
+      "published": 0,
+      "skipped_existing": 13,
+      "idempotent": true
+    },
+    {
+      "step": "dry_run",
+      "manifest": "manifest_m7_crucial_storage.json",
+      "unique_records": 3,
+      "would_publish": 3,
+      "rejected": 0
+    },
+    {
+      "step": "apply",
+      "manifest": "manifest_m7_crucial_storage.json",
+      "published": 3,
+      "skipped_existing": 0,
+      "rejected": 0,
+      "quarantine": 0
+    },
+    {
+      "step": "idempotent_rerun",
+      "manifest": "manifest_m7_crucial_storage.json",
+      "published": 0,
+      "skipped_existing": 3,
+      "idempotent": true
+    },
+    {
+      "step": "dry_run",
+      "manifest": "manifest_m7_seasonic_psu.json",
+      "unique_records": 16,
+      "would_publish": 16,
+      "rejected": 0
+    },
+    {
+      "step": "apply",
+      "manifest": "manifest_m7_seasonic_psu.json",
+      "published": 16,
+      "skipped_existing": 0,
+      "rejected": 0,
+      "quarantine": 0
+    },
+    {
+      "step": "idempotent_rerun",
+      "manifest": "manifest_m7_seasonic_psu.json",
+      "published": 0,
+      "skipped_existing": 16,
+      "idempotent": true
+    },
+    {
+      "step": "dry_run",
+      "manifest": "manifest_m7_kingston_ram.json",
+      "unique_records": 15,
+      "would_publish": 15,
+      "rejected": 0
+    },
+    {
+      "step": "apply",
+      "manifest": "manifest_m7_kingston_ram.json",
+      "published": 15,
+      "skipped_existing": 0,
+      "rejected": 0,
+      "quarantine": 0
+    },
+    {
+      "step": "idempotent_rerun",
+      "manifest": "manifest_m7_kingston_ram.json",
+      "published": 0,
+      "skipped_existing": 15,
+      "idempotent": true
+    },
+    {
+      "step": "integrity",
+      "integrity_check": "ok",
+      "foreign_key_violations": 0,
+      "hardware_by_type": {
+        "PSU": 23,
+        "RAM": 60,
+        "STORAGE": 13
+      },
+      "provenance_rows": 504
+    }
+  ]
+}
