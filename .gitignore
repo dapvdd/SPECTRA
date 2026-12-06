@@ -45,6 +45,8 @@ Thumbs.db
 
 # M4 browser acceptance artifacts (regenerable via m4_browser_acceptance.py)
 backend/app/scripts/m4_acceptance_out/
-
 # M5 browser acceptance artifacts (regenerable via m5_browser_acceptance.py)
 backend/app/scripts/m5_acceptance_out/
+
+# Acquisition checkpoint files (regenerable; DB-state, not manifest data)
+data/research/m31/*.progress.json

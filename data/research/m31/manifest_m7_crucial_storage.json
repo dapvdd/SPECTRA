@@ -1,0 +1,259 @@
+{
+  "manifest_version": 1,
+  "source": "m7 Crucial T500 research (official datasheet PDF)",
+  "verified_skus": [
+    {
+      "category": "STORAGE",
+      "name": "Crucial T500 512GB NVMe",
+      "manufacturer": "Crucial",
+      "product_family": "T500",
+      "mpn": "CT500T500SSD8",
+      "per_sku_url": "https://www.simms.co.uk/PDFS/Products/SSD/Crucial-T500-Datasheet.pdf",
+      "source_doc_revision": "Crucial T500 datasheet PDF (simms.com mirror of crucial.com asset), accessed 2026-11-29",
+      "spec": {
+        "storage_type": "NVMe",
+        "capacity_gb": 512,
+        "interface": "PCIe 4.0 x4",
+        "form_factor": "M.2 2280",
+        "read_mb_s": 7200,
+        "write_mb_s": 5700
+      },
+      "fields": [
+        {
+          "spec_field": "storage_type",
+          "normalized_value": "NVMe",
+          "source_value": "PCIe 4.0 NVMe SSD",
+          "source_evidence_location": "Crucial T500 datasheet PDF, spec table 'Other' column",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.simms.co.uk/PDFS/Products/SSD/Crucial-T500-Datasheet.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "interface",
+          "normalized_value": "PCIe 4.0 x4",
+          "source_value": "PCIe 4.0 NVMe SSD",
+          "source_evidence_location": "Crucial T500 datasheet PDF, spec table header 'PCIe 4.0 NVMe SSD'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.simms.co.uk/PDFS/Products/SSD/Crucial-T500-Datasheet.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "form_factor",
+          "normalized_value": "M.2 2280",
+          "source_value": "M.2 2280",
+          "source_evidence_location": "Crucial T500 datasheet PDF, front-page form factor line",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.simms.co.uk/PDFS/Products/SSD/Crucial-T500-Datasheet.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "capacity_gb",
+          "normalized_value": 512,
+          "source_value": "0.5TB",
+          "source_evidence_location": "Crucial T500 datasheet PDF, spec table 'Capacity' column",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.simms.co.uk/PDFS/Products/SSD/Crucial-T500-Datasheet.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "read_mb_s",
+          "normalized_value": 7200,
+          "source_value": "7,200MB/s",
+          "source_evidence_location": "Crucial T500 datasheet PDF, spec table 'Sequential Read'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.simms.co.uk/PDFS/Products/SSD/Crucial-T500-Datasheet.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "write_mb_s",
+          "normalized_value": 5700,
+          "source_value": "5,700MB/s",
+          "source_evidence_location": "Crucial T500 datasheet PDF, spec table 'Sequential Write'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.simms.co.uk/PDFS/Products/SSD/Crucial-T500-Datasheet.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        }
+      ],
+      "classification": "MATCHED",
+      "replaced_by": "",
+      "notes": "datasheet lists heatsink (SSD5) and non-heatsink (SSD8) variants; SSD8 (no heatsink) matched to candidate",
+      "approved_by": "m31-curator",
+      "candidate_index": "138"
+    },
+    {
+      "category": "STORAGE",
+      "name": "Crucial T500 1024GB NVMe",
+      "manufacturer": "Crucial",
+      "product_family": "T500",
+      "mpn": "CT1000T500SSD8",
+      "per_sku_url": "https://www.simms.co.uk/PDFS/Products/SSD/Crucial-T500-Datasheet.pdf",
+      "source_doc_revision": "Crucial T500 datasheet PDF (simms.com mirror of crucial.com asset), accessed 2026-11-29",
+      "spec": {
+        "storage_type": "NVMe",
+        "capacity_gb": 1024,
+        "interface": "PCIe 4.0 x4",
+        "form_factor": "M.2 2280",
+        "read_mb_s": 7300,
+        "write_mb_s": 6800
+      },
+      "fields": [
+        {
+          "spec_field": "storage_type",
+          "normalized_value": "NVMe",
+          "source_value": "PCIe 4.0 NVMe SSD",
+          "source_evidence_location": "Crucial T500 datasheet PDF, spec table 'Other' column",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.simms.co.uk/PDFS/Products/SSD/Crucial-T500-Datasheet.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "interface",
+          "normalized_value": "PCIe 4.0 x4",
+          "source_value": "PCIe 4.0 NVMe SSD",
+          "source_evidence_location": "Crucial T500 datasheet PDF, spec table header 'PCIe 4.0 NVMe SSD'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.simms.co.uk/PDFS/Products/SSD/Crucial-T500-Datasheet.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "form_factor",
+          "normalized_value": "M.2 2280",
+          "source_value": "M.2 2280",
+          "source_evidence_location": "Crucial T500 datasheet PDF, front-page form factor line",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.simms.co.uk/PDFS/Products/SSD/Crucial-T500-Datasheet.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "capacity_gb",
+          "normalized_value": 1024,
+          "source_value": "1TB",
+          "source_evidence_location": "Crucial T500 datasheet PDF, spec table 'Capacity' column",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.simms.co.uk/PDFS/Products/SSD/Crucial-T500-Datasheet.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "read_mb_s",
+          "normalized_value": 7300,
+          "source_value": "7,300MB/s",
+          "source_evidence_location": "Crucial T500 datasheet PDF, spec table 'Sequential Read'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.simms.co.uk/PDFS/Products/SSD/Crucial-T500-Datasheet.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "write_mb_s",
+          "normalized_value": 6800,
+          "source_value": "6,800MB/s",
+          "source_evidence_location": "Crucial T500 datasheet PDF, spec table 'Sequential Write'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.simms.co.uk/PDFS/Products/SSD/Crucial-T500-Datasheet.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        }
+      ],
+      "classification": "MATCHED",
+      "replaced_by": "",
+      "notes": "datasheet lists heatsink (SSD5) and non-heatsink (SSD8) variants; SSD8 (no heatsink) matched to candidate",
+      "approved_by": "m31-curator",
+      "candidate_index": "139"
+    },
+    {
+      "category": "STORAGE",
+      "name": "Crucial T500 2048GB NVMe",
+      "manufacturer": "Crucial",
+      "product_family": "T500",
+      "mpn": "CT2000T500SSD8",
+      "per_sku_url": "https://www.simms.co.uk/PDFS/Products/SSD/Crucial-T500-Datasheet.pdf",
+      "source_doc_revision": "Crucial T500 datasheet PDF (simms.com mirror of crucial.com asset), accessed 2026-11-29",
+      "spec": {
+        "storage_type": "NVMe",
+        "capacity_gb": 2048,
+        "interface": "PCIe 4.0 x4",
+        "form_factor": "M.2 2280",
+        "read_mb_s": 7400,
+        "write_mb_s": 7000
+      },
+      "fields": [
+        {
+          "spec_field": "storage_type",
+          "normalized_value": "NVMe",
+          "source_value": "PCIe 4.0 NVMe SSD",
+          "source_evidence_location": "Crucial T500 datasheet PDF, spec table 'Other' column",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.simms.co.uk/PDFS/Products/SSD/Crucial-T500-Datasheet.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "interface",
+          "normalized_value": "PCIe 4.0 x4",
+          "source_value": "PCIe 4.0 NVMe SSD",
+          "source_evidence_location": "Crucial T500 datasheet PDF, spec table header 'PCIe 4.0 NVMe SSD'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.simms.co.uk/PDFS/Products/SSD/Crucial-T500-Datasheet.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "form_factor",
+          "normalized_value": "M.2 2280",
+          "source_value": "M.2 2280",
+          "source_evidence_location": "Crucial T500 datasheet PDF, front-page form factor line",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.simms.co.uk/PDFS/Products/SSD/Crucial-T500-Datasheet.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "capacity_gb",
+          "normalized_value": 2048,
+          "source_value": "2TB",
+          "source_evidence_location": "Crucial T500 datasheet PDF, spec table 'Capacity' column",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.simms.co.uk/PDFS/Products/SSD/Crucial-T500-Datasheet.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "read_mb_s",
+          "normalized_value": 7400,
+          "source_value": "7,400MB/s",
+          "source_evidence_location": "Crucial T500 datasheet PDF, spec table 'Sequential Read'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.simms.co.uk/PDFS/Products/SSD/Crucial-T500-Datasheet.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        },
+        {
+          "spec_field": "write_mb_s",
+          "normalized_value": 7000,
+          "source_value": "7,000MB/s",
+          "source_evidence_location": "Crucial T500 datasheet PDF, spec table 'Sequential Write'",
+          "curator_decision": "APPROVED",
+          "source_url": "https://www.simms.co.uk/PDFS/Products/SSD/Crucial-T500-Datasheet.pdf",
+          "match_method": "spec-table-row",
+          "access_date": "2026-11-29"
+        }
+      ],
+      "classification": "MATCHED",
+      "replaced_by": "",
+      "notes": "datasheet lists heatsink (SSD5) and non-heatsink (SSD8) variants; SSD8 (no heatsink) matched to candidate",
+      "approved_by": "m31-curator",
+      "candidate_index": "140"
+    }
+  ],
+  "candidates": []
+}
