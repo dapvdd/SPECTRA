@@ -1,0 +1,229 @@
+{
+  "matched": {
+    "001": {
+      "candidate": "G.Skill Trident Z5 RGB 32GB (2x16GB) DDR5-6000 Kit",
+      "ambiguous": [
+        "F5-6000J2836G16GX2",
+        "F5-6000J3636F16GX2",
+        "F5-6000J3040F16GX2",
+        "F5-6000J3636F16GX2",
+        "F5-6000J2836G16GX2",
+        "F5-6000J3636F16GX2",
+        "F5-6000J3040F16GX2",
+        "F5-6000J3036F16GX2",
+        "F5-6000J3238F16GX2",
+        "F5-6000J3238F16GX2",
+        "F5-6000J3238F16GX2"
+      ]
+    },
+    "002": {
+      "candidate": "G.Skill Trident Z5 RGB 48GB (2x24GB) DDR5-6000 Kit",
+      "mpn": "F5-6000J4048F24GX2",
+      "spec_url": "https://www.gskill.com/specification/165/374/1682585424/F5-6000J4048F24GX2-TZ5RK-Specification"
+    },
+    "003": {
+      "candidate": "G.Skill Trident Z5 RGB 64GB (2x32GB) DDR5-6000 Kit",
+      "ambiguous": [
+        "F5-6000J3040G32GX2",
+        "F5-6000J3040G32GX2",
+        "F5-6000J3040G32GX2",
+        "F5-6000J3636F32GX2",
+        "F5-6000J2836G32GX2",
+        "F5-6000J2836G32GX2",
+        "F5-6000J3238G32GX2",
+        "F5-6000J3238G32GX2",
+        "F5-6000J3636F32GX2"
+      ]
+    },
+    "004": {
+      "candidate": "G.Skill Trident Z5 RGB 32GB (2x16GB) DDR5-6400 Kit",
+      "ambiguous": [
+        "F5-6400J3239G16GX2",
+        "F5-6400J3239G16GX2",
+        "F5-6400J3239G16GX2",
+        "F5-6400J3039G16GX2",
+        "F5-6400J3039G16GX2"
+      ]
+    },
+    "005": {
+      "candidate": "G.Skill Trident Z5 RGB 48GB (2x24GB) DDR5-6400 Kit",
+      "ambiguous": [
+        "F5-6400J3239F24GX2",
+        "F5-6400J3039G24GX2",
+        "F5-6400J3648G24GX2"
+      ]
+    },
+    "006": {
+      "candidate": "G.Skill Trident Z5 RGB 64GB (2x32GB) DDR5-6400 Kit",
+      "ambiguous": [
+        "F5-6400J3239G32GX2",
+        "F5-6400J3239G32GX2",
+        "F5-6400J3239G32GX2"
+      ]
+    },
+    "007": {
+      "candidate": "G.Skill Trident Z5 RGB 32GB (2x16GB) DDR5-5600 Kit",
+      "ambiguous": [
+        "F5-5600J3636C16GX2",
+        "F5-5600J4040C16GX2",
+        "F5-5600J3636C16GX2",
+        "F5-5600J4040C16GX2"
+      ]
+    },
+    "008": {
+      "candidate": "G.Skill Trident Z5 RGB 48GB (2x24GB) DDR5-5600 Kit",
+      "mpn": "F5-5600J4040D24GX2",
+      "spec_url": "https://www.gskill.com/specification/165/374/1682669435/F5-5600J4040D24GX2-TZ5RK-Specification"
+    },
+    "009": {
+      "candidate": "G.Skill Trident Z5 RGB 64GB (2x32GB) DDR5-5600 Kit",
+      "mpn": "F5-5600J3636D32GX2",
+      "spec_url": "https://www.gskill.com/specification/165/374/1648545408/F5-5600J3636D32GX2-TZ5RK-F5-5600J3636D32GA2-TZ5RK-Specification"
+    },
+    "010": {
+      "candidate": "G.Skill Trident Z5 Neo RGB 32GB (2x16GB) DDR5-6000 Kit",
+      "ambiguous": [
+        "F5-6000J2636H16GX2",
+        "F5-6000J2636H16GX2",
+        "F5-6000J2836G16GX2",
+        "F5-6000J3038F16GX2",
+        "F5-6000J3238F16GX2",
+        "F5-6000J3036F16GX2",
+        "F5-6000J2836G16GX2",
+        "F5-6000J3636F16GX2"
+      ]
+    },
+    "011": {
+      "candidate": "G.Skill Trident Z5 Neo RGB 64GB (2x32GB) DDR5-6000 Kit",
+      "ambiguous": [
+        "F5-6000J2636H32GX2",
+        "F5-6000J2636H32GX2",
+        "F5-6000J3636F32GX2",
+        "F5-6000J3040G32GX2",
+        "F5-6000J3238G32GX2",
+        "F5-6000J2836G32GX2",
+        "F5-6000J3036G32GX2",
+        "F5-6000J2836G32GX2",
+        "F5-6000J3636F32GX2",
+        "F5-6000J3036G32GX2"
+      ]
+    },
+    "012": {
+      "candidate": "G.Skill Trident Z5 Neo RGB 32GB (2x16GB) DDR5-6400 Kit",
+      "ambiguous": [
+        "F5-6400J3239G16GX2",
+        "F5-6400J3039G16GX2",
+        "F5-6400J3039G16GX2",
+        "F5-6400J3239G16GX2"
+      ]
+    },
+    "014": {
+      "candidate": "G.Skill Ripjaws S5 32GB (2x16GB) DDR5-5600 Kit",
+      "ambiguous": [
+        "F5-5600J4040C16GX2",
+        "F5-5600J3636C16GX2",
+        "F5-5600J4645A16GX2",
+        "F5-5600J4645A16GX2",
+        "F5-5600J4040C16GX2",
+        "F5-5600J3636C16GX2"
+      ]
+    },
+    "015": {
+      "candidate": "G.Skill Ripjaws S5 64GB (2x32GB) DDR5-5600 Kit",
+      "ambiguous": [
+        "F5-5600J3636D32GX2",
+        "F5-5600J3636D32GX2",
+        "F5-5600J4645A32GX2",
+        "F5-5600J4645A32GX2"
+      ]
+    },
+    "016": {
+      "candidate": "G.Skill Ripjaws S5 32GB (2x16GB) DDR5-6000 Kit",
+      "ambiguous": [
+        "F5-6000J3644F16GX2",
+        "F5-6000J3636F16GX2",
+        "F5-6000J3238F16GX2",
+        "F5-6000J3040F16GX2",
+        "F5-6000J2836G16GX2",
+        "F5-6000J3238F16GX2",
+        "F5-6000J3036F16GX2",
+        "F5-6000J3648D16GX2",
+        "F5-6000J3644F16GX2",
+        "F5-6000J3648D16GX2",
+        "F5-6000J3040F16GX2",
+        "F5-6000J2836G16GX2"
+      ]
+    },
+    "017": {
+      "candidate": "G.Skill Ripjaws S5 64GB (2x32GB) DDR5-6000 Kit",
+      "ambiguous": [
+        "F5-6000J3636F32GX2",
+        "F5-6000J3040G32GX2",
+        "F5-6000J2836G32GX2",
+        "F5-6000J3238G32GX2",
+        "F5-6000J3040G32GX2",
+        "F5-6000J3238G32GX2",
+        "F5-6000J2836G32GX2"
+      ]
+    },
+    "018": {
+      "candidate": "G.Skill Ripjaws S5 32GB (2x16GB) DDR5-5200 Kit",
+      "ambiguous": [
+        "F5-5200J3636C16GX2",
+        "F5-5200J4040A16GX2",
+        "F5-5200J3636C16GX2",
+        "F5-5200J4040A16GX2"
+      ]
+    },
+    "019": {
+      "candidate": "G.Skill Ripjaws S5 64GB (2x32GB) DDR5-5200 Kit",
+      "ambiguous": [
+        "F5-5200J3636D32GX2",
+        "F5-5200J3636D32GX2",
+        "F5-5200J4040A32GX2"
+      ]
+    }
+  },
+  "unresolved": [
+    [
+      "013",
+      "G.Skill Trident Z5 Neo RGB 64GB (2x32GB) DDR5-6400 Kit",
+      "no live spec page 32GX2 @ 6400 in Trident Z5 Neo RGB"
+    ]
+  ],
+  "spec_pages": {
+    "002": {
+      "memory_type": "DDR5",
+      "capacity": "48GB (24GBx2)",
+      "kit": "Dual Channel Kit",
+      "tested_speed": "Up to 6000* MT/s",
+      "tested_latency": "40-48-48-96",
+      "tested_voltage": "1.35V",
+      "spd_speed": "5600 MT/s",
+      "mpn": "F5-6000J4048F24GX2",
+      "spec_url": "https://www.gskill.com/specification/165/374/1682585424/F5-6000J4048F24GX2-TZ5RK-Specification"
+    },
+    "008": {
+      "memory_type": "DDR5",
+      "capacity": "48GB (24GBx2)",
+      "kit": "Dual Channel Kit",
+      "tested_speed": "Up to 5600* MT/s",
+      "tested_latency": "40-40-40-89",
+      "tested_voltage": "1.25V",
+      "spd_speed": "5600 MT/s",
+      "mpn": "F5-5600J4040D24GX2",
+      "spec_url": "https://www.gskill.com/specification/165/374/1682669435/F5-5600J4040D24GX2-TZ5RK-Specification"
+    },
+    "009": {
+      "memory_type": "DDR5",
+      "capacity": "64GB (32GBx2)",
+      "kit": "Dual Channel Kit",
+      "tested_speed": "Up to 5600* MT/s",
+      "tested_latency": "36-36-36-89",
+      "tested_voltage": "1.25V",
+      "spd_speed": "4800 MT/s",
+      "mpn": "F5-5600J3636D32GX2",
+      "spec_url": "https://www.gskill.com/specification/165/374/1648545408/F5-5600J3636D32GX2-TZ5RK-F5-5600J3636D32GA2-TZ5RK-Specification"
+    }
+  }
+}
