@@ -6,6 +6,7 @@ import { useDetailState } from "./hooks/useDetailState.js";
 import { useHardwareChatState } from "./hooks/useHardwareChatState.js";
 import { useBuildState } from "./hooks/useBuildState.js";
 import { useBuildChatState } from "./hooks/useBuildChatState.js";
+import { useHashRoute } from "./routing/useHashRoute.js"; /* M8.3 */
 
 import { IntelligenceWorkspace } from "./components/IntelligenceWorkspace.jsx"; /* M5 */
 import { CatalogSection } from "./components/catalog/CatalogSection.jsx"; /* M8.2 */
@@ -129,6 +130,12 @@ function App() {
       loadSpecProvenance: detailApi.loadSpecProvenance,
     };
   });
+  /* M8.3: hash router. The URL is the single writer for view flips: every
+     navigation writes a "#/..." hash, and the route effect below calls the
+     same public handlers the buttons used. Bare anchors ("#explore") keep
+     their in-page scroll behavior and never reach this effect. */
+  const { route, navigate } = useHashRoute({ onNavigate: () => {} });
+
   const {
     selectedHardware,
     detailView,
@@ -140,6 +147,26 @@ function App() {
     compareSelectedHardware,
     showHardwareDetail,
   } = detailApi;
+
+  /* M8.3 route -> state. The hook owns the route; these state clusters stay
+     in their hooks (single-writer: route effect -> public handlers). */
+  const goToDetail = (id) => {
+    showHardwareDetail(id);
+    navigate("detail", id);
+  };
+  const goToCatalog = () => {
+    returnToCatalog();
+    navigate("catalog");
+  };
+  const [intelligenceView, setIntelligenceView] = useState(false);
+  const goToIntelligence = () => {
+    setIntelligenceView(true);
+    navigate("intelligence");
+  };
+  const leaveIntelligence = () => {
+    setIntelligenceView(false);
+    navigate("catalog");
+  };
   const { askHardwareChat } = useHardwareChatState({
     selectedHardware,
     benchmarkStates,
@@ -148,7 +175,6 @@ function App() {
   });
   /* M5: standalone Intelligence workspace (state-driven view swap, not
      anchor scroll). Hidden catalog/compare sections reuse detail-hidden. */
-  const [intelligenceView, setIntelligenceView] = useState(false);
   /* M6: surfaced when an Apply-swap detail fetch fails (was a silent catch). */
   const [applyError, setApplyError] = useState(null);
   /* Late-bind surface the build hook uses to reach the App-owned chat
@@ -186,6 +212,37 @@ function App() {
       loadBuildConversation: buildChatApi.loadBuildConversation,
     };
   });
+
+  /* M8.3: route effect — the ONLY place the URL flips views. Derived from
+     route + state, calls the same guarded public handlers (no new fetch
+     logic; detailGuardRef still guards double-fetch). */
+  useEffect(() => {
+    if (route.view === "detail" && route.hardwareId) {
+      /* Skip when the click handler already started this navigation
+         (optimistic detailView=true) or the target is already shown — the
+         hashchange event arrives after the state flush, so without this the
+         effect would re-fetch (deep-link race). Cold deep link: detailView
+         is false -> fetch runs once. */
+      if (!detailView || selectedHardware?.id !== route.hardwareId) {
+        showHardwareDetail(route.hardwareId);
+      }
+    } else if (route.view === "intelligence") {
+      if (!intelligenceView) {
+        setIntelligenceView(true);
+      }
+    } else {
+      /* "catalog" (covers "#/"; the hook never calls onNavigate for bare
+         anchors, so this fires only on real "#/" navigations). */
+      if (detailView) {
+        returnToCatalog();
+      }
+      if (intelligenceView) {
+        setIntelligenceView(false);
+      }
+    }
+    /* eslint-disable-next-line react-hooks/exhaustive-deps -- route is the
+       single writer; handlers are late-bound public APIs (stable guards). */
+  }, [route]);
   const {
     buildConfig,
     buildDetailState,
@@ -275,15 +332,15 @@ function App() {
         <div className="logo">SPECTRA</div>
 
         <div className="nav-links">
-          <a href="#explore" className="nav-link" onClick={() => setIntelligenceView(false)}>
+          <a href="#explore" className="nav-link" onClick={() => leaveIntelligence()}>
             Explore
           </a>
 
-          <a href="#compare" className="nav-link" onClick={() => setIntelligenceView(false)}>
+          <a href="#compare" className="nav-link" onClick={() => leaveIntelligence()}>
             Compare
           </a>
 
-          <a href="#build" className="nav-link" onClick={() => setIntelligenceView(false)}>
+          <a href="#build" className="nav-link" onClick={() => leaveIntelligence()}>
             Build
           </a>
 
@@ -291,12 +348,12 @@ function App() {
             type="button"
             className="nav-link nav-link-button"
             aria-pressed={intelligenceView}
-            onClick={() => setIntelligenceView(true)}
+            onClick={() => goToIntelligence()}
           >
             Intelligence
           </button>
 
-          <a href="#about" className="nav-link" onClick={() => setIntelligenceView(false)}>
+          <a href="#about" className="nav-link" onClick={() => leaveIntelligence()}>
             About
           </a>
         </div>
@@ -501,7 +558,7 @@ function App() {
             <button
               type="button"
               className="selection-clear-button"
-              onClick={() => setIntelligenceView(false)}
+              onClick={() => leaveIntelligence()}
             >
               Back to catalog
             </button>
@@ -552,9 +609,9 @@ function App() {
           detailError={detailError}
           showFit={showFit}
           setShowFit={setShowFit}
-          returnToCatalog={returnToCatalog}
+          returnToCatalog={goToCatalog}
           compareSelectedHardware={compareSelectedHardware}
-          showHardwareDetail={showHardwareDetail}
+          showHardwareDetail={goToDetail}
           hardwareChatState={hardwareChatState}
           askHardwareChat={askHardwareChat}
           retryBuildSlot={retryBuildSlot}

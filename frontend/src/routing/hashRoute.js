@@ -6,8 +6,6 @@
  * SSR-safe: string in, object out; no window/location access.
  */
 
-const VIEWS = new Set(["catalog", "detail", "intelligence"]);
-
 /**
  * parseHashRoute("#/hardware/42") -> { view: "detail", hardwareId: 42 }
  * Anything not a known "#/..." route (bare anchors, unknown views,
