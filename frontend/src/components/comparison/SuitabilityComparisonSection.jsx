@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { CATEGORIES } from "../../suitabilityDisplay.js";
+import { useSuitability } from "../../hooks/useSuitability.js";
 import { SuitabilityCard } from "../SuitabilityCard.jsx";
 export function SuitabilitySide({ hardwareId, hardwareName, workload }) {
   const { data, loading, error } = useSuitability(hardwareId);

@@ -290,6 +290,7 @@ export function useComparisonState({
     isGpuComparison,
     selectedComparisonType,
     loadComparisonDetail,
+    comparisonDetailState,
     comparisonRequestIdRef,
     aiAnalysis,
     generateAiAnalysis,

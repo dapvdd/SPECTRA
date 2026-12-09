@@ -1,4 +1,6 @@
 import { MarkdownContent } from "../Markdown.jsx";
+import { AI_ANALYSIS_STATUS } from "../../comparisonExplanation.js";
+
 export function AiAnalysis({ analysis, onGenerate }) {
   const isLoading = analysis.status === AI_ANALYSIS_STATUS.loading;
 

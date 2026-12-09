@@ -105,7 +105,9 @@ function App() {
     clearComparison,
     comparisonSelectionNotice,
     comparisonSummary,
-    selectedComparisonType,    comparisonDetailState,
+    selectedComparisonType,
+    comparisonDetailState,
+    loadComparisonDetail,
     generateAiAnalysis,
   } = comparisonState;
   const detailApi = useDetailState({
@@ -636,6 +638,7 @@ function App() {
           compareDetails={comparisonState.compareDetails}
           isGpuComparison={comparisonState.isGpuComparison}
           comparisonDetailState={comparisonDetailState}
+          loadComparisonDetail={loadComparisonDetail}
           decisionSummary={comparisonState.decisionSummary}
           comparisonSourceSummaries={comparisonState.comparisonSourceSummaries}
           benchmarkComparison={comparisonState.benchmarkComparison}

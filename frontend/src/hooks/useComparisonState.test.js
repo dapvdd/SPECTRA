@@ -14,6 +14,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
+import { useComparisonState } from "./useComparisonState.js";
 import {
   addComparisonSelection,
   clearComparisonSelection,
@@ -136,4 +137,28 @@ test("useComparisonState contract: ai analysis status vocabulary", () => {
     [AI_ANALYSIS_STATUS.idle, AI_ANALYSIS_STATUS.loading, AI_ANALYSIS_STATUS.success, AI_ANALYSIS_STATUS.error],
     ["idle", "loading", "success", "error"],
   );
+});
+
+test("useComparisonState returns comparisonDetailState (CompareSection prop)", async () => {
+  /* Regression pin: the M8.2 Task 7 extraction dropped comparisonDetailState
+     from the hook's return while App.jsx/CompareSection still consumed it —
+     the compare view crashed ("Cannot read properties of undefined (reading
+     'requestStatesById')") the moment a completed pair auto-navigated. */
+  const { renderHook } = await import("./hookTestHarness.js");
+  const controller = renderHook(() =>
+    useComparisonState({
+      loadBenchmarks: () => {},
+      loadSpecProvenance: () => {},
+      benchmarkStates: {},
+      setBenchmarkStates: () => {},
+      benchmarkRequestIdsRef: { current: {} },
+      specProvenanceById: {},
+    }),
+  );
+  const result = controller.result;
+  assert.ok(result.comparisonDetailState, "comparisonDetailState must be returned");
+  assert.ok(typeof result.comparisonDetailState.detailsById === "object");
+  assert.ok(typeof result.comparisonDetailState.requestStatesById === "object");
+  assert.equal(typeof result.loadComparisonDetail, "function");
+  controller.assertNoInfiniteLoop();
 });

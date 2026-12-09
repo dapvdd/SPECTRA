@@ -8,6 +8,11 @@ import {
   SuitabilityComparisonSection,
 } from "../comparison/index.js";
 
+/* Verbatim from the pre-extraction App.jsx monolith: A/B slot labels for the
+   comparison performance cards. Lost in the M8.2 Task 8 move; restored after
+   the compare-flow crash review. */
+const COMPARISON_SLOT_LETTERS = ["A", "B"];
+
 /* M8.2 Task 8: the #compare section lifted verbatim from App.jsx so the App
    composition drops below the plan's < 800-line gate. Every prop is the
    App-scope value the block read before extraction; behavior-identical. */
@@ -21,6 +26,7 @@ export function CompareSection({
   compareDetails,
   isGpuComparison,
   comparisonDetailState,
+  loadComparisonDetail,
   benchmarkStates,
   sourcesById,
   decisionSummary,
