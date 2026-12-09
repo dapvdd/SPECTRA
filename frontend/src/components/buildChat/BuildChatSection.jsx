@@ -1,6 +1,16 @@
+import { useRef, useEffect } from "react";
 import { AiChatSection } from "../ChatView.jsx";
 import { MarkdownContent } from "../Markdown.jsx";
-import { BUILD_CHAT_CONVERSATION_ERROR_KIND, BUILD_CHAT_CONVERSATION_STATUS, BUILD_CHAT_MESSAGE_ROLE, BUILD_CHAT_SUGGESTED_QUESTIONS, CHAT_STATUS } from "../../buildChat.js";
+import {
+  BUILD_CHAT_CONVERSATION_ERROR_KIND,
+  BUILD_CHAT_CONVERSATION_STATUS,
+  BUILD_CHAT_MESSAGE_ROLE,
+  BUILD_CHAT_SUGGESTED_QUESTIONS,
+  CHAT_STATUS,
+  getBuildChatEvidenceSections,
+  getBuildChatAnalysisSections,
+  isBuildChatRestoringConversation,
+} from "../../buildChat.js";
 export function BuildChatEvidence({ evidence }) {
   const sections = getBuildChatEvidenceSections(evidence).filter(
     (section) => section.items.length > 0

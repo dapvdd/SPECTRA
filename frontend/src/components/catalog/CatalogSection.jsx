@@ -37,6 +37,7 @@ export function CatalogSection({
   typeFacetCounts,
   manufacturerFacetCounts,
   verifiedOnlyFilter,
+  setVerifiedOnlyFilter,
   setSearch,
   setManufacturerFilter,
   setHardwareTypeFilter,

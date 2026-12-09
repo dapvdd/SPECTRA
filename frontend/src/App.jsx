@@ -60,6 +60,7 @@ function App() {
     manufacturerFilter,
     setManufacturerFilter,
     verifiedOnlyFilter,
+    setVerifiedOnlyFilter,
     catalogSort,
     setCatalogSort,
     visibleCount,
@@ -586,6 +587,7 @@ function App() {
           typeFacetCounts={typeFacetCounts}
           manufacturerFacetCounts={manufacturerFacetCounts}
           verifiedOnlyFilter={verifiedOnlyFilter}
+          setVerifiedOnlyFilter={setVerifiedOnlyFilter}
           setSearch={setSearch}
           setManufacturerFilter={setManufacturerFilter}
           setHardwareTypeFilter={setHardwareTypeFilter}

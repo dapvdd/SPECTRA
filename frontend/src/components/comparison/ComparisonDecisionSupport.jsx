@@ -1,6 +1,7 @@
 import { DECISION_COMPLETENESS_CLASS } from "./decisionMeta.js";
 import { EvidenceGroup } from "../detail/detailShared.jsx";
 import { DECISION_STATUS } from "../../comparisonDecision.js";
+import { getLicenseStatusLabel } from "../../provenance";
 
 
 export function ComparisonDecisionSupport({ summary, compareDetails, sourceSummaries }) {
