@@ -63,7 +63,7 @@ export function CpuDetailView({
           <h2 id="cpu-detail-title" tabIndex={-1}>
             {viewModel.name}
           </h2>
-          <p className="hardware-meta">
+          <p className="hardware-meta detail-meta-line">
             <span className="manufacturer-mark" aria-hidden="true">
               {viewModel.manufacturer.slice(0, 1)}
             </span>
@@ -76,7 +76,7 @@ export function CpuDetailView({
         <div className="detail-header-actions">
           <button
             type="button"
-            className={`detail-compare-button detail-actions-compare ${
+            className={`detail-compare-button detail-actions-compare spectra-btn-primary ${
               comparisonAction.alreadySelected ? "added" : ""
             }`}
             onClick={onCompare}
@@ -92,7 +92,7 @@ export function CpuDetailView({
 
           <button
             type="button"
-            className={`detail-build-button ${
+            className={`detail-build-button spectra-btn-ghost ${
               buildAction.alreadySelected ? "added" : ""
             }`}
             onClick={onAddToBuild}
@@ -103,7 +103,7 @@ export function CpuDetailView({
 
           <button
             type="button"
-            className="detail-compare-button hardware-fit-btn"
+            className="detail-compare-button hardware-fit-btn spectra-btn-ghost"
             onClick={onOpenFit}
           >
             Hardware Fit

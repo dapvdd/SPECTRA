@@ -45,7 +45,7 @@ export function GenericCategoryDetailView({
           <h2 id="generic-detail-title" tabIndex={-1}>
             {viewModel.name}
           </h2>
-          <p className="hardware-meta">
+          <p className="hardware-meta detail-meta-line">
             <span className="manufacturer-mark" aria-hidden="true">
               {viewModel.manufacturer.slice(0, 1)}
             </span>
@@ -56,7 +56,7 @@ export function GenericCategoryDetailView({
         <div className="detail-header-actions">
           <button
             type="button"
-            className={`detail-build-button ${
+            className={`detail-build-button spectra-btn-ghost ${
               buildAction.alreadySelected ? "added" : ""
             }`}
             onClick={onAddToBuild}
@@ -67,7 +67,7 @@ export function GenericCategoryDetailView({
 
           <button
             type="button"
-            className="detail-compare-button hardware-fit-btn"
+            className="detail-compare-button hardware-fit-btn spectra-btn-ghost"
             onClick={onOpenFit}
           >
             Hardware Fit

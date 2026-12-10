@@ -1870,3 +1870,79 @@
 .spectra-seg .filter-button.active .filter-facet-count {
   border-color: var(--spectra-blue-a45);
 }
+
+/* ==========================================================================
+   M8.4 STITCH ADOPTION — DETAIL
+   Layer G3. Panelized header (surface + hairline), mono meta line,
+   primary/ghost action split. Token-only; both themes.
+   ========================================================================== */
+
+.hardware-detail-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spectra-space-md);
+  padding: var(--spectra-space-lg);
+  background: var(--spectra-panel);
+  border: 1px solid var(--spectra-hairline);
+  border-radius: var(--spectra-radius-md);
+}
+
+.hardware-meta.detail-meta-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--spectra-silver);
+  font-family: var(--spectra-font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+
+/* Manufacturer mark: violet-container square badge (Stitch header). */
+.manufacturer-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border: 1px solid var(--spectra-blue-a45);
+  border-radius: 4px;
+  background: var(--spectra-blue-a14);
+  color: var(--spectra-blue-soft);
+  font-family: var(--spectra-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* Action primitives: one violet solid primary, ghost buttons beside it.
+   Scoped to the detail header so catalog/compare buttons keep their
+   existing look. */
+.detail-header-actions .spectra-btn-primary {
+  background: var(--spectra-blue-solid);
+  border: 1px solid var(--spectra-blue-solid);
+  color: var(--spectra-text-inverse);
+}
+
+.detail-header-actions .spectra-btn-primary:hover:not(:disabled) {
+  background: var(--spectra-blue-solid-hover);
+  border-color: var(--spectra-blue-solid-hover);
+  color: var(--spectra-text-inverse);
+}
+
+.detail-header-actions .spectra-btn-ghost {
+  background: var(--spectra-surface-elevated);
+  border: 1px solid var(--spectra-hairline-mid);
+  color: var(--spectra-text-primary);
+}
+
+.detail-header-actions .spectra-btn-ghost:hover:not(:disabled) {
+  border-color: var(--spectra-hairline-strongest);
+  background: var(--spectra-blue-a08);
+}
+
+.detail-header-actions .spectra-btn-ghost.added {
+  border-color: var(--spectra-blue-a55);
+  background: var(--spectra-blue-a14);
+  color: var(--spectra-blue-soft);
+}
