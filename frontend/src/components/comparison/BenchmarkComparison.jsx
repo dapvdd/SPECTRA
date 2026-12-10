@@ -75,10 +75,10 @@ export function BenchmarkComparison({
                           <strong className="benchmark-bar-unavailable">No data</strong>
                         )}
                       </div>
-                      <div className="benchmark-bar-track" aria-hidden="true">
+                      <div className="benchmark-bar-track spectra-progress" aria-hidden="true">
                         {row.width != null && (
                           <span
-                            className={`benchmark-bar-fill ${isWinner ? "benchmark-bar-fill-winner" : ""}`}
+                            className={`spectra-progress-fill benchmark-bar-fill ${isWinner ? "benchmark-bar-fill-winner" : ""}`}
                             style={{ width: `${row.width}%` }}
                           />
                         )}

@@ -1946,3 +1946,29 @@
   background: var(--spectra-blue-a14);
   color: var(--spectra-blue-soft);
 }
+
+/* ==========================================================================
+   M8.4 STITCH ADOPTION — COMPARE
+   Layer G4. Benchmark bars ride the shared progress primitive; decision
+   overview slots ride the badge primitive. Winner stays GOLD by law:
+   gold means the better value (Stitch mockup used violet; law wins).
+   ========================================================================== */
+
+.benchmark-bar-track.spectra-progress {
+  height: 8px;
+}
+
+.benchmark-bar-fill.spectra-progress-fill {
+  background: var(--spectra-blue-a55);
+}
+
+.benchmark-bar-fill.spectra-progress-fill.benchmark-bar-fill-winner {
+  background: var(--spectra-gold);
+}
+
+.comparison-overview-slot.spectra-badge {
+  color: var(--spectra-blue-soft);
+  border-color: var(--spectra-blue-a45);
+  background: var(--spectra-blue-a14);
+  margin-bottom: var(--spectra-space-xs);
+}

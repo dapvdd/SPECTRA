@@ -37,7 +37,7 @@ export function ComparisonDecisionSupport({ summary, compareDetails, sourceSumma
       <div className="comparison-overview">
         {overview.participants.map((participant, index) => (
           <div className="comparison-overview-side" key={participant.side}>
-            <span className="comparison-overview-slot">
+            <span className="comparison-overview-slot spectra-badge">
               {overview.noun} {String(index + 1).padStart(2, "0")}
             </span>
             <strong>{participant.name}</strong>
