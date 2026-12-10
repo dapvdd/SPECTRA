@@ -1745,3 +1745,128 @@
 .build-component-actions {
   gap: var(--spectra-space-xs);
 }
+
+/* ==========================================================================
+   M8.4 STITCH ADOPTION — CATALOG
+   Layer G2. Converts catalog rows into Stitch's panel cards. Specificity
+   and load order: this file loads last, so flat overrides below win over
+   the row layout above. Token-only; both themes.
+   ========================================================================== */
+
+/* Grid of bordered cards replaces the single-column hairline rows. */
+.hardware-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: var(--spectra-space-md);
+  border-top: 0;
+}
+
+.hardware-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spectra-space-sm);
+  padding: var(--spectra-space-lg);
+  background: var(--spectra-panel-neutral);
+  border: 1px solid var(--spectra-hairline);
+  border-radius: var(--spectra-radius-md);
+  transition:
+    border-color var(--spectra-motion-base) var(--spectra-motion-ease),
+    transform var(--spectra-motion-base) var(--spectra-motion-ease),
+    box-shadow var(--spectra-motion-base) var(--spectra-motion-ease);
+}
+
+.hardware-card:hover,
+.hardware-card:focus-within {
+  border-color: var(--spectra-hairline-strongest);
+  transform: translateY(-1px);
+  box-shadow: var(--spectra-elevation-panel);
+}
+
+/* Selection marker: the 2px edge line becomes a full frame. */
+.hardware-card.in-comparison {
+  border-color: var(--spectra-blue-a55);
+  background: var(--spectra-panel-selection);
+}
+
+.hardware-card::after {
+  inset: 0;
+  width: auto;
+  height: 2px;
+  transform-origin: top;
+}
+
+.hardware-card.in-comparison::after {
+  transform: scaleY(1);
+}
+
+/* Card main: vertical identity stack instead of the 4-column row grid. */
+.hardware-card-main {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spectra-space-xs);
+}
+
+.hardware-card-kicker {
+  align-self: stretch;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0;
+  font-size: 0.7rem;
+}
+
+.hardware-card-main h3 {
+  font-size: 1.1rem;
+}
+
+.hardware-card-action {
+  display: none; /* Stitch drops the inline affordance; card footer follows */
+}
+
+.hardware-card-actions {
+  justify-content: stretch;
+  padding-top: var(--spectra-space-sm);
+  border-top: 1px solid var(--spectra-hairline);
+}
+
+.hardware-card-actions button {
+  flex: 1 1 0;
+}
+
+/* Spec strip sits in the recessive inset well (primitive). */
+.hardware-card-specs {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--spectra-space-sm) var(--spectra-space-md);
+  border-top: 0;
+}
+
+.hardware-card-specs-pending,
+.hardware-card-specs-failed,
+.hardware-card-specs-identity {
+  padding: var(--spectra-space-sm) var(--spectra-space-md);
+}
+
+/* Segmented filter frame: buttons go flat inside the primitive. */
+.spectra-seg .filter-button {
+  min-height: 2.1rem;
+  padding: 0.35rem 0.85rem;
+  border: 0;
+  border-radius: 4px;
+}
+
+.spectra-seg .filter-button:hover {
+  border: 0;
+  background: var(--spectra-blue-a12);
+}
+
+.spectra-seg .filter-button.active {
+  border: 0;
+  background: var(--spectra-blue-a28);
+  box-shadow: none;
+}
+
+.spectra-seg .filter-button.active .filter-facet-count {
+  border-color: var(--spectra-blue-a45);
+}

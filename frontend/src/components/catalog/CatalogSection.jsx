@@ -115,7 +115,7 @@ export function CatalogSection({
 
           <div className="catalog-command">
             <div
-              className="filter-buttons filter-buttons-type"
+              className="filter-buttons filter-buttons-type spectra-seg"
               role="group"
               aria-label="Filter hardware by type"
             >
@@ -356,13 +356,14 @@ export function CatalogSection({
                           className="hardware-card-main"
                           onClick={() => showHardwareDetail(item.id)}
                         >
-                          <span className="hardware-card-kicker">
+                          <span className="hardware-card-kicker spectra-badge">
                             {item.type || "CPU"}
                             {/* M3.2: verified-published rows carry the chip;
                                 the helper mirrors the server contract and
-                                earns nothing on half-verified rows. */}
+                                earns nothing on half-verified rows. M8.4:
+                                chip adopts the gold badge primitive. */}
                             {verifiedChip && (
-                              <span className="hardware-card-verified-chip">
+                              <span className="hardware-card-verified-chip spectra-badge-gold">
                                 {verifiedChip}
                               </span>
                             )}
@@ -373,7 +374,7 @@ export function CatalogSection({
                           </span>
 
                           {specState === "loaded" && cardSpecRows.length > 0 ? (
-                            <div className="hardware-card-specs">
+                            <div className="hardware-card-specs spectra-inset">
                               {cardSpecRows.map((row) => (
                                 <span key={row.label}>
                                   <em>{row.label}</em>
