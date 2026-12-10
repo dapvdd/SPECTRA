@@ -20,7 +20,16 @@ const markdownComponentSource = readFileSync(
   "utf8",
 );
 
-const appSource = readFileSync(new URL("./App.jsx", import.meta.url), "utf8");
+/* M8: markdown usage now lives in extracted components; read them all. */
+const componentFiles = [
+  "./components/build/BuildComponentCard.jsx",
+  "./components/buildChat/BuildChatSection.jsx",
+  "./components/comparison/AiAnalysis.jsx",
+];
+const appSource = [
+  readFileSync(new URL("./App.jsx", import.meta.url), "utf8"),
+  ...componentFiles.map((f) => readFileSync(new URL(f, import.meta.url), "utf8")),
+].join("\n");
 
 const markdownImportInComponent = markdownComponentSource.match(
   /^import\s*\{([^}]*)\}\s*from\s*["']\.\.\/markdown\.js["'];/m,
@@ -60,20 +69,23 @@ describe("markdown rendering wiring", () => {
   });
 
   it("App.jsx uses the extracted MarkdownContent component", () => {
+    /* M8: MarkdownContent consumers moved to extracted components; the same
+       contract (import from components/Markdown.jsx, use it, never redefine)
+       applies to App.jsx + those files via the combined appSource. */
     assert.ok(
-      /import\s*\{[^}]*MarkdownContent[^}]*\}\s*from\s*["']\.\/components\/Markdown\.jsx["'];/.test(
+      /import\s*\{[^}]*MarkdownContent[^}]*\}\s*from\s*["'][^"']*Markdown\.jsx["'];/.test(
         appSource,
       ),
-      "App.jsx must import MarkdownContent from ./components/Markdown.jsx",
+      "consumers must import MarkdownContent from a components/Markdown.jsx path",
     );
     assert.ok(
       appSource.includes("<MarkdownContent"),
-      "App.jsx must use <MarkdownContent> after decomposition",
+      "consumers must use <MarkdownContent> after decomposition",
     );
     assert.equal(
       /(?:const|function)\s+MarkdownContent\s*=/.test(appSource),
       false,
-      "MarkdownContent must not be redefined locally in App.jsx",
+      "MarkdownContent must not be redefined locally",
     );
   });
 

@@ -77,7 +77,9 @@ test("nav anchors close the intelligence workspace", () => {
     appSource.indexOf("</nav>"),
   );
   const anchorCount = (navBlock.match(/<a\b/g) || []).length;
-  const closeCalls = (navBlock.match(/setIntelligenceView\(false\)/g) || []).length;
+  /* M8.3: anchors close via leaveIntelligence() (close + hash write); the
+     literal setter remains the intelligence button's own close path. */
+  const closeCalls = (navBlock.match(/leaveIntelligence\(\)|setIntelligenceView\(false\)/g) || []).length;
   assert.ok(
     closeCalls >= anchorCount,
     "every nav anchor must close the workspace onClick",
