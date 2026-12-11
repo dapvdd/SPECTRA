@@ -78,9 +78,15 @@
 
   /* Hairlines - the primary structural device */
   --spectra-hairline: #1e1b2e;
+  --spectra-hairline-mid: #2d2745;
   --spectra-hairline-soft: #282440;
   --spectra-hairline-strong: #352f52;
   --spectra-hairline-strongest: #453b68;
+
+  /* Stitch adoption (M8.4): one elevated step for secondary controls that
+     must read as touchable against raised panels. Decorative surface: no
+     text token is measured against it except inherited foregrounds. */
+  --spectra-surface-elevated: #1a162a;
 
   /* Foreground */
   --spectra-text-primary: var(--spectra-white);
@@ -182,9 +188,14 @@
 
   /* Hairlines - violet-tinted silver, same role as dark */
   --spectra-hairline: #e6e2f0;
+  --spectra-hairline-mid: #cfc8e0;
   --spectra-hairline-soft: #d5cfe4;
   --spectra-hairline-strong: #b9b0cd;
   --spectra-hairline-strongest: #9d91b5;
+
+  /* Stitch adoption (M8.4): light elevated step mirrors the dark role —
+     a whisper of violet over white for secondary controls. */
+  --spectra-surface-elevated: #faf9fd;
 
   /* Foreground - deep violet-black, not blue-black */
   --spectra-text-primary: #20172f;
@@ -1539,4 +1550,102 @@ h4 {
   .spectra-spectrum::after {
     transform: none;
   }
+}
+
+/* ==========================================================================
+   13. SPECTRA PRIMITIVES (M8.4 Stitch adoption)
+   Reusable micro-components extracted from the Stitch design system export.
+   Token-only rules: no hue literals here — every color resolves through
+   var(--spectra-*) so both themes stay coherent. Consumers (Tasks 2-6):
+   badges, progress bars, segmented controls, inset wells.
+   ========================================================================== */
+
+/* Badge — mono uppercase chip. Base = neutral; gold variant is reserved by
+   law for verified/better-value meaning. */
+.spectra-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1px solid var(--spectra-hairline-mid);
+  border-radius: 2px;
+  background: var(--spectra-surface-elevated);
+  color: var(--spectra-silver-bright);
+  font-family: var(--spectra-font-mono);
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.spectra-badge-gold {
+  border-color: var(--spectra-gold-a45);
+  background: var(--spectra-gold-a10);
+  color: var(--spectra-gold);
+}
+
+/* Progress — thin instrument bar. Track = inset well, fill = interaction
+   violet. The unknown variant renders honestly: dashed grey, no fill. */
+.spectra-progress {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 6px;
+  border: 1px solid var(--spectra-hairline);
+  border-radius: 999px;
+  background: var(--spectra-surface-inset);
+  overflow: hidden;
+}
+
+.spectra-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--spectra-blue);
+}
+
+.spectra-progress.is-unknown {
+  border-style: dashed;
+  border-color: var(--spectra-hairline-strong);
+  background: transparent;
+}
+
+.spectra-progress.is-unknown .spectra-progress-fill {
+  background: transparent;
+}
+
+/* Segmented control — one hairline frame around flat filter buttons.
+   Active styling stays with the existing .filter-button.active contract. */
+.spectra-seg {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0;
+  padding: 2px;
+  border: 1px solid var(--spectra-hairline-mid);
+  border-radius: 6px;
+  background: var(--spectra-surface-inset);
+}
+
+.spectra-seg > button {
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--spectra-text-secondary);
+}
+
+.spectra-seg > button:hover {
+  color: var(--spectra-text-primary);
+}
+
+.spectra-seg > button:focus-visible {
+  outline: var(--spectra-focus-ring);
+  outline-offset: var(--spectra-focus-offset);
+}
+
+/* Inset well — recessive mono-value surface (spec strips, readout rows). */
+.spectra-inset {
+  border: 1px solid var(--spectra-hairline);
+  border-radius: 4px;
+  background: var(--spectra-surface-inset);
 }
