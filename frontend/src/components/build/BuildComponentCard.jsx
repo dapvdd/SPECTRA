@@ -30,7 +30,7 @@ export function BuildComponentCard({
     >
       <div className="build-component-slot-head">
         <span
-          className="build-component-slot-class"
+          className="build-component-slot-class spectra-badge"
           aria-hidden="true"
           id={`build-slot-${type}`}
         >
@@ -106,7 +106,7 @@ export function BuildComponentCard({
           )}
 
           {!busy && !errored && specs.length > 0 && (
-            <div className="spec-grid build-component-specs">
+            <div className="spec-grid build-component-specs spectra-inset">
               {specs.map((item) => (
                 <div key={item.label}>
                   <span>{item.label}</span>

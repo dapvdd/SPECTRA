@@ -1972,3 +1972,77 @@
   background: var(--spectra-blue-a14);
   margin-bottom: var(--spectra-space-xs);
 }
+
+/* ==========================================================================
+   M8.4 STITCH ADOPTION — BUILD
+   Layer G5. Slot cards, facts readout rows, compatibility status icons.
+   Token-only; both themes.
+   ========================================================================== */
+
+.build-component-slot-class.spectra-badge {
+  color: var(--spectra-blue-soft);
+  border-color: var(--spectra-blue-a45);
+  background: var(--spectra-blue-a14);
+}
+
+.build-component-specs.spectra-inset {
+  margin-top: var(--spectra-space-xs);
+  padding: var(--spectra-space-sm) var(--spectra-space-md);
+}
+
+.build-fact.spectra-readout-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spectra-space-md);
+  padding: var(--spectra-space-sm) 0;
+  border-bottom: 1px solid var(--spectra-hairline);
+}
+
+.build-fact.spectra-readout-row strong {
+  color: var(--spectra-text-primary);
+  font-family: var(--spectra-font-mono);
+}
+
+.build-fact.spectra-readout-row.build-fact-highlight strong {
+  color: var(--spectra-gold-soft);
+}
+
+.build-fact.spectra-readout-row.build-fact-highlight {
+  border-bottom-color: var(--spectra-gold-a45);
+}
+
+/* Status icon: pass = green glyph chip, everything else = amber attention. */
+.spectra-status-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 999px;
+  font-family: var(--spectra-font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.spectra-status-icon.is-pass {
+  border: 1px solid var(--spectra-green-a40);
+  background: var(--spectra-green-a08);
+  color: var(--spectra-green-soft);
+}
+
+.spectra-status-icon.is-warn,
+.spectra-status-icon.is-fail,
+.spectra-status-icon.is-unknown {
+  border: 1px solid var(--spectra-amber-a45);
+  background: var(--spectra-amber-a08);
+  color: var(--spectra-amber);
+}
+
+.build-compatibility-rule-head {
+  display: flex;
+  align-items: center;
+  gap: var(--spectra-space-sm);
+}

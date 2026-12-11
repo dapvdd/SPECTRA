@@ -193,7 +193,7 @@ export function BuildConfigurationSection({
             {facts.map((fact) => (
               <div
                 key={fact.id}
-                className={`build-fact${
+                className={`build-fact spectra-readout-row${
                   fact.id === "listed-tdp-sum" ? " build-fact-highlight" : ""
                 }`}
               >

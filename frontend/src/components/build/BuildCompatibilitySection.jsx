@@ -51,6 +51,12 @@ export function BuildCompatibilitySection({ buildConfig, compatibility }) {
               className={`build-compatibility-rule build-compatibility-rule-${rule.state.toLowerCase()}`}
             >
               <div className="build-compatibility-rule-head">
+                <span
+                  className={`spectra-status-icon is-${rule.state.toLowerCase()}`}
+                  aria-hidden="true"
+                >
+                  {rule.state.toLowerCase() === "pass" ? "✓" : "!"}
+                </span>
                 <strong>{rule.rule_id}</strong>
                 <span
                   className={`performance-status ${COMPATIBILITY_STATUS_CLASS[rule.state] ?? ""}`}
