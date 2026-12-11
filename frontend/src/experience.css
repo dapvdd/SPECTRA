@@ -2046,3 +2046,39 @@
   align-items: center;
   gap: var(--spectra-space-sm);
 }
+
+/* ==========================================================================
+   M8.4 STITCH ADOPTION — INTELLIGENCE
+   Layer G6. Candidate rows: mono rank, mono score readout, progress bar.
+   Unknown stays honest (dashed empty bar, no fabricated number).
+   ========================================================================== */
+
+.intelligence-rank.spectra-rank {
+  min-width: 2.2rem;
+  color: var(--spectra-silver);
+  font-family: var(--spectra-font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.intelligence-score.spectra-score {
+  color: var(--spectra-text-secondary);
+  font-family: var(--spectra-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.intelligence-bar.spectra-progress {
+  flex: 1 1 auto;
+  height: 6px;
+}
+
+.intelligence-bar.is-unknown {
+  display: inline-flex;
+  align-items: center;
+  color: var(--spectra-text-faint);
+  font-family: var(--spectra-font-mono);
+  font-size: 0.72rem;
+}
