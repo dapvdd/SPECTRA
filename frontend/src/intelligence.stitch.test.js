@@ -31,3 +31,16 @@ test("unknown bar keeps honest contract (class + title) and gains primitive", ()
   assert.match(src, /intelligence-bar is-unknown spectra-progress is-unknown/);
   assert.match(src, /title="score unknown"/);
 });
+
+test("head grid gains a column for the score readout (6 children)", () => {
+  // The head button renders rank, name, stars, score(known path), bar, badge.
+  // A 5-column grid drops the last child onto an implicit row.
+  const css = readFileSync(
+    fileURLToPath(new URL("./experience.css", import.meta.url)),
+    "utf8",
+  );
+  assert.match(
+    css,
+    /\.intelligence-card-head\s*\{[^}]*grid-template-columns:\s*auto 1fr auto auto auto auto/,
+  );
+});

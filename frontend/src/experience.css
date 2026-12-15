@@ -2062,6 +2062,13 @@
   letter-spacing: 0.04em;
 }
 
+/* M8.4 fix: the known-score path renders 6 children (rank, name, stars,
+   score, bar, badge); the base 5-column grid pushed the badge onto an
+   implicit row. */
+.intelligence-card-head {
+  grid-template-columns: auto 1fr auto auto auto auto;
+}
+
 .intelligence-score.spectra-score {
   color: var(--spectra-text-secondary);
   font-family: var(--spectra-font-mono);
