@@ -50,3 +50,10 @@ backend/app/scripts/m5_acceptance_out/
 
 # Acquisition checkpoint files (regenerable; DB-state, not manifest data)
 data/research/m31/*.progress.json
+
+# Raw research scratch and acquisition progress (curated manifests/reports
+# under data/research/ are versioned; raw dumps and checkpoints are not)
+*.progress.json
+data/research/_*
+data/research/**/*.html
+data/research/**/*.progress.json
