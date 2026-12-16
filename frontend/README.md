@@ -1,16 +1,29 @@
-# React + Vite
+# SPECTRA frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React + Vite single-page UI for SPECTRA: catalog browsing for six component
+categories, comparison, the six-slot build planner with compatibility
+verdicts, suitability ratings, and build chat. See the
+[repository README](../README.md) for the full picture and
+[docs/DEPLOYMENT.md](../docs/DEPLOYMENT.md) for the container setup.
 
-Currently, two official plugins are available:
+## Develop
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm ci
+npm run dev        # Vite dev server (expects the backend API)
+npm test           # node --test src/*.test.js
+npm run lint       # oxlint
+npm run build      # production bundle into dist/ (git-ignored)
+```
 
-## React Compiler
+The API base URL is configured at build time via `VITE_API_BASE_URL`
+(see `.env.example`; defaults to `/api` behind the compose nginx proxy).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Layout
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- `src/App.jsx` / `src/App.css` — application shell and styling
+- `src/catalog.js`, `src/comparison*.js`, `src/build*.js` — catalog,
+  comparison, build-planner, and build-chat logic modules
+- `src/*.test.js` — Node test-runner suites next to the modules they cover
+- `src/assets/`, `public/` — static assets
+- `scripts/` — frontend helper scripts
