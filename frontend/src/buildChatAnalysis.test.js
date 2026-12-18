@@ -352,7 +352,11 @@ test("missing or empty analysis yields no sections to render", () => {
 });
 
 test("the transcript renders the analysis after the evidence without raw HTML", () => {
-  const source = readFileSync(new URL("./App.jsx", import.meta.url), "utf8");
+  /* M8: transcript moved to components/buildChat/BuildChatSection.jsx */
+  const source = readFileSync(
+    new URL("./components/buildChat/BuildChatSection.jsx", import.meta.url),
+    "utf8",
+  );
 
   assert.equal(source.includes("dangerouslySetInnerHTML"), false);
   assert.equal(

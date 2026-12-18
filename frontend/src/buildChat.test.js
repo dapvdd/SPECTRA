@@ -994,7 +994,11 @@ test("the chat stylesheet keeps long content wrapped and composer inputs bounded
 });
 
 test("the build chat section never renders raw HTML", () => {
-  const source = readFileSync(new URL("./App.jsx", import.meta.url), "utf8");
+  /* M8: section moved to components/buildChat/BuildChatSection.jsx */
+  const source = readFileSync(
+    new URL("./components/buildChat/BuildChatSection.jsx", import.meta.url),
+    "utf8",
+  );
 
   assert.equal(source.includes("dangerouslySetInnerHTML"), false);
   assert.equal(source.includes("build-chat-message-user"), true);
@@ -1509,12 +1513,24 @@ test("the chat payload omits the compatibility key when no digest is supplied", 
 });
 
 test("App wires the settled compatibility check into every build chat request", () => {
-  const source = readFileSync(new URL("./App.jsx", import.meta.url), "utf8");
+  /* M8.2 Task 8: askBuildChat moved verbatim from App.jsx into
+     useBuildChatState.js; the digest wiring assertion targets the file that
+     now owns the request (deviation pattern from the M8.1 extraction). */
+  const source = readFileSync(
+    new URL("./hooks/useBuildChatState.js", import.meta.url),
+    "utf8",
+  );
+  const appSource = readFileSync(new URL("./App.jsx", import.meta.url), "utf8");
 
   assert.equal(source.includes("buildBuildChatCompatibilityDigest"), true);
   assert.equal(
     source.includes("buildBuildChatCompatibilityDigest(buildCompatibility, buildSlotIds)"),
     true
+  );
+  assert.equal(
+    appSource.includes("buildBuildChatCompatibilityDigest"),
+    false,
+    "App.jsx must no longer own the digest wiring"
   );
 });
 
@@ -1590,7 +1606,11 @@ test("the digest truncates an over-long reason code and drops an empty one", () 
 });
 
 test("App renders the per-rule reason code inside the compatibility section", () => {
-  const source = readFileSync(new URL("./App.jsx", import.meta.url), "utf8");
+  /* M8: compatibility section moved to components/build/BuildCompatibilitySection.jsx */
+  const source = readFileSync(
+    new URL("./components/build/BuildCompatibilitySection.jsx", import.meta.url),
+    "utf8",
+  );
 
   assert.equal(
     source.includes("build-compatibility-reason-code"),
@@ -1605,7 +1625,20 @@ test("App renders the per-rule reason code inside the compatibility section", ()
 });
 
 test("App wires the verified-only filter into the catalog and facet requests", () => {
-  const source = readFileSync(new URL("./App.jsx", import.meta.url), "utf8");
+  /* M8.2 Task 5: the verified-only request wiring moved verbatim from
+     App.jsx into useCatalogState.js; the assertions are identical, the
+     target is the file that now owns the requests (deviation pattern from
+     the M8.1 component extraction). */
+  const source = readFileSync(
+    new URL("./hooks/useCatalogState.js", import.meta.url),
+    "utf8"
+  );
+  /* M8.2 Task 8: the toggle button moved verbatim into
+     components/catalog/CatalogSection.jsx (App composition ruling). */
+  const toggleSource = readFileSync(
+    new URL("./components/catalog/CatalogSection.jsx", import.meta.url),
+    "utf8"
+  );
 
   assert.equal(
     source.includes("verifiedOnlyFilter"),
@@ -1613,12 +1646,12 @@ test("App wires the verified-only filter into the catalog and facet requests", (
     "verified-only state must exist"
   );
   assert.equal(
-    source.includes("Verified only"),
+    toggleSource.includes("Verified only"),
     true,
     "the toggle button must be labeled"
   );
   assert.equal(
-    source.includes("aria-pressed={verifiedOnlyFilter}"),
+    toggleSource.includes("aria-pressed={verifiedOnlyFilter}"),
     true,
     "the toggle must expose its pressed state"
   );
@@ -1635,7 +1668,12 @@ test("App wires the verified-only filter into the catalog and facet requests", (
 });
 
 test("App renders the verified chip on catalog cards", () => {
-  const source = readFileSync(new URL("./App.jsx", import.meta.url), "utf8");
+  /* M8.2 Task 8: the card grid moved verbatim into
+     components/catalog/CatalogSection.jsx. */
+  const source = readFileSync(
+    new URL("./components/catalog/CatalogSection.jsx", import.meta.url),
+    "utf8"
+  );
 
   assert.equal(
     source.includes("getVerifiedChip(item)"),

@@ -107,7 +107,7 @@ export function IntelligenceWorkspace({ onApplySwap, buildComponents, applyError
                 }
                 aria-expanded={expanded}
               >
-                <span className="intelligence-rank">
+                <span className="intelligence-rank spectra-rank">
                   #{candidate.rank ?? index + 1}
                 </span>
                 <span className="intelligence-name">{candidate.name}</span>
@@ -118,16 +118,30 @@ export function IntelligenceWorkspace({ onApplySwap, buildComponents, applyError
                   {candidate.stars > 0 ? "★".repeat(candidate.stars) : "—"}
                 </span>
                 {barWidth === null ? (
-                  <span className="intelligence-bar is-unknown" title="score unknown">
+                  <span
+                    className="intelligence-bar is-unknown spectra-progress is-unknown"
+                    title="score unknown"
+                  >
                     —
                   </span>
                 ) : (
-                  <span className="intelligence-bar" aria-hidden="true">
+                  <>
                     <span
-                      className="intelligence-bar-fill"
-                      style={{ width: `${barWidth}%` }}
-                    />
-                  </span>
+                      className="intelligence-score spectra-score"
+                      aria-hidden="true"
+                    >
+                      {candidate.effectiveScore} / 5
+                    </span>
+                    <span
+                      className="intelligence-bar spectra-progress"
+                      aria-hidden="true"
+                    >
+                      <span
+                        className="intelligence-bar-fill spectra-progress-fill"
+                        style={{ width: `${barWidth}%` }}
+                      />
+                    </span>
+                  </>
                 )}
                 {isTop && (
                   <span className={`intelligence-badge is-${candidate.confidence}`}>
